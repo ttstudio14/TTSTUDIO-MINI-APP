@@ -117,9 +117,9 @@ async function verifyTelegramInitData(initData, botToken) {
 
   // Telegram official WebAppData HMAC verification
   const secretKey = await hmacSha256(
-    new TextEncoder().encode(botToken),
-    "WebAppData"
-  );
+  new TextEncoder().encode("WebAppData"),
+  botToken
+);
 
   const calculatedHash = await hmacSha256(
     secretKey,
