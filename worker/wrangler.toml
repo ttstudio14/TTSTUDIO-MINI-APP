@@ -1,0 +1,6 @@
+name = "ttstudio-mini-app"
+main = "index.js"
+compatibility_date = "2026-11-26"
+
+[vars]
+APP_ORIGIN = "https://ttstudio-mini-app.pages.dev"
