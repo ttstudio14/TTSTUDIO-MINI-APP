@@ -1,11 +1,45 @@
 
 /* =====================================
    TT STUDIO - Customer Mini App
-   App Controller
+   App Controller + Supabase Connection
 ===================================== */
 
 (() => {
   "use strict";
+
+  /* =====================================
+     Supabase Configuration
+  ===================================== */
+
+  const SUPABASE_URL =
+    "https://gnhkkbbwdagvjjlgadtc.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_Dx-Bk8oL9vABhvIAIAMTEA_CUuP4Yj9";
+
+  let supabaseClient = null;
+
+  function initializeSupabase() {
+    if (!window.supabase?.createClient) {
+      console.error("Supabase SDK is not available.");
+      return;
+    }
+
+    try {
+      supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
+
+      console.info("TT STUDIO Supabase connected.");
+    } catch (error) {
+      console.error("Supabase initialization failed:", error);
+    }
+  }
+
+  /* =====================================
+     Telegram
+  ===================================== */
 
   const telegram = window.Telegram?.WebApp;
 
@@ -132,8 +166,7 @@
   function bindNavigation() {
     document.querySelectorAll("[data-navigate]").forEach((button) => {
       button.addEventListener("click", () => {
-        const pageName = button.dataset.navigate;
-        navigateTo(pageName);
+        navigateTo(button.dataset.navigate);
       });
     });
   }
@@ -145,8 +178,7 @@
   function bindCategoryButtons() {
     document.querySelectorAll("[data-category]").forEach((button) => {
       button.addEventListener("click", () => {
-        const category = button.dataset.category;
-        selectCategory(category);
+        selectCategory(button.dataset.category);
       });
     });
   }
@@ -156,6 +188,7 @@
   ===================================== */
 
   function startApp() {
+    initializeSupabase();
     initializeTelegram();
     bindNavigation();
     bindCategoryButtons();
@@ -176,6 +209,10 @@
     navigateTo,
 
     selectCategory,
+
+    getSupabase() {
+      return supabaseClient;
+    },
 
     getState() {
       return {
