@@ -907,3 +907,343 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+
+/* =========================================
+   TT STUDIO — Homepage Layout V2
+   Welcome + tilted sticky note
+========================================= */
+
+/* 顶部左右排版 */
+.home-top-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, 0.72fr);
+  align-items: center;
+  gap: 24px;
+  padding: 30px 12px 12px;
+}
+
+/* 左边欢迎区 */
+.home-top-layout .home-header {
+  min-width: 0;
+  min-height: 260px;
+  padding: 20px 0;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.home-top-layout .home-header h1 {
+  font-size: clamp(35px, 6vw, 58px);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.home-top-layout .home-header h2 {
+  font-size: clamp(16px, 3vw, 22px);
+  text-align: left;
+}
+
+.home-top-layout .home-description {
+  text-align: left;
+}
+
+.home-top-layout #welcome-name {
+  text-align: left;
+}
+
+.home-top-layout .primary-button {
+  margin-top: 5px;
+}
+
+/* 右边便利贴区域 */
+#announcement-section {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  transform: none;
+}
+
+/* 整张纸一起倾斜：标题、文字、公告都会一起歪 */
+.announcement-paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 155px;
+  padding: 20px 15px 15px;
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 5px 7px 12px 5px;
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(255,255,255,0.45) 0 2px,
+      transparent 3px
+    ),
+    linear-gradient(
+      145deg,
+      #ffe9e9,
+      #fbd9df 55%,
+      #f7dce3
+    );
+  box-shadow:
+    3px 8px 15px rgba(126, 84, 82, 0.15),
+    inset 0 0 18px rgba(255,255,255,0.22);
+  transform: rotate(-4deg);
+  transform-origin: center center;
+}
+
+/* 胶带 */
+.announcement-paper::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 48px;
+  height: 18px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.65);
+  box-shadow: 0 2px 4px rgba(120,90,80,0.08);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+/* 便利贴内部文字 */
+.announcement-paper .section-heading {
+  margin: 0 0 10px;
+}
+
+.announcement-paper .section-heading h2 {
+  color: #875f64;
+  font-size: clamp(13px, 2.5vw, 17px);
+  line-height: 1.5;
+}
+
+.announcement-paper .section-heading p {
+  margin-top: 5px;
+  color: #98747a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.announcement-paper #announcement-list {
+  color: #896b70;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.announcement-paper #announcement-list .empty-state {
+  padding: 5px 0;
+  font-size: 10px;
+}
+
+/* 明星区：不加标题背景板 */
+#monthly-stars-section {
+  width: 100%;
+  margin: 35px 0 48px;
+  padding: 20px 8px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#monthly-stars-section .section-heading {
+  width: 100%;
+  margin: 0 0 25px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+#monthly-stars-section .section-heading h2 {
+  color: #805e4e;
+  font-size: clamp(21px, 4.5vw, 27px);
+}
+
+#monthly-stars-section .section-heading p {
+  color: #987d6d;
+}
+
+/* 明星照片容器 */
+#monthly-stars-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 预留给未来动态生成的明星卡片 */
+#monthly-stars-list .star-card {
+  position: relative;
+  width: min(27%, 190px);
+  min-width: 100px;
+  padding: 9px 9px 13px;
+  border: 1px solid #f1e8df;
+  background: #fffdf9;
+  box-shadow: 0 5px 14px rgba(112,85,68,0.15);
+  text-align: center;
+}
+
+#monthly-stars-list .star-card:nth-child(1) {
+  transform: rotate(-5deg) translateY(10px);
+}
+
+#monthly-stars-list .star-card:nth-child(2) {
+  transform: rotate(2deg) translateY(-5px);
+}
+
+#monthly-stars-list .star-card:nth-child(3) {
+  transform: rotate(5deg) translateY(12px);
+}
+
+#monthly-stars-list .star-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #f5e8df;
+}
+
+#monthly-stars-list .star-card .star-rank {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #bd9450;
+  font-size: 23px;
+  white-space: nowrap;
+}
+
+#monthly-stars-list .star-card .star-name {
+  display: block;
+  padding-top: 8px;
+  color: #805e4d;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 服务区：标题不再有背景板 */
+#home-services-section {
+  margin: 40px 0 50px;
+  padding: 20px 8px 28px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#home-services-section .section-heading {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#home-services-section .section-heading h2 {
+  color: #805e4e;
+  font-size: clamp(21px, 4.5vw, 27px);
+}
+
+#home-services-section .section-heading p {
+  color: #987d6d;
+}
+
+/* 服务卡片保持原本功能 */
+#home-services-section .service-category-grid {
+  gap: 20px;
+}
+
+#home-services-section .category-card {
+  min-height: 165px;
+}
+
+/* 手机尺寸 */
+@media (max-width: 480px) {
+  .home-top-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.78fr);
+    gap: 13px;
+    padding: 25px 8px 10px;
+  }
+
+  .home-top-layout .home-header {
+    min-height: 225px;
+    padding: 12px 0;
+  }
+
+  .home-top-layout .home-header h1 {
+    font-size: clamp(30px, 8vw, 39px);
+    letter-spacing: 0;
+  }
+
+  .home-top-layout .home-header h2 {
+    font-size: 15px;
+  }
+
+  .home-top-layout .home-description {
+    font-size: 11px;
+  }
+
+  .home-top-layout #welcome-name {
+    font-size: 12px;
+  }
+
+  .announcement-paper {
+    min-height: 135px;
+    padding: 17px 11px 12px;
+  }
+
+  .announcement-paper .section-heading h2 {
+    font-size: 12px;
+  }
+
+  .announcement-paper .section-heading p {
+    font-size: 9px;
+  }
+
+  #monthly-stars-list {
+    gap: 13px;
+  }
+
+  #monthly-stars-list .star-card {
+    width: 28%;
+    min-width: 0;
+    padding: 6px 6px 10px;
+  }
+
+  #monthly-stars-list .star-card .star-name {
+    font-size: 11px;
+  }
+}
+
+/* 极窄屏幕：避免欢迎文字和便利贴互相挤压 */
+@media (max-width: 350px) {
+  .home-top-layout {
+    grid-template-columns: minmax(0, 1fr) 118px;
+    gap: 9px;
+  }
+
+  .home-top-layout .home-header h1 {
+    font-size: 29px;
+  }
+
+  .home-top-layout .home-header h2 {
+    font-size: 13px;
+  }
+
+  .announcement-paper {
+    min-height: 118px;
+    padding: 15px 8px 10px;
+  }
+}
