@@ -1,28 +1,29 @@
 
-/* =====================================
-   TT STUDIO - Customer Mini App
-   Cute Cream Oil Painting Theme
-===================================== */
+/* =========================================
+   TT STUDIO — Customer Mini App
+   Cream Garden • Pastel Oil Painting
+   Homepage Visual Refresh
+========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=ZCOOL+KuaiLe&display=swap');
 
-:root {
-  --cream: #fff9f0;
-  --ivory: rgba(255, 251, 244, 0.60);
-  --lavender: #e9e2f3;
-  --lavender-dark: #8e7da9;
-  --peach: #f7dfd3;
-  --pink: #f4e1e3;
-  --sage: #e4eadc;
-  --gold: #c4a477;
-  --brown: #65564f;
-  --muted: #988a80;
-  --white: #ffffff;
+/* =========================================
+   01. Theme
+========================================= */
 
-  --glass: rgba(255, 251, 246, 0.57);
-  --glass-border: rgba(255, 255, 255, 0.78);
-  --shadow: 0 6px 22px rgba(119, 94, 91, 0.10);
-  --radius: 25px;
+:root {
+  --cream: #fff6ed;
+  --paper: rgba(255, 249, 241, 0.78);
+  --pink-paper: rgba(255, 224, 226, 0.88);
+  --pink-light: #f8e5e4;
+  --lavender: #eee5f2;
+  --sage: #e7ebdc;
+  --peach: #f7e1d1;
+  --gold: #c8a36c;
+  --brown: #805e4d;
+  --brown-soft: #967968;
+  --muted: #a18b7d;
+  --white: #fff;
 
   --font-cute:
     "Nunito",
@@ -30,6 +31,10 @@
     "PingFang SC",
     "Microsoft YaHei",
     sans-serif;
+
+  --shadow-soft: 0 7px 22px rgba(133, 95, 76, 0.10);
+  --shadow-paper: 0 5px 15px rgba(133, 95, 76, 0.12);
+  --radius-large: 28px;
 }
 
 * {
@@ -39,6 +44,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--cream);
 }
 
 body {
@@ -48,8 +54,8 @@ body {
   background: var(--cream);
   color: var(--brown);
   font-family: var(--font-cute);
-  line-height: 1.65;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.7;
   letter-spacing: 0.2px;
 }
 
@@ -72,18 +78,19 @@ a {
 #app {
   width: 100%;
   min-height: 100vh;
+  overflow: clip;
 }
 
-/* =====================================
-   Main page layout
-===================================== */
+/* =========================================
+   02. Main layout
+========================================= */
 
 #main-content {
   width: 100%;
-  max-width: 760px;
+  max-width: 900px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 0 16px calc(105px + env(safe-area-inset-bottom));
+  padding: 0 18px calc(125px + env(safe-area-inset-bottom));
 }
 
 .page {
@@ -107,42 +114,49 @@ a {
   }
 }
 
-/* =====================================
-   Homepage background
-===================================== */
+/* =========================================
+   03. Homepage garden background
+========================================= */
 
 #page-home {
   position: relative;
   isolation: isolate;
-  padding-top: 8px;
+  padding-top: 0;
+  padding-bottom: 24px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 247, 239, 0.18),
+      rgba(255, 247, 239, 0.32) 40%,
+      rgba(255, 247, 239, 0.20)
+    ),
+    url("./assets/background.png") center top / 100% auto repeat-y;
+  background-color: #fff3e8;
 }
 
 #page-home::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 0;
-  left: -16px;
-  right: -16px;
-  min-height: 100%;
+  inset: 0 -18px;
+  pointer-events: none;
   background:
     linear-gradient(
       180deg,
-      rgba(255, 249, 244, 0.06),
-      rgba(255, 250, 245, 0.18) 45%,
-      rgba(255, 249, 240, 0.30) 100%
-    ),
-    url("./assets/background.png") center top / cover no-repeat;
-  background-color: var(--cream);
+      rgba(255, 247, 239, 0.08),
+      rgba(255, 247, 239, 0.15) 35%,
+      rgba(255, 247, 239, 0.30) 100%
+    );
 }
 
-/* =====================================
-   Homepage welcome header
-===================================== */
+/* =========================================
+   04. Welcome header
+========================================= */
 
 .home-header {
-  min-height: 245px;
-  padding: 30px 16px 22px;
+  position: relative;
+  min-height: 310px;
+  padding: 46px 15px 34px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -151,125 +165,273 @@ a {
 }
 
 #welcome-name {
-  margin: 0 0 7px;
-  color: #766b75;
-  font-size: 13px;
-  font-weight: 700;
+  margin: 0 0 5px;
+  color: #805f50;
+  font-size: clamp(14px, 3.5vw, 17px);
+  font-weight: 900;
   letter-spacing: 0.5px;
+  text-shadow: 0 1px 5px rgba(255,255,255,0.8);
 }
 
 .home-header h1 {
   margin: 0;
-  color: #76637f;
+  color: #80523f;
   font-family: var(--font-cute);
-  font-size: clamp(36px, 9vw, 52px);
+  font-size: clamp(46px, 10vw, 76px);
   font-weight: 900;
+  line-height: 1.16;
   letter-spacing: 1px;
-  text-shadow: 0 3px 12px rgba(255,255,255,0.72);
+  text-align: center;
+  transform: none;
+  text-shadow:
+    0 2px 0 rgba(255,255,255,0.65),
+    0 5px 12px rgba(112, 77, 57, 0.13);
 }
 
 .home-header h2 {
-  margin: 5px 0;
-  color: #8c7184;
-  font-size: clamp(18px, 4.8vw, 23px);
-  font-weight: 800;
+  margin: 8px 0 3px;
+  color: #936d78;
+  font-size: clamp(19px, 4.8vw, 25px);
+  font-weight: 900;
+  line-height: 1.5;
+  text-shadow: 0 1px 5px rgba(255,255,255,0.8);
 }
 
 .home-description {
-  margin: 5px 0 14px;
-  color: #806f70;
+  margin: 5px 0 15px;
+  color: #947b6e;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* =====================================
-   Cute buttons
-===================================== */
+/* Smaller happy button */
 
 .primary-button {
-  min-height: 43px;
-  padding: 10px 25px;
-  border: 1px solid rgba(255,255,255,0.85);
+  min-height: 36px;
+  padding: 7px 18px;
+  border: 1px solid rgba(255,255,255,0.95);
   border-radius: 30px;
   background: linear-gradient(
     135deg,
-    rgba(248, 226, 225, 0.92),
-    rgba(235, 224, 245, 0.92)
+    rgba(255, 239, 220, 0.96),
+    rgba(248, 225, 220, 0.96)
   );
-  color: #705e70;
-  box-shadow: 0 5px 15px rgba(119, 94, 91, 0.12);
-  font-size: 14px;
-  font-weight: 800;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #805f4e;
+  box-shadow: 0 4px 12px rgba(119, 94, 91, 0.10);
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform 0.2s ease;
 }
 
 .primary-button:active {
   transform: scale(0.96);
-  box-shadow: 0 2px 8px rgba(119, 94, 91, 0.10);
 }
 
-/* =====================================
-   Homepage glass sections
-===================================== */
+/* =========================================
+   05. Common homepage sections
+========================================= */
 
 .home-section {
-  margin: 16px 0;
-  padding: 19px 16px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  background: rgba(255, 251, 246, 0.38);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  position: relative;
+  margin: 32px 0;
+  padding: 25px 17px;
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: var(--radius-large);
+  background: rgba(255, 249, 241, 0.36);
+  box-shadow: 0 5px 18px rgba(133, 95, 76, 0.055);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
 .section-heading {
-  margin-bottom: 13px;
+  margin-bottom: 20px;
 }
 
 .section-heading h2 {
   margin: 0;
-  color: #78677f;
-  font-size: 18px;
+  color: #805e4e;
+  font-family: var(--font-cute);
+  font-size: clamp(19px, 4.5vw, 23px);
   font-weight: 900;
+  line-height: 1.5;
 }
 
 .section-heading p {
-  margin: 4px 0 0;
-  color: #8f817c;
+  margin: 5px 0 0;
+  color: #9b8071;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.8;
 }
 
 .empty-state {
-  padding: 16px 10px;
-  color: #8f817c;
+  padding: 18px 10px;
+  color: #9a8276;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
 }
 
-/* =====================================
-   Cute service category cards
-===================================== */
+/* =========================================
+   06. Announcement — pink sticky note
+========================================= */
+
+#announcement-section {
+  width: min(100%, 540px);
+  margin: 20px 0 42px auto;
+  padding: 23px 20px;
+  border: 1px solid rgba(255,255,255,0.88);
+  border-radius: 8px 8px 17px 8px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 231, 231, 0.94),
+      rgba(255, 219, 223, 0.88)
+    );
+  box-shadow: 3px 7px 16px rgba(142, 91, 91, 0.13);
+  transform: rotate(-1deg);
+}
+
+#announcement-section::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 43px;
+  height: 17px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.58);
+  box-shadow: 0 2px 5px rgba(120, 90, 80, 0.08);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+#announcement-section .section-heading h2 {
+  color: #875f64;
+}
+
+#announcement-section .section-heading p,
+#announcement-list {
+  color: #977579;
+}
+
+#announcement-list {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+#announcement-list p {
+  margin: 5px 0;
+}
+
+/* =========================================
+   07. Monthly stars — photo wall base
+========================================= */
+
+#monthly-stars-section {
+  margin-top: 38px;
+  margin-bottom: 48px;
+  padding: 23px 10px 27px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#monthly-stars-section .section-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 27px;
+  padding: 10px 25px;
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 12px;
+  background: rgba(255, 241, 220, 0.80);
+  box-shadow: var(--shadow-paper);
+  text-align: center;
+}
+
+#monthly-stars-section .section-heading h2 {
+  color: #8b654f;
+}
+
+#monthly-stars-section .section-heading p {
+  color: #a08370;
+}
+
+/* The container can accept future generated star cards */
+
+#monthly-stars-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+#monthly-stars-list > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =========================================
+   08. Service station
+========================================= */
+
+#home-services-section {
+  margin-top: 38px;
+  margin-bottom: 48px;
+  padding: 24px 12px 28px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#home-services-section .section-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 12px;
+  background: rgba(255, 237, 217, 0.82);
+  box-shadow: var(--shadow-paper);
+}
 
 .service-category-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 20px;
 }
 
 .category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
   min-width: 0;
-  padding: 17px 10px;
-  border: 1px solid rgba(255,255,255,0.78);
-  border-radius: 22px;
-  background: rgba(255, 250, 245, 0.42);
-  color: var(--brown);
-  box-shadow: 0 4px 14px rgba(119, 94, 91, 0.07);
+  min-height: 155px;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.05),
+      rgba(255,247,238,0.25)
+    ),
+    rgba(255, 249, 241, 0.68);
+  color: #805e4d;
+  box-shadow: 0 5px 16px rgba(133, 95, 76, 0.12);
   text-align: center;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   transition: transform 0.2s ease;
 }
 
@@ -277,137 +439,220 @@ a {
   transform: scale(0.97);
 }
 
-.category-card:nth-child(2) {
-  background: rgba(235, 241, 229, 0.42);
-}
-
-.category-card:nth-child(3) {
-  background: rgba(249, 231, 231, 0.42);
-}
-
-.category-card:nth-child(4) {
-  background: rgba(239, 232, 248, 0.42);
-}
-
 .category-card span {
   display: block;
-  margin-bottom: 5px;
-  font-size: 29px;
+  margin: auto;
+  font-size: 38px;
+  line-height: 1.3;
+  filter: drop-shadow(0 3px 3px rgba(120, 90, 80, 0.12));
 }
 
 .category-card h3 {
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 5px 0 0;
+  padding: 5px 13px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 22px;
+  background: rgba(255, 249, 239, 0.86);
+  color: #805b49;
   font-size: 15px;
   font-weight: 900;
 }
 
 .category-card p {
   margin: 4px 0 0;
-  color: #8f817c;
+  color: #967d6f;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* =====================================
-   About and contact
-===================================== */
+/* Gentle individual tones */
+
+.category-card:nth-child(1) {
+  background-color: rgba(247, 229, 215, 0.78);
+}
+
+.category-card:nth-child(2) {
+  background-color: rgba(225, 235, 241, 0.78);
+}
+
+.category-card:nth-child(3) {
+  background-color: rgba(244, 226, 238, 0.78);
+}
+
+.category-card:nth-child(4) {
+  background-color: rgba(244, 233, 211, 0.78);
+}
+
+/* =========================================
+   09. About TT STUDIO
+========================================= */
+
+#about-section {
+  margin: 46px -3px 0;
+  padding: 28px 15px 34px;
+  border: none;
+  border-radius: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 247, 235, 0.40),
+      rgba(255, 247, 235, 0.58)
+    );
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#about-section .section-heading {
+  margin-bottom: 16px;
+}
 
 #about-content {
-  color: #81736d;
-  font-size: 13px;
-  line-height: 1.9;
-  font-weight: 600;
+  color: #876d5d;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+}
+
+#about-content p {
+  margin: 0 0 12px;
+}
+
+/* =========================================
+   10. Contact section
+========================================= */
+
+#contact-section {
+  margin: 0 -3px 20px;
+  padding: 27px 15px 30px;
+  border: none;
+  border-top: 1px solid rgba(171, 135, 111, 0.34);
+  border-radius: 0;
+  background: rgba(255, 247, 236, 0.48);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#contact-section .section-heading {
+  margin-bottom: 15px;
+}
+
+#contact-section .section-heading h2 {
+  color: #805e4e;
+}
+
+#contact-section .section-heading p {
+  color: #987e6d;
 }
 
 #contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px 25px;
 }
 
 #contact-links a {
-  flex: 1;
-  min-width: 110px;
-  padding: 12px;
-  border: 1px solid rgba(255,255,255,0.85);
-  border-radius: 20px;
-  background: rgba(255, 249, 245, 0.66);
-  color: #806d7d;
-  font-size: 13px;
-  font-weight: 800;
-  text-align: center;
-  box-shadow: 0 3px 12px rgba(119, 94, 91, 0.06);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #876452;
+  font-size: 14px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  transition: opacity 0.2s ease;
+}
+
+#contact-links a:first-child::before {
+  content: "✈️";
+  margin-right: 9px;
+  font-size: 22px;
+}
+
+#contact-links a:last-child::before {
+  content: "📷";
+  margin-right: 9px;
+  font-size: 22px;
 }
 
 #contact-links a:active {
-  transform: scale(0.96);
+  opacity: 0.65;
 }
 
-/* =====================================
-   Other page headers
-===================================== */
+/* =========================================
+   11. Other page headers
+========================================= */
 
 .page-header {
-  padding: 25px 8px 18px;
+  padding: 30px 8px 22px;
   text-align: center;
 }
 
 .page-header h1 {
   margin: 0;
-  color: #806c85;
-  font-size: 24px;
+  color: #80647d;
+  font-family: var(--font-cute);
+  font-size: clamp(23px, 5vw, 29px);
   font-weight: 900;
 }
 
 .page-header p {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* =====================================
-   Profile sections
-===================================== */
+/* =========================================
+   12. Profile sections
+========================================= */
 
 .profile-section {
-  margin: 13px 0;
-  padding: 19px 16px;
+  margin: 17px 0;
+  padding: 22px 17px;
   border: 1px solid rgba(255,255,255,0.82);
-  border-radius: var(--radius);
-  background: rgba(255, 251, 246, 0.40);
-  box-shadow: var(--shadow);
+  border-radius: 25px;
+  background: rgba(255, 251, 246, 0.58);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
 
 .profile-section h2 {
-  margin: 0 0 13px;
+  margin: 0 0 15px;
   color: #806c85;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 900;
 }
 
-/* =====================================
-   Booking form
-===================================== */
+/* =========================================
+   13. Booking form
+========================================= */
 
 #booking-form {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 17px;
 }
 
 #booking-form > section {
   min-width: 0;
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,0.82);
-  border-radius: 22px;
-  background: rgba(255, 251, 246, 0.40);
-  box-shadow: var(--shadow);
+  padding: 19px;
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 23px;
+  background: rgba(255, 251, 246, 0.58);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
@@ -415,30 +660,27 @@ a {
 #booking-form input,
 #booking-form textarea,
 #booking-form select {
+  max-width: 100%;
   border-radius: 14px;
   border: 1px solid #eadfe2;
-  background: rgba(255,255,255,0.76);
+  background: rgba(255,255,255,0.82);
   color: var(--brown);
 }
 
 #submit-booking {
   width: 100%;
-  min-height: 48px;
-  border: 1px solid rgba(255,255,255,0.8);
+  min-height: 49px;
+  border: 1px solid rgba(255,255,255,0.9);
   border-radius: 28px;
-  background: linear-gradient(
-    135deg,
-    #eadff0,
-    #f5e1dc
-  );
+  background: linear-gradient(135deg, #eadff0, #f5e1dc);
   color: #705e70;
   font-weight: 900;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 
-/* =====================================
-   Bottom navigation
-===================================== */
+/* =========================================
+   14. Bottom navigation
+========================================= */
 
 #bottom-navigation {
   position: fixed;
@@ -446,20 +688,27 @@ a {
   right: 0;
   bottom: 0;
   left: 0;
+
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: end;
+
   width: 100%;
-  max-width: 760px;
-  min-height: 69px;
+  max-width: 900px;
+  min-height: 78px;
   margin: 0 auto;
-  padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(255,255,255,0.8);
-  border-radius: 23px 23px 0 0;
-  background: rgba(255, 250, 246, 0.70);
-  box-shadow: 0 -5px 20px rgba(119, 94, 91, 0.09);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+
+  padding: 9px 9px calc(9px + env(safe-area-inset-bottom));
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-bottom: none;
+  border-radius: 28px 28px 0 0;
+
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: 0 -5px 22px rgba(119, 94, 91, 0.11);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
 
 .nav-item {
@@ -467,60 +716,62 @@ a {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
+
   min-width: 0;
-  min-height: 50px;
-  padding: 5px 1px;
+  min-height: 55px;
+  padding: 5px 2px;
+
   border: none;
-  border-radius: 18px;
+  border-radius: 19px;
   background: transparent;
-  color: #a19591;
+  color: #a18b80;
+
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .nav-item span {
-  font-size: 21px;
-  line-height: 1.3;
+  font-size: 25px;
+  line-height: 1.25;
 }
 
 .nav-item small {
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 900;
   white-space: nowrap;
 }
 
 .nav-item.active {
-  color: #907b9e;
-  font-weight: 900;
-  background: rgba(238, 229, 245, 0.48);
+  color: #8b6b83;
+  background: rgba(241, 225, 231, 0.55);
 }
 
 .nav-booking {
-  min-height: 59px;
+  min-height: 64px;
   margin-top: -13px;
-  border: 1px solid rgba(255,255,255,0.9);
-  border-radius: 21px;
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: 22px;
   background: linear-gradient(
     145deg,
-    rgba(248, 226, 229, 0.94),
-    rgba(238, 230, 247, 0.94)
+    rgba(248, 226, 229, 0.97),
+    rgba(238, 230, 247, 0.97)
   );
   color: #806b86;
   box-shadow: 0 5px 15px rgba(119, 94, 91, 0.12);
 }
 
 .nav-booking span {
-  font-size: 26px;
+  font-size: 29px;
 }
 
 .nav-booking small {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
 }
 
-/* =====================================
-   Cute input focus
-===================================== */
+/* =========================================
+   15. Inputs
+========================================= */
 
 input:focus,
 textarea:focus,
@@ -530,103 +781,129 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(205, 187, 220, 0.20);
 }
 
-/* =====================================
-   Responsive layout
-===================================== */
+/* =========================================
+   16. Responsive — tablets
+========================================= */
 
 @media (min-width: 600px) {
   #main-content {
-    padding-right: 25px;
-    padding-left: 25px;
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+
+  #page-home {
+    background-size: 100% auto;
   }
 
   #page-home::before {
-    left: -25px;
-    right: -25px;
+    left: -30px;
+    right: -30px;
   }
 
   .home-header {
-    min-height: 265px;
+    min-height: 350px;
+    padding-top: 55px;
+    padding-bottom: 42px;
+  }
+
+  #announcement-section {
+    width: min(75%, 540px);
   }
 
   .service-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .category-card {
+    min-height: 190px;
+  }
+
+  #about-section,
+  #contact-section {
+    padding-right: 25px;
+    padding-left: 25px;
   }
 }
 
-@media (max-width: 360px) {
+/* =========================================
+   17. Responsive — small phones
+========================================= */
+
+@media (max-width: 380px) {
   #main-content {
-    padding-right: 11px;
-    padding-left: 11px;
+    padding-right: 12px;
+    padding-left: 12px;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
+  .home-header {
+    min-height: 270px;
+    padding: 35px 10px 27px;
+  }
+
+  .home-header h1 {
+    font-size: clamp(39px, 11vw, 48px);
   }
 
   .home-section {
-    padding: 17px 13px;
+    margin-top: 27px;
+    margin-bottom: 32px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .service-category-grid {
+    gap: 12px;
+  }
+
+  .category-card {
+    min-height: 135px;
+    padding: 10px 7px;
+  }
+
+  .category-card span {
+    font-size: 32px;
+  }
+
+  .category-card h3 {
+    font-size: 13px;
+  }
+
+  #contact-links {
+    gap: 10px 18px;
+  }
+
+  #contact-links a {
+    font-size: 12px;
   }
 
   .nav-item small {
     font-size: 9px;
   }
+
+  .nav-item span {
+    font-size: 22px;
+  }
 }
 
+/* =========================================
+   18. Accessibility & safe scrolling
+========================================= */
 
-/* =====================================
-   TT STUDIO - About & Contact
-   Clean Floating Layout
-===================================== */
-
-/* 关于我们：取消玻璃卡片 */
-#about-section {
-  padding: 18px 8px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #c7a6b7;
+  outline-offset: 3px;
 }
 
-/* 联系我们：只保留一条柔和分隔线 */
-#contact-section {
-  margin-top: 12px;
-  padding: 20px 8px 12px;
-  border: none;
-  border-top: 1px solid rgba(190, 164, 150, 0.38);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* 联系方式：取消按钮格子 */
+#about-content,
+#announcement-list,
+#monthly-stars-list,
 #contact-links {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 24px;
+  overflow-wrap: anywhere;
 }
 
-#contact-links a {
-  flex: none;
-  min-width: 0;
-  padding: 3px 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #806d7d;
-  font-size: 12px;
-  font-weight: 800;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* 小图标装饰 */
-#contact-links a:first-child::before {
-  content: "✈️ ";
-}
-
-#contact-links a:last-child::before {
-  content: "📷 ";
+img {
+  max-width: 100%;
+  height: auto;
 }
