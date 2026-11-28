@@ -1908,3 +1908,28 @@ img {
     font-size: 10px;
   }
 }
+
+
+/* Monthly Stars — Cream Flower Title */
+
+.monthly-stars-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.cream-title-flower {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  filter: drop-shadow(0 2px 3px rgba(157, 119, 102, 0.15));
+}
+
+@media (max-width: 480px) {
+  .cream-title-flower {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+}
