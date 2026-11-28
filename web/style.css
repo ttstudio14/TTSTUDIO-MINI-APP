@@ -568,3 +568,65 @@ select:focus {
     font-size: 9px;
   }
 }
+
+
+/* =====================================
+   TT STUDIO - About & Contact
+   Clean Floating Layout
+===================================== */
+
+/* 关于我们：取消玻璃卡片 */
+#about-section {
+  padding: 18px 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 联系我们：只保留一条柔和分隔线 */
+#contact-section {
+  margin-top: 12px;
+  padding: 20px 8px 12px;
+  border: none;
+  border-top: 1px solid rgba(190, 164, 150, 0.38);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 联系方式：取消按钮格子 */
+#contact-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+#contact-links a {
+  flex: none;
+  min-width: 0;
+  padding: 3px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #806d7d;
+  font-size: 12px;
+  font-weight: 800;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 小图标装饰 */
+#contact-links a:first-child::before {
+  content: "✈️ ";
+}
+
+#contact-links a:last-child::before {
+  content: "📷 ";
+}
