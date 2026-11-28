@@ -1412,3 +1412,160 @@ img {
     font-size: 11px;
   }
 }
+
+
+
+/* =========================================
+   TT STUDIO — Monthly Stars
+   Fairy Lights & Hanging Polaroids V3
+========================================= */
+
+#monthly-stars-section {
+  position: relative;
+  overflow: visible;
+  padding-top: 25px;
+  padding-bottom: 42px;
+}
+
+/* 灯带区域 */
+#monthly-stars-list {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  padding: 68px 4px 25px;
+}
+
+/* 弧形灯线 */
+#monthly-stars-list::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 13px;
+  left: 7%;
+  width: 86%;
+  height: 38px;
+  border-bottom: 2px solid rgba(160, 125, 91, 0.65);
+  border-radius: 0 0 50% 50%;
+  transform: rotate(1deg);
+}
+
+/* 暖黄色小灯泡 */
+#monthly-stars-list::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 12px;
+  left: 6%;
+  width: 88%;
+  height: 43px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff9d9 0 3px, #f8d98b 4px, transparent 7px)
+      5% 25px / 34px 34px no-repeat,
+    radial-gradient(circle, #fff8d2 0 3px, #f5d58b 4px, transparent 7px)
+      22% 31px / 34px 34px no-repeat,
+    radial-gradient(circle, #fff9df 0 3px, #f5d58b 4px, transparent 7px)
+      39% 35px / 34px 34px no-repeat,
+    radial-gradient(circle, #fff8d2 0 3px, #f5d58b 4px, transparent 7px)
+      57% 35px / 34px 34px no-repeat,
+    radial-gradient(circle, #fff9df 0 3px, #f5d58b 4px, transparent 7px)
+      75% 30px / 34px 34px no-repeat,
+    radial-gradient(circle, #fff8d2 0 3px, #f5d58b 4px, transparent 7px)
+      95% 23px / 34px 34px no-repeat;
+  filter: drop-shadow(0 0 5px rgba(255, 218, 132, 0.75));
+}
+
+/* 拍立得卡片 */
+#monthly-stars-list .star-card {
+  position: relative;
+  overflow: visible;
+  border-radius: 3px;
+  background: #fffdf8;
+  box-shadow:
+    0 7px 17px rgba(112, 85, 68, 0.14),
+    0 1px 3px rgba(112, 85, 68, 0.08);
+}
+
+/* 卡片上方的垂挂细绳与小夹子 */
+#monthly-stars-list .star-card::before {
+  content: "";
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  width: 13px;
+  height: 39px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(
+      to right,
+      transparent 0 5px,
+      rgba(167, 132, 92, 0.65) 5px 7px,
+      transparent 7px
+    );
+}
+
+/* 小木夹 */
+#monthly-stars-list .star-card::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: -5px;
+  left: 50%;
+  width: 17px;
+  height: 11px;
+  border: 1px solid #d7bc91;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(
+    135deg,
+    #f5e4bd,
+    #d9bd8f
+  );
+  box-shadow: 0 2px 3px rgba(112, 85, 68, 0.15);
+  transform: translateX(-50%);
+}
+
+/* 照片相纸 */
+#monthly-stars-list .star-photo-frame {
+  border: 1px solid rgba(238, 226, 211, 0.8);
+  background: #f8eee4;
+}
+
+/* 名字区域 */
+#monthly-stars-list .star-name {
+  padding-top: 11px;
+  padding-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+/* 排名装饰 */
+#monthly-stars-list .star-rank {
+  text-shadow: 0 2px 5px rgba(255, 255, 255, 0.8);
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+  #monthly-stars-list {
+    padding-top: 60px;
+    gap: 10px;
+  }
+
+  #monthly-stars-list::before {
+    left: 5%;
+    width: 90%;
+  }
+
+  #monthly-stars-list::after {
+    left: 4%;
+    width: 92%;
+  }
+
+  #monthly-stars-list .star-card::before {
+    top: -34px;
+    height: 35px;
+  }
+
+  #monthly-stars-list .star-card::after {
+    width: 15px;
+    height: 10px;
+  }
+}
