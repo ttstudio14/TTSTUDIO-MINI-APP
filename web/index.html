@@ -9,49 +9,50 @@
   <title>TT STUDIO｜你的专属快乐补给站</title>
 
   <link rel="stylesheet" href="./style.css">
-
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js" defer></script>
 </head>
 
 <body>
   <div id="app">
-
     <main id="main-content">
 
-      <!-- ================= 首页 ================= -->
+      <!-- 首页 -->
       <section id="page-home" class="page active">
 
-        <header class="home-header">
-          <p id="welcome-name">欢迎回来，板板 ♡</p>
+        <!-- 欢迎区 + 便利贴 -->
+        <div class="home-top-layout">
 
-          <h1>TT STUDIO</h1>
-          <h2>你的专属快乐补给站💝</h2>
+          <header class="home-header">
+            <p id="welcome-name">欢迎回来，板板 ♡</p>
+            <h1>TT STUDIO</h1>
+            <h2>你的专属快乐补给站💝</h2>
+            <p class="home-description">
+              今天也要收获一点点快乐呀！
+            </p>
+            <button
+              type="button"
+              class="primary-button"
+              data-navigate="booking">
+              开启今天的快乐 ♡
+            </button>
+          </header>
 
-          <p class="home-description">
-            今天也要收获一点点快乐呀！
-          </p>
+          <!-- 整张便利贴一起倾斜，文字也一起倾斜 -->
+          <section class="home-section" id="announcement-section">
+            <div class="announcement-paper">
+              <div class="section-heading">
+                <h2>📢 小小公告栏</h2>
+                <p>叮咚！这里有新消息啦～</p>
+              </div>
+              <div id="announcement-list">
+                <p class="empty-state">暂时没有新公告哦 ♡</p>
+              </div>
+            </div>
+          </section>
 
-          <button
-            type="button"
-            class="primary-button"
-            data-navigate="booking">
-            开启今天的快乐 ♡
-          </button>
-        </header>
-
-        <!-- 公告 -->
-        <section class="home-section" id="announcement-section">
-          <div class="section-heading">
-            <h2>📢 小小公告栏</h2>
-            <p>叮咚！这里有新消息啦～</p>
-          </div>
-
-          <div id="announcement-list">
-            <p class="empty-state">暂时没有新公告哦 ♡</p>
-          </div>
-        </section>
+        </div>
 
         <!-- 本月小明星 -->
         <section class="home-section" id="monthly-stars-section">
@@ -122,182 +123,143 @@
           </div>
         </section>
 
-        
-<!-- 联系方式：首页最后一个板块 -->
-<section class="home-section" id="contact-section">
-  <div class="section-heading">
-    <h2>🌷 和我们联系</h2>
-    <p>有问题或想了解更多，都可以来找我们哦！</p>
-  </div>
+        <!-- 联系我们 -->
+        <section class="home-section" id="contact-section">
+          <div class="section-heading">
+            <h2>🌷 和我们联系</h2>
+            <p>有问题或想了解更多，都可以来找我们哦！</p>
+          </div>
 
-  <div id="contact-links">
-    <a id="telegram-contact"
-  href="https://t.me/ttstudio14"
-  target="_self"
-  rel="noopener noreferrer">
-  Telegram
-</a>
+          <div id="contact-links">
+            <a id="telegram-contact"
+              href="https://t.me/ttstudio14"
+              target="_self"
+              rel="noopener noreferrer">
+              Telegram
+            </a>
 
-<a id="instagram-contact"
-  href="https://www.instagram.com/ttstudio.o14/"
-  target="_self"
-  rel="noopener noreferrer">
-  Instagram
-</a>
-  </div>
-</section>
-</section>
+            <a id="instagram-contact"
+              href="https://www.instagram.com/ttstudio.o14/"
+              target="_self"
+              rel="noopener noreferrer">
+              Instagram
+            </a>
+          </div>
+        </section>
 
-<!-- ================= 陪陪页面 ================= -->
+      </section>
+
+      <!-- 陪陪页面 -->
       <section id="page-companions" class="page">
-
         <header class="page-header">
           <h1>🌷 陪陪小屋</h1>
           <p>认识一下陪你度过快乐时光的他们 ♡</p>
         </header>
-
         <div id="companion-filter"></div>
         <div id="companion-list"></div>
-
       </section>
 
-
-      <!-- ================= 下单页面 ================= -->
+      <!-- 下单页面 -->
       <section id="page-booking" class="page">
-
         <header class="page-header">
           <h1>🛍️ 预约下单</h1>
           <p>选好喜欢的服务，就可以预约啦！</p>
         </header>
 
         <form id="booking-form">
-
           <section id="booking-customer-info"></section>
-
           <section id="booking-selected-services"></section>
-
           <section id="booking-companion-selection"></section>
-
           <section id="booking-schedule"></section>
-
           <section id="booking-coupon-selection"></section>
-
           <section id="booking-notes"></section>
-
           <section id="booking-price-summary"></section>
 
           <button type="submit" id="submit-booking">
             确认预约 ♡
           </button>
-
         </form>
-
       </section>
 
-
-      <!-- ================= 订单记录页面 ================= -->
+      <!-- 订单记录页面 -->
       <section id="page-orders" class="page">
-
         <header class="page-header">
           <h1>📋 我的订单记录</h1>
           <p>每一份快乐，都帮你记录下来 ♡</p>
         </header>
-
         <div id="order-status-filter"></div>
-
         <div id="customer-orders">
           <p class="empty-state">还没有订单记录哦～</p>
         </div>
-
         <div id="order-detail"></div>
-
       </section>
 
-
-      <!-- ================= 我的页面 ================= -->
+      <!-- 我的页面 -->
       <section id="page-profile" class="page">
-
         <header class="page-header">
           <h1>💗 我的 TT STUDIO</h1>
           <p>属于你的专属小天地</p>
         </header>
 
-        <!-- 顾客资料 -->
         <section class="profile-section" id="profile-info-section">
           <h2>👤 个人资料</h2>
           <div id="customer-profile"></div>
         </section>
 
-        <!-- 积分 -->
         <section class="profile-section" id="points-section">
           <h2>🌟 我的积分</h2>
           <div id="customer-points"></div>
           <div id="points-history"></div>
         </section>
 
-        <!-- 优惠券 -->
         <section class="profile-section" id="coupons-section">
           <h2>🎟️ 我的优惠券</h2>
           <div id="customer-coupons"></div>
         </section>
 
-        <!-- 积分兑换 -->
         <section class="profile-section" id="redemption-section">
           <h2>🎁 积分兑换</h2>
           <div id="points-redemption"></div>
           <div id="redemption-history"></div>
         </section>
-
       </section>
 
     </main>
 
-
-    <!-- ================= 固定底部快捷导航 ================= -->
+    <!-- 固定底部导航 -->
     <nav id="bottom-navigation" aria-label="主导航">
 
-      <button
-        type="button"
-        class="nav-item active"
+      <button type="button" class="nav-item active"
         data-navigate="home">
         <span>🏡</span>
         <small>首页</small>
       </button>
 
-      <button
-        type="button"
-        class="nav-item"
+      <button type="button" class="nav-item"
         data-navigate="companions">
         <span>🌷</span>
         <small>陪陪</small>
       </button>
 
-      <button
-        type="button"
-        class="nav-item nav-booking"
+      <button type="button" class="nav-item nav-booking"
         data-navigate="booking">
         <span>🛍️</span>
         <small>下单</small>
       </button>
 
-      <button
-        type="button"
-        class="nav-item"
+      <button type="button" class="nav-item"
         data-navigate="orders">
         <span>📋</span>
         <small>订单记录</small>
       </button>
 
-      <button
-        type="button"
-        class="nav-item"
+      <button type="button" class="nav-item"
         data-navigate="profile">
         <span>💗</span>
         <small>我的</small>
       </button>
 
     </nav>
-
   </div>
 </body>
 </html>
