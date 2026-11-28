@@ -2185,3 +2185,68 @@ img {
     flex-basis: 26px;
   }
 }
+
+
+
+/* =========================================
+   TT STUDIO — Crayon Crown & Polaroid Spacing
+========================================= */
+
+#monthly-stars-list {
+  gap: 20px;
+}
+
+#monthly-stars-list .star-card {
+  flex: 0 1 27%;
+  width: 27%;
+  max-width: 160px;
+}
+
+#monthly-stars-list .star-card[data-rank="1"] {
+  flex-basis: 29%;
+  width: 29%;
+}
+
+#monthly-stars-list .star-rank {
+  top: -57px;
+  left: 50%;
+  width: 54px;
+  height: 49px;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+#monthly-stars-list .star-rank svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgba(157,119,102,.12));
+}
+
+/* Photo ratio stays 3:4 */
+
+#monthly-stars-list .star-photo-frame {
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 480px) {
+  #monthly-stars-list {
+    gap: 15px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  #monthly-stars-list .star-card {
+    flex-basis: 27%;
+    width: 27%;
+  }
+
+  #monthly-stars-list .star-card[data-rank="1"] {
+    flex-basis: 29%;
+    width: 29%;
+  }
+
+  #monthly-stars-list .star-rank {
+    top: -52px;
+    width: 47px;
+    height: 43px;
+  }
+}
