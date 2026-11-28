@@ -1842,3 +1842,69 @@ img {
     top: -24px;
   }
 }
+
+
+
+/* =========================================
+   TT STUDIO — Monthly Stars
+   Smaller & Airier Polaroids V5
+========================================= */
+
+#monthly-stars-list {
+  gap: 18px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+#monthly-stars-list .star-card {
+  flex-basis: 25%;
+  width: 25%;
+  max-width: 165px;
+  padding: 7px 7px 11px;
+}
+
+/* 中间第一名也缩小一点 */
+#monthly-stars-list .star-card[data-rank="1"] {
+  flex-basis: 27%;
+  width: 27%;
+  transform: rotate(1deg) translateY(-8px) scale(1.02);
+}
+
+/* 左右两张 */
+#monthly-stars-list .star-card[data-rank="2"] {
+  transform: rotate(-3deg) translateY(5px);
+}
+
+#monthly-stars-list .star-card[data-rank="3"] {
+  transform: rotate(3deg) translateY(5px);
+}
+
+/* 照片比例保持自然 */
+#monthly-stars-list .star-photo-frame {
+  aspect-ratio: 3 / 4;
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+  #monthly-stars-list {
+    gap: 13px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  #monthly-stars-list .star-card {
+    flex-basis: 25%;
+    width: 25%;
+    padding: 6px 6px 9px;
+  }
+
+  #monthly-stars-list .star-card[data-rank="1"] {
+    flex-basis: 27%;
+    width: 27%;
+    transform: rotate(1deg) translateY(-7px) scale(1.02);
+  }
+
+  #monthly-stars-list .star-name {
+    font-size: 10px;
+  }
+}
