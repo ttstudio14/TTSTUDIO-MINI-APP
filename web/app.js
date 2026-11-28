@@ -229,75 +229,108 @@
     container.replaceChildren(paragraph);
   }
 
-  /* =====================================
-     Monthly Stars - Photo placeholder
-  ===================================== */
+  
+/* =====================================
+   Monthly Stars - Cream Oil Painting Flower
+===================================== */
 
-  function createStarPlaceholder() {
-    const placeholder = document.createElement("div");
+function createStarPlaceholder() {
+  const placeholder = document.createElement("div");
+  placeholder.className = "star-photo-placeholder";
+  placeholder.setAttribute("aria-label", "奶油油画风格花朵");
 
-    placeholder.className = "star-photo-placeholder";
-    placeholder.textContent = "🌷";
+  const flower = document.createElement("span");
+  flower.className = "cream-flower-illustration";
 
-    return placeholder;
+  placeholder.appendChild(flower);
+
+  return placeholder;
+}
+
+/* =====================================
+   Monthly Stars - Cream Crown Polaroid
+===================================== */
+
+function createStarCard(star, rank) {
+  const card = document.createElement("article");
+
+  card.className = "star-card";
+  card.dataset.rank = String(rank);
+
+  const rankLabel = document.createElement("div");
+  rankLabel.className = "star-rank";
+  rankLabel.setAttribute("aria-label", `第${rank}名`);
+
+  rankLabel.innerHTML = `
+    <svg viewBox="0 0 48 44" aria-hidden="true">
+      <defs>
+        <linearGradient id="crownCream${rank}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF2CB"/>
+          <stop offset="55%" stop-color="#E8C98F"/>
+          <stop offset="100%" stop-color="#C9A875"/>
+        </linearGradient>
+      </defs>
+      <path
+        d="M7 13 L16 21 L24 5 L32 21 L41 13 L37 34 L11 34 Z"
+        fill="url(#crownCream${rank})"
+        stroke="#C4A16D"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M12 29 Q24 33 36 29"
+        fill="none"
+        stroke="#FFF8E9"
+        stroke-width="2"
+        opacity=".8"
+      />
+      <circle cx="7" cy="11" r="3" fill="#F8E5B7"/>
+      <circle cx="24" cy="4" r="3" fill="#F8E5B7"/>
+      <circle cx="41" cy="11" r="3" fill="#F8E5B7"/>
+    </svg>
+    <span class="star-rank-number">${rank}</span>
+  `;
+
+  const photoFrame = document.createElement("div");
+  photoFrame.className = "star-photo-frame";
+
+  const imageUrl =
+    typeof star.image_url === "string"
+      ? star.image_url.trim()
+      : "";
+
+  if (imageUrl) {
+    const image = document.createElement("img");
+
+    image.src = imageUrl;
+    image.alt = star.display_name || "本月小明星";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    image.addEventListener("error", () => {
+      image.replaceWith(createStarPlaceholder());
+    }, { once: true });
+
+    photoFrame.appendChild(image);
+  } else {
+    photoFrame.appendChild(createStarPlaceholder());
   }
 
-  /* =====================================
-     Monthly Stars - Create Polaroid
-  ===================================== */
+  const name = document.createElement("span");
+  name.className = "star-name";
+  name.textContent = star.display_name || "小明星";
 
-  function createStarCard(star, rank) {
-    const card = document.createElement("article");
+  card.appendChild(rankLabel);
+  card.appendChild(photoFrame);
+  card.appendChild(name);
 
-    card.className = "star-card";
-    card.dataset.rank = String(rank);
-
-    const rankLabel = document.createElement("div");
-
-    rankLabel.className = "star-rank";
-    rankLabel.textContent = `👑 第${rank}名`;
-
-    const photoFrame = document.createElement("div");
-
-    photoFrame.className = "star-photo-frame";
-
-    const imageUrl =
-      typeof star.image_url === "string"
-        ? star.image_url.trim()
-        : "";
-
-    if (imageUrl) {
-      const image = document.createElement("img");
-
-      image.src = imageUrl;
-      image.alt = star.display_name || "本月小明星";
-      image.loading = "lazy";
-      image.decoding = "async";
-
-      image.addEventListener("error", () => {
-        image.replaceWith(createStarPlaceholder());
-      }, { once: true });
-
-      photoFrame.appendChild(image);
-    } else {
-      photoFrame.appendChild(createStarPlaceholder());
-    }
-
-    const name = document.createElement("span");
-
-    name.className = "star-name";
-    name.textContent = star.display_name || "小明星";
-
-    card.appendChild(rankLabel);
-    card.appendChild(photoFrame);
-    card.appendChild(name);
-
-    if (star.description) {
-      card.title = star.description;
-    }
-
-    return card;
+  if (star.description) {
+    card.title = star.description;
   }
+
+  return card;
+}
+
 
 
 /* =====================================
@@ -446,3 +479,93 @@ async function loadMonthlyStars() {
   };
 
 })();
+
+
+
+/* =========================================
+   TT STUDIO — Cream Oil Painting Stars V6
+========================================= */
+
+/* 左上角皇冠徽章 */
+#monthly-stars-list .star-rank {
+  position: absolute;
+  z-index: 6;
+  top: -12px;
+  left: -10px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  color: #98744c;
+  font-size: 12px;
+  text-shadow: none;
+}
+
+#monthly-stars-list .star-rank svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(130, 99, 60, .18));
+}
+
+#monthly-stars-list .star-rank-number {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: #896943;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 奶油油画花朵占位背景 */
+#monthly-stars-list .star-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%, #fff8e9, transparent 40%),
+    linear-gradient(145deg, #f7e8dc, #eee7e9 55%, #f4ead7);
+}
+
+/* 手绘感花朵 */
+#monthly-stars-list .cream-flower-illustration {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 10px 17px at 50% 19%, #f4cfc5 0 70%, transparent 75%),
+    radial-gradient(ellipse 10px 17px at 50% 81%, #f4cfc5 0 70%, transparent 75%),
+    radial-gradient(ellipse 17px 10px at 19% 50%, #f7d9c8 0 70%, transparent 75%),
+    radial-gradient(ellipse 17px 10px at 81% 50%, #f7d9c8 0 70%, transparent 75%),
+    radial-gradient(ellipse 12px 16px at 27% 27%, #eed0d9 0 70%, transparent 75%),
+    radial-gradient(ellipse 12px 16px at 73% 73%, #eed0d9 0 70%, transparent 75%),
+    radial-gradient(circle at 50% 50%, #e6bd78 0 15%, #f7e5b9 17% 23%, transparent 25%);
+  filter: drop-shadow(0 3px 4px rgba(157, 119, 102, .15));
+}
+
+@media (max-width: 480px) {
+  #monthly-stars-list .star-rank {
+    width: 36px;
+    height: 36px;
+    top: -10px;
+    left: -8px;
+  }
+
+  #monthly-stars-list .star-rank-number {
+    font-size: 11px;
+  }
+
+  #monthly-stars-list .cream-flower-illustration {
+    width: 48px;
+    height: 48px;
+  }
+}
