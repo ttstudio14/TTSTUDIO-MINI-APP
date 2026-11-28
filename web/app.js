@@ -316,18 +316,27 @@
 
     const { start, end } = getCurrentMonthRange();
 
-    try {
-      const { data, error } = await supabaseClient
-        .from("monthly_stars")
-        .select("display_name, description, image_url, sort_order, month")
-        .eq("is_active", true)
-        .gte("month", start)
-        .lt("month", end)
-        .order("sort_order", { ascending: true })
-        .limit(3);
+try {
+  console.log("Supabase URL:", SUPABASE_URL);
+  console.log("Supabase client:", !!supabaseClient);
+  console.log("Monthly stars date range:", start, end);
+
+  const { data, error } = await supabaseClient
+    .from("monthly_stars")
+    .select("display_name, description, image_url, sort_order, month")
+    .eq("is_active", true)
+    .gte("month", start)
+    .lt("month", end)
+    .order("sort_order", { ascending: true })
+    .limit(3);
 
       if (error) {
-        console.error("Monthly stars loading failed:", error);
+        console.error("Monthly stars loading failed:", {
+  message: error.message,
+  details: error.details,
+  hint: error.hint,
+  code: error.code
+});
 
         showStarsMessage(
           "小明星资料暂时无法读取，请稍后再试 ♡"
