@@ -304,85 +304,75 @@
   ===================================== */
 
   async function loadMonthlyStars() {
-    const container =
-      document.getElementById("monthly-stars-list");
+  const container = document.getElementById("monthly-stars-list");
 
-    if (!container) return;
+  if (!container) return;
 
-    if (!supabaseClient) {
-      showStarsMessage("小明星名单准备中～");
+  if (!supabaseClient) {
+    showStarsMessage("Supabase 尚未连接，请检查设置 ♡");
+    return;
+  }
+
+  const { start, end } = getCurrentMonthRange();
+
+  container.innerHTML = `
+    <p class="empty-state">正在寻找本月闪闪发光的小明星… ♡</p>
+  `;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("monthly_stars")
+      .select("display_name, description, image_url, sort_order, month")
+      .eq("is_active", true)
+      .gte("month", start)
+      .lt("month", end)
+      .order("sort_order", { ascending: true })
+      .limit(3);
+
+    if (error) {
+      console.error("Monthly stars loading failed:", error);
+
+      showStarsMessage(
+        `小明星读取失败 ♡\n错误代码：${error.code || "无"}\n原因：${error.message || "未知错误"}`
+      );
+
       return;
     }
 
-    const { start, end } = getCurrentMonthRange();
-
-try {
-  console.log("Supabase URL:", SUPABASE_URL);
-  console.log("Supabase client:", !!supabaseClient);
-  console.log("Monthly stars date range:", start, end);
-
-  const { data, error } = await supabaseClient
-    .from("monthly_stars")
-    .select("display_name, description, image_url, sort_order, month")
-    .eq("is_active", true)
-    .gte("month", start)
-    .lt("month", end)
-    .order("sort_order", { ascending: true })
-    .limit(3);
-
-      if (error) {
-        console.error("Monthly stars loading failed:", {
-  message: error.message,
-  details: error.details,
-  hint: error.hint,
-  code: error.code
-});
-
-        showStarsMessage(
-          "小明星资料暂时无法读取，请稍后再试 ♡"
-        );
-
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        showStarsMessage("本月小明星名单准备中～");
-        return;
-      }
-
-      const sortedStars = [...data].sort((a, b) => {
-        return Number(a.sort_order) - Number(b.sort_order);
-      }).slice(0, 3);
-
-      // 视觉顺序：第二名、第一名、第三名
-      const visualOrder = [
-        sortedStars[1],
-        sortedStars[0],
-        sortedStars[2]
-      ].filter(Boolean);
-
-      const fragment = document.createDocumentFragment();
-
-      visualOrder.forEach((star) => {
-        const rank = sortedStars.indexOf(star) + 1;
-
-        fragment.appendChild(
-          createStarCard(star, rank)
-        );
-      });
-
-      container.replaceChildren(fragment);
-
-      console.info("TT STUDIO Monthly Stars loaded.");
-
-    } catch (error) {
-      console.error("Monthly stars error:", error);
-
-      showStarsMessage(
-        "小明星资料暂时无法读取，请稍后再试 ♡"
-      );
+    if (!data || data.length === 0) {
+      showStarsMessage("本月小明星名单准备中～ ♡");
+      return;
     }
+
+    const sortedStars = [...data]
+      .sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
+      .slice(0, 3);
+
+    const visualOrder = [
+      sortedStars[1],
+      sortedStars[0],
+      sortedStars[2]
+    ].filter(Boolean);
+
+    const fragment = document.createDocumentFragment();
+
+    visualOrder.forEach((star) => {
+      const rank = sortedStars.indexOf(star) + 1;
+      fragment.appendChild(createStarCard(star, rank));
+    });
+
+    container.replaceChildren(fragment);
+
+    console.info("TT STUDIO Monthly Stars loaded.");
+
+  } catch (error) {
+    console.error("Monthly stars error:", error);
+
+    showStarsMessage(
+      `小明星读取失败 ♡\n原因：${error.message || "连接发生未知错误"}`
+    );
   }
+}
 
   /* =====================================
      App startup
