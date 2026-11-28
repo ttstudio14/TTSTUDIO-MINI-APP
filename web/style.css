@@ -1824,3 +1824,21 @@ img {
     font-size: 11px;
   }
 }
+
+
+/* Monthly Stars — Move Fairy Lights Higher */
+
+#monthly-stars-list::before {
+  top: -12px;
+}
+
+#monthly-stars-list::after {
+  top: -12px;
+}
+
+@media (max-width: 480px) {
+  #monthly-stars-list::before,
+  #monthly-stars-list::after {
+    top: -12px;
+  }
+}
