@@ -1829,16 +1829,16 @@ img {
 /* Monthly Stars — Move Fairy Lights Higher */
 
 #monthly-stars-list::before {
-  top: -12px;
+  top: -24px;
 }
 
 #monthly-stars-list::after {
-  top: -12px;
+  top: -24px;
 }
 
 @media (max-width: 480px) {
   #monthly-stars-list::before,
   #monthly-stars-list::after {
-    top: -12px;
+    top: -24px;
   }
 }
