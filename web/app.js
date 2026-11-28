@@ -299,11 +299,12 @@
     return card;
   }
 
-  /* =====================================
-     Monthly Stars - Load from Supabase
-  ===================================== */
 
-  async function loadMonthlyStars() {
+/* =====================================
+   Monthly Stars - Load from Supabase
+===================================== */
+
+async function loadMonthlyStars() {
   const container = document.getElementById("monthly-stars-list");
 
   if (!container) return;
@@ -339,15 +340,39 @@
       return;
     }
 
+    let sortedStars;
+
+    /* 没有真实资料时，显示临时预览卡片 */
     if (!data || data.length === 0) {
-      showStarsMessage("本月小明星名单准备中～ ♡");
-      return;
+      sortedStars = [
+        {
+          display_name: "陪陪昵称",
+          image_url: "",
+          description: "第一名预览",
+          sort_order: 1
+        },
+        {
+          display_name: "陪陪昵称",
+          image_url: "",
+          description: "第二名预览",
+          sort_order: 2
+        },
+        {
+          display_name: "陪陪昵称",
+          image_url: "",
+          description: "第三名预览",
+          sort_order: 3
+        }
+      ];
+
+      console.info("Showing temporary Monthly Stars preview.");
+    } else {
+      sortedStars = [...data]
+        .sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
+        .slice(0, 3);
     }
 
-    const sortedStars = [...data]
-      .sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
-      .slice(0, 3);
-
+    /* 排列：第二名、第一名、第三名 */
     const visualOrder = [
       sortedStars[1],
       sortedStars[0],
@@ -358,6 +383,7 @@
 
     visualOrder.forEach((star) => {
       const rank = sortedStars.indexOf(star) + 1;
+
       fragment.appendChild(createStarCard(star, rank));
     });
 
@@ -373,6 +399,7 @@
     );
   }
 }
+
 
   /* =====================================
      App startup
