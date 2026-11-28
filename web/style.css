@@ -375,8 +375,10 @@ a {
   max-width: 100%;
 }
 
+
 /* =========================================
    08. Service station
+   Creamy Impasto Oil Painting Cards
 ========================================= */
 
 #home-services-section {
@@ -396,11 +398,13 @@ a {
   max-width: 100%;
   margin: 0 0 22px;
   padding: 10px 20px;
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 14px;
   background: rgba(255, 237, 217, 0.82);
   box-shadow: var(--shadow-paper);
 }
+
+/* 2 × 2 layout */
 
 .service-category-grid {
   display: grid;
@@ -408,30 +412,32 @@ a {
   gap: 20px;
 }
 
+/* Main card */
+
 .category-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: flex-start;
   min-width: 0;
-  min-height: 155px;
-  padding: 15px;
+  min-height: 220px;
+  padding: 10px 10px 16px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.9);
-  border-radius: 24px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,0.05),
-      rgba(255,247,238,0.25)
-    ),
-    rgba(255, 249, 241, 0.68);
+
+  border: 2px solid rgba(255,255,255,0.88);
+  border-radius: 25px;
+
   color: #805e4d;
-  box-shadow: 0 5px 16px rgba(133, 95, 76, 0.12);
   text-align: center;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+
+  box-shadow:
+    0 6px 18px rgba(133, 95, 76, 0.12),
+    inset 0 0 12px rgba(255,255,255,0.35);
+
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
   transition: transform 0.2s ease;
 }
 
@@ -439,51 +445,136 @@ a {
   transform: scale(0.97);
 }
 
-.category-card span {
+/* Illustration area */
+
+.category-art {
+  position: relative;
   display: block;
-  margin: auto;
-  font-size: 38px;
-  line-height: 1.3;
-  filter: drop-shadow(0 3px 3px rgba(120, 90, 80, 0.12));
+  width: 100%;
+  height: 125px;
+  flex-shrink: 0;
+  margin-bottom: 7px;
+  overflow: hidden;
+
+  border-radius: 19px;
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.35),
+    0 3px 9px rgba(120, 90, 80, 0.08);
 }
+
+/* Chat - creamy peach pink */
+
+.category-card:nth-child(1) {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255,255,255,0.75),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #f8dfd5, #f5d9d9 55%, #f9e8d8);
+}
+
+.category-art-chat {
+  background-color: #f5dcd6;
+  background-image:
+    url("images/service-chat.png"),
+    radial-gradient(circle at 25% 25%, #fff0e8, transparent 45%),
+    linear-gradient(145deg, #f8dfd5, #efc9c8);
+}
+
+/* Game - creamy mist blue */
+
+.category-card:nth-child(2) {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255,255,255,0.8),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #dce9f2, #d4e2ed 55%, #e8e6f4);
+}
+
+.category-art-game {
+  background-color: #dce8f2;
+  background-image:
+    url("images/service-game.png"),
+    radial-gradient(circle at 25% 25%, #f3f7fb, transparent 45%),
+    linear-gradient(145deg, #d7e7f4, #c6d9ed);
+}
+
+/* Virtual lover - creamy lavender */
+
+.category-card:nth-child(3) {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255,255,255,0.8),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #eee0f2, #e6d9ef 55%, #f6e3e9);
+}
+
+.category-art-virtual {
+  background-color: #e9def1;
+  background-image:
+    url("images/service-virtual.png"),
+    radial-gradient(circle at 25% 25%, #fbf0f7, transparent 45%),
+    linear-gradient(145deg, #e9ddf3, #dfd0eb);
+}
+
+/* Other services - creamy butter yellow */
+
+.category-card:nth-child(4) {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255,255,255,0.8),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #f8edcf, #f5e4c8 55%, #f8e8dc);
+}
+
+.category-art-other {
+  background-color: #f6e9ce;
+  background-image:
+    url("images/service-other.png"),
+    radial-gradient(circle at 25% 25%, #fff9e9, transparent 45%),
+    linear-gradient(145deg, #f7edcf, #f1dfbd);
+}
+
+/* Category title */
 
 .category-card h3 {
   width: fit-content;
   max-width: 100%;
-  margin: 5px 0 0;
-  padding: 5px 13px;
-  border: 1px solid rgba(255,255,255,0.8);
+  margin: 3px 0 0;
+  padding: 6px 15px;
+
+  border: 1px solid rgba(255,255,255,0.9);
   border-radius: 22px;
-  background: rgba(255, 249, 239, 0.86);
+
+  background: rgba(255, 250, 241, 0.9);
   color: #805b49;
+
   font-size: 15px;
   font-weight: 900;
 }
 
+/* Category description */
+
 .category-card p {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   color: #967d6f;
   font-size: 11px;
   font-weight: 700;
+  line-height: 1.5;
 }
 
-/* Gentle individual tones */
-
-.category-card:nth-child(1) {
-  background-color: rgba(247, 229, 215, 0.78);
-}
-
-.category-card:nth-child(2) {
-  background-color: rgba(225, 235, 241, 0.78);
-}
-
-.category-card:nth-child(3) {
-  background-color: rgba(244, 226, 238, 0.78);
-}
-
-.category-card:nth-child(4) {
-  background-color: rgba(244, 233, 211, 0.78);
-}
 
 /* =========================================
    09. About TT STUDIO
