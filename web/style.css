@@ -1279,3 +1279,136 @@ img {
 .home-header h1 {
   font-size: 48px;
 }
+
+
+
+/* =========================================
+   TT STUDIO — Monthly Stars Polaroid V2
+   Gentle upward hanging arrangement
+========================================= */
+
+#monthly-stars-list {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 4px 20px;
+}
+
+#monthly-stars-list .star-card {
+  position: relative;
+  flex: 0 1 27%;
+  width: 27%;
+  min-width: 0;
+  max-width: 190px;
+  padding: 8px 8px 13px;
+  border: 1px solid #f0e5db;
+  border-radius: 2px;
+  background: #fffdf9;
+  box-shadow: 0 6px 16px rgba(112, 85, 68, 0.15);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+/* 第二名：左边 */
+#monthly-stars-list .star-card[data-rank="2"] {
+  transform: rotate(-4deg) translateY(6px);
+  z-index: 1;
+}
+
+/* 第一名：中间，稍微高一点 */
+#monthly-stars-list .star-card[data-rank="1"] {
+  flex-basis: 30%;
+  width: 30%;
+  transform: rotate(1deg) translateY(-12px) scale(1.04);
+  z-index: 2;
+}
+
+/* 第三名：右边 */
+#monthly-stars-list .star-card[data-rank="3"] {
+  transform: rotate(4deg) translateY(6px);
+  z-index: 1;
+}
+
+/* 皇冠与排名 */
+#monthly-stars-list .star-rank {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  color: #b58b4e;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* 照片框 */
+#monthly-stars-list .star-photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f7eee5;
+}
+
+#monthly-stars-list .star-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 没有照片时的占位 */
+#monthly-stars-list .star-photo-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  background:
+    linear-gradient(145deg, #f9e9e4, #eee8ef, #f5ecd9);
+  color: #b69a91;
+  font-size: 30px;
+}
+
+/* 陪陪名字 */
+#monthly-stars-list .star-name {
+  display: block;
+  padding: 9px 2px 0;
+  color: #805e4d;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+  #monthly-stars-list {
+    gap: 10px;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  #monthly-stars-list .star-card {
+    flex-basis: 27%;
+    width: 27%;
+    padding: 6px 6px 10px;
+  }
+
+  #monthly-stars-list .star-card[data-rank="1"] {
+    flex-basis: 30%;
+    width: 30%;
+  }
+
+  #monthly-stars-list .star-rank {
+    top: -25px;
+    font-size: 10px;
+  }
+
+  #monthly-stars-list .star-name {
+    font-size: 11px;
+  }
+}
