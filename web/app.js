@@ -225,100 +225,135 @@
 
   /* Monthly Stars - Crown Polaroid */
 
-  function createStarCard(star, rank) {
-    const card = document.createElement("article");
+  
+/* Monthly Stars - Crayon Crown Polaroid */
 
-    card.className = "star-card";
-    card.dataset.rank = String(rank);
+function createStarCard(star, rank) {
+  const card = document.createElement("article");
+  card.className = "star-card";
+  card.dataset.rank = String(rank);
 
-    /* Crown and rank */
+  /* Crayon crown with number inside */
 
-    const rankLabel = document.createElement("div");
+  const rankLabel = document.createElement("div");
+  rankLabel.className = "star-rank";
+  rankLabel.setAttribute("aria-label", `第${rank}名`);
 
-    rankLabel.className = "star-rank";
-    rankLabel.setAttribute("aria-label", `第${rank}名`);
+  rankLabel.innerHTML = `
+    <svg viewBox="0 0 60 54" aria-hidden="true">
+      <defs>
+        <filter id="crayonTexture${rank}" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".055"
+            numOctaves="2"
+            seed="${rank + 3}"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="1.5"
+          />
+        </filter>
+      </defs>
 
-    rankLabel.innerHTML = `
-      <svg viewBox="0 0 48 44" aria-hidden="true">
-        <defs>
-          <linearGradient
-            id="crownCream${rank}"
-            x1="0" y1="0" x2="1" y2="1"
-          >
-            <stop offset="0%" stop-color="#FFF5D9"/>
-            <stop offset="55%" stop-color="#E8C98F"/>
-            <stop offset="100%" stop-color="#C9A875"/>
-          </linearGradient>
-        </defs>
+      <!-- Soft crayon crown -->
+      <path
+        d="M9 17
+           Q7 12 12 13
+           L21 22
+           L27 7
+           Q30 3 33 8
+           L39 22
+           L49 13
+           Q54 11 52 18
+           L47 42
+           Q30 47 12 42 Z"
+        fill="#F8DEA0"
+        stroke="#D8AD72"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        filter="url(#crayonTexture${rank})"
+      />
 
-        <path
-          d="M7 13 L16 21 L24 5 L32 21 L41 13 L37 34 L11 34 Z"
-          fill="url(#crownCream${rank})"
-          stroke="#C4A16D"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        />
+      <!-- Crayon strokes -->
+      <path
+        d="M12 18 L21 27 M29 10 L30 23 M49 18 L40 27
+           M15 39 Q30 43 45 39"
+        fill="none"
+        stroke="#E8BE80"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        opacity=".7"
+      />
 
-        <path
-          d="M12 29 Q24 33 36 29"
-          fill="none"
-          stroke="#FFF8E9"
-          stroke-width="2"
-          opacity=".8"
-        />
+      <path
+        d="M11 16 Q9 13 13 14 M28 8 Q31 5 33 9"
+        fill="none"
+        stroke="#FFF0C8"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
 
-        <circle cx="7" cy="11" r="3" fill="#F8E5B7"/>
-        <circle cx="24" cy="4" r="3" fill="#F8E5B7"/>
-        <circle cx="41" cy="11" r="3" fill="#F8E5B7"/>
-      </svg>
+      <!-- Number inside the crown -->
+      <text
+        x="30"
+        y="36"
+        text-anchor="middle"
+        font-family="Nunito, sans-serif"
+        font-size="19"
+        font-weight="900"
+        fill="#94704D"
+      >${rank}</text>
+    </svg>
+  `;
 
-      <span class="star-rank-number">${rank}</span>
-    `;
+  /* Photo frame: 3:4 */
 
-    /* Photo */
+  const photoFrame = document.createElement("div");
+  photoFrame.className = "star-photo-frame";
 
-    const photoFrame = document.createElement("div");
-    photoFrame.className = "star-photo-frame";
+  const imageUrl =
+    typeof star.image_url === "string"
+      ? star.image_url.trim()
+      : "";
 
-    const imageUrl =
-      typeof star.image_url === "string"
-        ? star.image_url.trim()
-        : "";
+  if (imageUrl) {
+    const image = document.createElement("img");
 
-    if (imageUrl) {
-      const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = star.display_name || "本月小明星";
+    image.loading = "lazy";
+    image.decoding = "async";
 
-      image.src = imageUrl;
-      image.alt = star.display_name || "本月小明星";
-      image.loading = "lazy";
-      image.decoding = "async";
+    image.addEventListener("error", () => {
+      image.replaceWith(createStarPlaceholder());
+    }, { once: true });
 
-      image.addEventListener("error", () => {
-        image.replaceWith(createStarPlaceholder());
-      }, { once: true });
-
-      photoFrame.appendChild(image);
-    } else {
-      photoFrame.appendChild(createStarPlaceholder());
-    }
-
-    /* Name */
-
-    const name = document.createElement("span");
-
-    name.className = "star-name";
-    name.textContent = star.display_name || "小明星";
-
-    card.appendChild(rankLabel);
-    card.appendChild(photoFrame);
-    card.appendChild(name);
-
-    if (star.description) {
-      card.title = star.description;
-    }
-
-    return card;
+    photoFrame.appendChild(image);
+  } else {
+    photoFrame.appendChild(createStarPlaceholder());
   }
+
+  /* Name */
+
+  const name = document.createElement("span");
+  name.className = "star-name";
+  name.textContent = star.display_name || "小明星";
+
+  card.appendChild(rankLabel);
+  card.appendChild(photoFrame);
+  card.appendChild(name);
+
+  if (star.description) {
+    card.title = star.description;
+  }
+
+  return card;
+}
+
 
   /* Monthly Stars - Load from Supabase */
 
