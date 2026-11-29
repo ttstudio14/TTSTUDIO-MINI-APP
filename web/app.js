@@ -535,20 +535,22 @@ function createStarCard(star, rank) {
     });
   }
    
-   /* App startup */
+     /* App startup */
 
   function startApp() {
-  initializeSupabase();
-  initializeTelegram();
-  bindNavigation();
-  bindCategoryButtons();
-  bindAdminLogin();
+    initializeSupabase();
+    initializeTelegram();
+    bindNavigation();
+    bindCategoryButtons();
+    bindAdminLogin();
 
-  loadMonthlyStars();
+    loadMonthlyStars();
 
     navigateTo("home");
-             if (new URLSearchParams(window.location.search).get("admin") === "1") {
+
+    if (new URLSearchParams(window.location.search).get("admin") === "1") {
       navigateTo("admin");
+    }
   }
 
   if (document.readyState === "loading") {
