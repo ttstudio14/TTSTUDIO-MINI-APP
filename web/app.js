@@ -538,6 +538,25 @@ function createStarCard(star, rank) {
   }
 
 
+
+/* Customer Login / Register Switch */
+
+function bindCustomerAuthSwitch() {
+  const loginSection = document.getElementById("customer-login-section");
+  const registerSection = document.getElementById("customer-register-section");
+
+  document.getElementById("show-register-btn")?.addEventListener("click", () => {
+    loginSection.hidden = true;
+    registerSection.hidden = false;
+  });
+
+  document.getElementById("show-login-btn")?.addEventListener("click", () => {
+    registerSection.hidden = true;
+    loginSection.hidden = false;
+  });
+}
+
+   
 /* Customer Google Login */
 
 function bindGoogleLogin() {
@@ -602,6 +621,7 @@ function bindGoogleLogin() {
     bindCategoryButtons();
     bindAdminLogin();
     bindGoogleLogin();
+    bindCustomerAuthSwitch();
 
     loadMonthlyStars();
 
