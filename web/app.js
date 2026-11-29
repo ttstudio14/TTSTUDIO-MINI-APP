@@ -70,6 +70,7 @@
   "booking",
   "orders",
   "profile",
+  "login",
   "admin"
 ];
 
