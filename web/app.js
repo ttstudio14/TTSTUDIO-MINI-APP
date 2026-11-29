@@ -88,7 +88,51 @@
     welcome.textContent = `欢迎回来，${name} ♡`;
   }
 
-  /* Navigation */
+    /* Owner Dashboard State */
+
+  appState.isAdmin = false;
+
+  async function adminLogin(email, password) {
+    if (!supabaseClient) {
+      return { success: false, message: "Supabase 尚未连接 ♡" };
+    }
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      return { success: false, message: "邮箱或密码不正确 ♡" };
+    }
+
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (
+      profileError ||
+      !profile ||
+      profile.role !== "admin" ||
+      profile.is_active !== true
+    ) {
+      await supabaseClient.auth.signOut();
+
+      return {
+        success: false,
+        message: "这个账号没有老板权限 ♡"
+      };
+    }
+
+    appState.isAdmin = true;
+    navigateTo("admin");
+
+    return { success: true };
+  }
+   
+   /* Navigation */
 
   function navigateTo(pageName) {
     if (!pageNames.includes(pageName)) {
