@@ -511,15 +511,40 @@ function createStarCard(star, rank) {
     }
   }
 
-  /* App startup */
+  /* Owner Login Form */
+
+  function bindAdminLogin() {
+    const form = document.getElementById("admin-login-form");
+    const message = document.getElementById("admin-login-message");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+
+      message.textContent = "正在登录，请稍等 ♡";
+
+      const result = await adminLogin(email, password);
+
+      message.textContent = result.success
+        ? "老板登录成功 ♡"
+        : result.message;
+    });
+  }
+   
+   /* App startup */
 
   function startApp() {
-    initializeSupabase();
-    initializeTelegram();
-    bindNavigation();
-    bindCategoryButtons();
+  initializeSupabase();
+  initializeTelegram();
+  bindNavigation();
+  bindCategoryButtons();
+  bindAdminLogin();
 
-    loadMonthlyStars();
+  loadMonthlyStars();
 
     navigateTo("home");
   }
