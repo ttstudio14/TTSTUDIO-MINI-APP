@@ -127,6 +127,7 @@
     }
 
     appState.isAdmin = true;
+     document.getElementById("owner-entry-section").hidden = false;
     navigateTo("admin");
 
     return { success: true };
