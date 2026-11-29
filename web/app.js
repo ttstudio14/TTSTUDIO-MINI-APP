@@ -537,6 +537,37 @@ function createStarCard(star, rank) {
     }
   }
 
+
+/* Customer Google Login */
+
+function bindGoogleLogin() {
+  const button = document.getElementById("google-login-btn");
+
+  if (!button) return;
+
+  button.addEventListener("click", async () => {
+    if (!supabaseClient) return;
+
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + "/"
+      }
+    });
+
+    if (error) {
+      const message = document.getElementById(
+        "customer-login-message"
+      );
+
+      if (message) {
+        message.textContent = "Google 登录暂时失败，请稍后再试 ♡";
+      }
+    }
+  });
+}
+
+   
   /* Owner Login Form */
 
   function bindAdminLogin() {
@@ -570,6 +601,7 @@ function createStarCard(star, rank) {
     bindNavigation();
     bindCategoryButtons();
     bindAdminLogin();
+    bindGoogleLogin();
 
     loadMonthlyStars();
 
