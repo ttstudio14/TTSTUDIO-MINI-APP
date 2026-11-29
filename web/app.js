@@ -36,6 +36,30 @@
     }
   }
 
+  async function restoreAdminSession() {
+    const { data: { session } } =
+      await supabaseClient.auth.getSession();
+
+    if (!session) return;
+
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", session.user.id)
+      .maybeSingle();
+
+    if (
+      profile?.role === "admin" &&
+      profile?.is_active === true
+    ) {
+      appState.isAdmin = true;
+
+      document.getElementById(
+        "owner-entry-section"
+      ).hidden = false;
+    }
+  }
+   
   /* Telegram */
 
   const telegram = window.Telegram?.WebApp;
@@ -540,6 +564,7 @@ function createStarCard(star, rank) {
 
   function startApp() {
     initializeSupabase();
+    restoreAdminSession();
     initializeTelegram();
     bindNavigation();
     bindCategoryButtons();
