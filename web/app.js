@@ -557,6 +557,96 @@ function bindCustomerAuthSwitch() {
 }
 
    
+/* Customer Profile - Load Google Account */
+
+async function loadCustomerProfile() {
+  if (!supabaseClient) return;
+
+  const {
+    data: { session },
+    error: sessionError
+  } = await supabaseClient.auth.getSession();
+
+  if (sessionError || !session?.user) return;
+
+  const user = session.user;
+  const metadata = user.user_metadata || {};
+
+  /* Read existing customer profile */
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("display_name, avatar_url, points_balance")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Customer profile loading failed:", error);
+  }
+
+  /* Name */
+
+  const customerName =
+    profile?.display_name ||
+    metadata.full_name ||
+    metadata.name ||
+    user.email?.split("@")[0] ||
+    "板板";
+
+  const nameContainer = document.getElementById("customer-profile");
+
+  if (nameContainer) {
+    nameContainer.textContent = customerName;
+  }
+
+  /* Avatar */
+
+  const avatarUrl =
+    profile?.avatar_url ||
+    metadata.avatar_url ||
+    metadata.picture;
+
+  const avatarContainer = document.getElementById("customer-avatar");
+
+  if (avatarContainer && avatarUrl) {
+    const image = document.createElement("img");
+
+    image.src = avatarUrl;
+    image.alt = "会员头像";
+    image.referrerPolicy = "no-referrer";
+
+    image.onerror = () => {
+      avatarContainer.textContent = "♡";
+    };
+
+    avatarContainer.replaceChildren(image);
+  }
+
+  /* Points */
+
+  if (profile?.points_balance !== null &&
+      profile?.points_balance !== undefined) {
+
+    const pointsContainer = document.getElementById("customer-points");
+
+    if (pointsContainer) {
+      pointsContainer.textContent =
+        `${profile.points_balance} 积分`;
+    }
+  }
+
+  /* Hide login entry after successful login */
+
+  const accountEntry = document.getElementById(
+    "customer-account-entry"
+  );
+
+  if (accountEntry) {
+    accountEntry.hidden = true;
+  }
+}
+
+   
 /* Customer Google Login */
 
 function bindGoogleLogin() {
@@ -615,6 +705,7 @@ function bindGoogleLogin() {
 
   function startApp() {
     initializeSupabase();
+    loadCustomerProfile();
     restoreAdminSession();
     initializeTelegram();
     bindNavigation();
