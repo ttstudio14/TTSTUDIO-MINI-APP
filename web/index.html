@@ -218,6 +218,7 @@
       </section>
 
       <!-- 我的页面 -->
+      
 <section id="page-profile" class="page">
 
   <header class="page-header">
@@ -225,40 +226,82 @@
     <p>属于你的一切～</p>
   </header>
 
-  <section class="profile-section" id="customer-account-entry"
+  <!-- 登录 / 注册入口 -->
+  <section class="profile-section"
+    id="customer-account-entry"
     data-navigate="login">
     <h2>🔐 登录 / 注册账号</h2>
     <p>登录后查看你的专属资料与福利 ♡</p>
   </section>
 
+  <!-- 头像、昵称、我的资料 -->
   <section class="profile-section" id="profile-info-section">
-    <h2>👤 个人资料</h2>
-    <div id="customer-profile"></div>
+
+    <div class="profile-top-card">
+
+      <div class="profile-avatar" id="customer-avatar">
+        <span>♡</span>
+      </div>
+
+      <div class="profile-name-area">
+        <div id="customer-profile"></div>
+      </div>
+
+      <div class="profile-edit-label">
+        我的资料
+        <span>›</span>
+      </div>
+
+    </div>
+
   </section>
 
+  <!-- 板板成长率 -->
   <section class="profile-section" id="points-section">
-    <h2>🌟 我的积分</h2>
-    <div id="customer-points"></div>
-    <div id="points-history"></div>
+
+    <h2>🌱 板板成长率</h2>
+
+    <div class="customer-growth-card">
+
+      <div id="customer-level">
+        LV 1
+      </div>
+
+      <div id="customer-points"></div>
+
+      <div class="customer-growth-progress"
+        id="customer-growth-progress">
+      </div>
+
+      <div id="points-history"></div>
+
+    </div>
+
   </section>
 
+  <!-- 我的优惠券 -->
   <section class="profile-section" id="coupons-section">
     <h2>🎟️ 我的优惠券</h2>
     <div id="customer-coupons"></div>
   </section>
 
+  <!-- 积分兑换 -->
   <section class="profile-section" id="redemption-section">
     <h2>🎁 积分兑换</h2>
     <div id="points-redemption"></div>
     <div id="redemption-history"></div>
   </section>
 
-  <section class="profile-section" id="owner-entry-section"
-    data-navigate="admin" hidden>
+  <!-- 老板专属入口 -->
+  <section class="profile-section"
+    id="owner-entry-section"
+    data-navigate="admin"
+    hidden>
     <h2>🌷 神秘人专属暗门</h2>
   </section>
 
 </section>
+
 
       
 <!-- TT STUDIO Customer Login -->
