@@ -550,7 +550,7 @@ function createStarCard(star, rank) {
       const email = document.getElementById("admin-email").value.trim();
       const password = document.getElementById("admin-password").value;
 
-      message.textContent = "正在进入暗门，请稍等 ♡";
+      message.textContent = "正在进入暗门，请稍等……";
 
       const result = await adminLogin(email, password);
 
