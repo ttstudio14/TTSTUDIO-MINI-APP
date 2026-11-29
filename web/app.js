@@ -547,6 +547,8 @@ function createStarCard(star, rank) {
   loadMonthlyStars();
 
     navigateTo("home");
+             if (new URLSearchParams(window.location.search).get("admin") === "1") {
+      navigateTo("admin");
   }
 
   if (document.readyState === "loading") {
