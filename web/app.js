@@ -525,12 +525,12 @@ function createStarCard(star, rank) {
       const email = document.getElementById("admin-email").value.trim();
       const password = document.getElementById("admin-password").value;
 
-      message.textContent = "正在登录，请稍等 ♡";
+      message.textContent = "正在进入暗门，请稍等 ♡";
 
       const result = await adminLogin(email, password);
 
       message.textContent = result.success
-        ? "老板登录成功 ♡"
+        ? "欢迎神秘大人登录成功 ♡"
         : result.message;
     });
   }
