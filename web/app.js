@@ -41,12 +41,13 @@
   const telegram = window.Telegram?.WebApp;
 
   const pageNames = [
-    "home",
-    "companions",
-    "booking",
-    "orders",
-    "profile"
-  ];
+  "home",
+  "companions",
+  "booking",
+  "orders",
+  "profile",
+  "admin"
+];
 
   const categoryNames = {
     chat: "陪聊",
