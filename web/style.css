@@ -2732,10 +2732,6 @@ img {
   padding-bottom: 38px;
   color: var(--cream-text);
   background:
-    radial-gradient(circle at 8% 8%, #fff7e7 0 3%, transparent 3.5%),
-    radial-gradient(circle at 92% 18%, #fce0ed 0 4%, transparent 4.5%),
-    radial-gradient(circle at 5% 45%, #dff2e7 0 3%, transparent 3.5%),
-    radial-gradient(circle at 95% 72%, #e8ddfa 0 4%, transparent 4.5%),
     linear-gradient(145deg, #fff8ed, #fff0ed 48%, #f6f0ff);
 }
 
