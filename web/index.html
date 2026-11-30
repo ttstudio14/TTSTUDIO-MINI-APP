@@ -183,26 +183,139 @@
       </section>
 
       <!-- 下单页面 -->
-      <section id="page-booking" class="page">
-        <header class="page-header">
-          <h1>🛍️ 预约下单</h1>
-          <p>选好喜欢的服务，陪陪就来找你啦！</p>
-        </header>
+      
+<section id="page-booking" class="page">
+  <header class="page-header">
+    <h1>🛍️ 预约下单</h1>
+    <p>选好喜欢的服务，陪陪就来找你啦！</p>
+  </header>
 
-        <form id="booking-form">
-          <section id="booking-customer-info"></section>
-          <section id="booking-selected-services"></section>
-          <section id="booking-companion-selection"></section>
-          <section id="booking-schedule"></section>
-          <section id="booking-coupon-selection"></section>
-          <section id="booking-notes"></section>
-          <section id="booking-price-summary"></section>
+  <form id="booking-form">
 
-          <button type="submit" id="submit-booking">
-            确认预约 ♡
-          </button>
-        </form>
-      </section>
+    <!-- 陪陪安排说明 -->
+    <section class="booking-card" id="booking-arrangement">
+      <h3>♡ 陪陪安排方式</h3>
+      <p id="booking-arrangement-hint">
+        本页面订单将由 TT STUDIO 工作室根据订单需求安排合适的陪陪。
+        如果有喜欢的陪陪，可以前往陪陪个人资料页面预约指定陪陪哦！
+      </p>
+      <span id="booking-assignment-type">工作室安排</span>
+    </section>
+
+    <!-- 服务选择 -->
+    <section class="booking-card">
+      <h3> 选择服务</h3>
+
+      <label for="booking-category">服务类型</label>
+      <select id="booking-category" required>
+        <option value="">请选择服务类型</option>
+        <option value="chat">陪聊</option>
+        <option value="game">陪玩</option>
+        <option value="virtual">虚拟恋人</option>
+        <option value="other">其他服务</option>
+      </select>
+
+      <div id="booking-service-options"></div>
+    </section>
+
+    <!-- 预约时间 -->
+    <section class="booking-card">
+      <h3>预约时间</h3>
+
+      <label for="booking-date">预约日期</label>
+      <input type="date" id="booking-date" required>
+
+      <label>开始时间</label>
+      <div class="booking-time-row">
+        <select id="booking-hour" required>
+          <option value="">小时</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+
+        <select id="booking-minute" required>
+          <option value="00">00</option>
+          <option value="30">30</option>
+        </select>
+
+        <select id="booking-period" required>
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+
+      <label>预约时长</label>
+
+      <div class="booking-quantity-row">
+        <span>30 分钟</span>
+        <div class="quantity-control">
+          <button type="button" data-duration="30" data-change="-1">−</button>
+          <span id="quantity-30">0</span>
+          <button type="button" data-duration="30" data-change="1">+</button>
+        </div>
+      </div>
+
+      <div class="booking-quantity-row">
+        <span>1 小时</span>
+        <div class="quantity-control">
+          <button type="button" data-duration="60" data-change="-1">−</button>
+          <span id="quantity-60">1</span>
+          <button type="button" data-duration="60" data-change="1">+</button>
+        </div>
+      </div>
+
+      <div class="booking-time-summary">
+        <p>总预约时长：<strong id="booking-total-duration">1 小时</strong></p>
+        <p>预计结束时间：<strong id="booking-end-time">--:-- --</strong></p>
+      </div>
+    </section>
+
+    <!-- 顾客备注 -->
+    <section class="booking-card">
+      <h3>♡ 小备注</h3>
+      <textarea
+        id="booking-customer-notes"
+        placeholder="有什么想秘密想告诉陪陪的吗？我都会帮你传达哒！"
+      ></textarea>
+    </section>
+
+    <!-- 优惠券 -->
+    <section class="booking-card" id="booking-coupon-selection">
+      <h3>我的优惠券</h3>
+      <div id="booking-coupon-list">
+        正在读取可用的优惠券……
+      </div>
+      <button type="button" id="booking-redeem-coupon">
+        积分兑换优惠券
+      </button>
+    </section>
+
+    <!-- 价格 -->
+    <section class="booking-card" id="booking-price-summary">
+      <h3>订单金额</h3>
+      <div id="booking-price-details">
+        请选择服务后查看价格哟～
+      </div>
+      <p>最终金额：<strong id="booking-final-total">RM0.00</strong></p>
+    </section>
+
+    <button type="submit" id="submit-booking">
+      确认预约
+    </button>
+
+  </form>
+</section>
+
 
       <!-- 订单记录页面 -->
       <section id="page-orders" class="page">
