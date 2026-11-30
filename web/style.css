@@ -2731,7 +2731,8 @@ img {
   overflow: hidden;
   padding-bottom: 38px;
   color: var(--cream-text);
-  background:
+  background: linear-gradient(145deg, #fff8ed, #fff0ed 48%, #f6f0ff);
+}
 
 
 /* Keep booking content above decorations */
