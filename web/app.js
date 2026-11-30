@@ -873,6 +873,95 @@ function initializeBookingTime() {
   updateBookingTime();
 }
 
+
+/* =========================================
+   Booking Date & Time Validation
+   Malaysia Time — UTC+8
+========================================= */
+
+function initializeBookingDateTimeValidation() {
+  const form = document.getElementById("booking-form");
+  const dateInput = document.getElementById("booking-date");
+  const hourInput = document.getElementById("booking-hour");
+  const minuteInput = document.getElementById("booking-minute");
+  const periodInput = document.getElementById("booking-period");
+
+  if (!form || !dateInput || !hourInput || !minuteInput || !periodInput) {
+    return;
+  }
+
+  function getMalaysiaTime() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const result = {};
+
+    parts.forEach(part => {
+      result[part.type] = part.value;
+    });
+
+    return {
+      date: `${result.year}-${result.month}-${result.day}`,
+      minutes: Number(result.hour) * 60 + Number(result.minute)
+    };
+  }
+
+  function isBookingTimeValid() {
+    const now = getMalaysiaTime();
+
+    // 不允许选择过去的日期
+    dateInput.min = now.date;
+
+    const selectedDate = dateInput.value;
+    const selectedHour = Number(hourInput.value);
+    const selectedMinute = Number(minuteInput.value);
+
+    if (!selectedDate || !hourInput.value || !minuteInput.value || !periodInput.value) {
+      return true;
+    }
+
+    if (selectedDate < now.date) {
+      return false;
+    }
+
+    // 把 12 小时制转换成 24 小时制
+    let hour24 = selectedHour % 12;
+
+    if (periodInput.value === "PM") {
+      hour24 += 12;
+    }
+
+    const selectedTime = hour24 * 60 + selectedMinute;
+
+    // 今天不能预约已经过去或当前这一分钟的时间
+    if (selectedDate === now.date && selectedTime <= now.minutes) {
+      return false;
+    }
+
+    return true;
+  }
+
+  // 页面打开时，限制最早可选日期
+  dateInput.min = getMalaysiaTime().date;
+
+  // 提交订单前再次检查，防止预约过去的时间
+  form.addEventListener("submit", function(event) {
+    if (!isBookingTimeValid()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      alert("哎呀！这个预约时间已经过去啦～请重新选择一个未来的时间 ♡");
+    }
+  }, true);
+}
+
    
      /* App startup */
 
@@ -884,6 +973,7 @@ function initializeBookingTime() {
     bindNavigation();
     bindCategoryButtons();
     initializeBookingTime();
+    initializeBookingDateTimeValidation();
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
