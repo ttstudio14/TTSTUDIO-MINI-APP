@@ -763,6 +763,116 @@ function bindGoogleLogin() {
         : result.message;
     });
   }
+
+
+/* =====================================
+   TT STUDIO — Booking Duration & Time
+===================================== */
+
+function initializeBookingTime() {
+  const quantities = {
+    30: 0,
+    60: 1
+  };
+
+  const quantity30 = document.getElementById("quantity-30");
+  const quantity60 = document.getElementById("quantity-60");
+  const totalDuration = document.getElementById("booking-total-duration");
+  const endTime = document.getElementById("booking-end-time");
+
+  const hourInput = document.getElementById("booking-hour");
+  const minuteInput = document.getElementById("booking-minute");
+  const periodInput = document.getElementById("booking-period");
+
+  if (
+    !quantity30 ||
+    !quantity60 ||
+    !totalDuration ||
+    !endTime ||
+    !hourInput ||
+    !minuteInput ||
+    !periodInput
+  ) return;
+
+  function formatTime(totalMinutes) {
+    const minutesInDay = 24 * 60;
+    const time = ((totalMinutes % minutesInDay) + minutesInDay) % minutesInDay;
+
+    const hour24 = Math.floor(time / 60);
+    const minute = time % 60;
+
+    const period = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 || 12;
+
+    return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
+  }
+
+  function updateBookingTime() {
+    const totalMinutes =
+      quantities[30] * 30 +
+      quantities[60] * 60;
+
+    quantity30.textContent = quantities[30];
+    quantity60.textContent = quantities[60];
+
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    totalDuration.textContent =
+      minutes === 0
+        ? `${hours} 小时`
+        : hours === 0
+          ? `${minutes} 分钟`
+          : `${hours} 小时 ${minutes} 分钟`;
+
+    const hour = Number(hourInput.value);
+    const minute = Number(minuteInput.value);
+    const period = periodInput.value;
+
+    if (!hourInput.value || totalMinutes === 0) {
+      endTime.textContent = "--:-- --";
+      return;
+    }
+
+    let startHour = hour % 12;
+
+    if (period === "PM") {
+      startHour += 12;
+    }
+
+    const startMinutes = startHour * 60 + minute;
+    endTime.textContent = formatTime(startMinutes + totalMinutes);
+  }
+
+  document.querySelectorAll(
+    "#page-booking [data-duration][data-change]"
+  ).forEach(button => {
+    button.addEventListener("click", () => {
+      const duration = Number(button.dataset.duration);
+      const change = Number(button.dataset.change);
+
+      const nextValue = quantities[duration] + change;
+
+      if (nextValue < 0) return;
+
+      const otherDuration = duration === 30 ? 60 : 30;
+
+      if (nextValue === 0 && quantities[otherDuration] === 0) {
+        return;
+      }
+
+      quantities[duration] = nextValue;
+      updateBookingTime();
+    });
+  });
+
+  [hourInput, minuteInput, periodInput].forEach(input => {
+    input.addEventListener("change", updateBookingTime);
+  });
+
+  updateBookingTime();
+}
+
    
      /* App startup */
 
@@ -773,6 +883,7 @@ function bindGoogleLogin() {
     initializeTelegram();
     bindNavigation();
     bindCategoryButtons();
+    initializeBookingTime();
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
