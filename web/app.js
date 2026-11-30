@@ -874,6 +874,212 @@ function initializeBookingTime() {
 }
 
 
+function initializeBookingTime() {
+  const quantities = { 30: 0, 60: 1 };
+
+  const quantity30 = document.getElementById("quantity-30");
+  const quantity60 = document.getElementById("quantity-60");
+  const totalDuration = document.getElementById("booking-total-duration");
+  const endTime = document.getElementById("booking-end-time");
+
+  const dateInput = document.getElementById("booking-date");
+  const hourInput = document.getElementById("booking-hour");
+  const minuteInput = document.getElementById("booking-minute");
+  const periodInput = document.getElementById("booking-period");
+  const form = document.getElementById("booking-form");
+
+  if (
+    !quantity30 || !quantity60 || !totalDuration ||
+    !endTime || !dateInput || !hourInput ||
+    !minuteInput || !periodInput || !form
+  ) return;
+
+  // 马来西亚当地时间
+  function getMalaysiaTime() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const data = {};
+    parts.forEach(part => data[part.type] = part.value);
+
+    return {
+      date: `${data.year}-${data.month}-${data.day}`,
+      minutes: Number(data.hour) * 60 + Number(data.minute)
+    };
+  }
+
+  // 分钟改为 00–59
+  minuteInput.innerHTML = "";
+
+  for (let i = 0; i < 60; i++) {
+    const option = document.createElement("option");
+    option.value = String(i).padStart(2, "0");
+    option.textContent = String(i).padStart(2, "0");
+    minuteInput.appendChild(option);
+  }
+
+  function getSelectedTime() {
+    let hour = Number(hourInput.value) % 12;
+
+    if (periodInput.value === "PM") hour += 12;
+
+    return hour * 60 + Number(minuteInput.value);
+  }
+
+  function updateAvailableTimes() {
+    const now = getMalaysiaTime();
+    dateInput.min = now.date;
+
+    const selectedDate = dateInput.value;
+
+    // 过去日期不能选择
+    if (selectedDate && selectedDate < now.date) {
+      dateInput.value = now.date;
+    }
+
+    const isToday = dateInput.value === now.date;
+
+    // 更新小时可选状态
+    Array.from(hourInput.options).forEach(option => {
+      if (!option.value) return;
+
+      const hour = Number(option.value) % 12;
+      const hour24 = periodInput.value === "PM"
+        ? hour + 12
+        : hour;
+
+      const hourEnd = hour24 * 60 + 59;
+
+      option.disabled = isToday && hourEnd <= now.minutes;
+    });
+
+    // 如果当前小时已经过去，自动选下一个可选小时
+    const selectedHourOption = hourInput.selectedOptions[0];
+
+    if (selectedHourOption && selectedHourOption.disabled) {
+      const nextHour = Array.from(hourInput.options)
+        .find(option => option.value && !option.disabled);
+
+      if (nextHour) hourInput.value = nextHour.value;
+    }
+
+    // 更新分钟可选状态
+    Array.from(minuteInput.options).forEach(option => {
+      const minute = getSelectedTime() -
+        Number(minuteInput.value) +
+        Number(option.value);
+
+      option.disabled =
+        isToday && minute <= now.minutes;
+    });
+
+    // 如果选中的分钟已经过去，自动跳到下一个可选分钟
+    const selectedMinuteOption = minuteInput.selectedOptions[0];
+
+    if (selectedMinuteOption && selectedMinuteOption.disabled) {
+      const nextMinute = Array.from(minuteInput.options)
+        .find(option => !option.disabled);
+
+      if (nextMinute) {
+        minuteInput.value = nextMinute.value;
+      }
+    }
+  }
+
+  function formatTime(totalMinutes) {
+    const time = ((totalMinutes % 1440) + 1440) % 1440;
+    const hour24 = Math.floor(time / 60);
+    const minute = time % 60;
+    const period = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 || 12;
+
+    return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
+  }
+
+  function updateBookingTime() {
+    const totalMinutes =
+      quantities[30] * 30 + quantities[60] * 60;
+
+    quantity30.textContent = quantities[30];
+    quantity60.textContent = quantities[60];
+    totalDuration.textContent = `${totalMinutes} 分钟`;
+
+    if (!hourInput.value || totalMinutes === 0) {
+      endTime.textContent = "--:-- --";
+      return;
+    }
+
+    endTime.textContent = formatTime(
+      getSelectedTime() + totalMinutes
+    );
+  }
+
+  // 时长数量按钮
+  document.querySelectorAll(
+    "#page-booking [data-duration][data-change]"
+  ).forEach(button => {
+    button.addEventListener("click", () => {
+      const duration = Number(button.dataset.duration);
+      const change = Number(button.dataset.change);
+      const nextValue = quantities[duration] + change;
+
+      if (nextValue < 0) return;
+
+      const otherDuration = duration === 30 ? 60 : 30;
+
+      if (nextValue === 0 && quantities[otherDuration] === 0) {
+        return;
+      }
+
+      quantities[duration] = nextValue;
+      updateBookingTime();
+    });
+  });
+
+  // 日期、小时、分钟、AM/PM 改变时重新检查
+  [dateInput, hourInput, minuteInput, periodInput].forEach(input => {
+    input.addEventListener("change", () => {
+      updateAvailableTimes();
+      updateBookingTime();
+    });
+  });
+
+  // 提交时再次检查，防止预约过去的时间
+  form.addEventListener("submit", event => {
+    updateAvailableTimes();
+
+    const now = getMalaysiaTime();
+    const invalid =
+      !dateInput.value ||
+      !hourInput.value ||
+      !minuteInput.value ||
+      !periodInput.value ||
+      dateInput.value < now.date ||
+      (
+        dateInput.value === now.date &&
+        getSelectedTime() <= now.minutes
+      );
+
+    if (invalid) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      alert("哎呀！这个时间已经过去啦，请重新选择未来的预约时间 ♡");
+    }
+  }, true);
+
+  updateAvailableTimes();
+  updateBookingTime();
+}
+
+   
 /* =========================================
    Booking Date & Time Validation
    Malaysia Time — UTC+8
@@ -973,7 +1179,6 @@ function initializeBookingDateTimeValidation() {
     bindNavigation();
     bindCategoryButtons();
     initializeBookingTime();
-    initializeBookingDateTimeValidation();
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
