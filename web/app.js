@@ -624,16 +624,79 @@ async function loadCustomerProfile() {
 
   /* Points */
 
-  if (profile?.points_balance !== null &&
-      profile?.points_balance !== undefined) {
+  
+const points = Number(profile?.points_balance || 0);
 
-    const pointsContainer = document.getElementById("customer-points");
+const levels = [
+  { level: 1, title: "踢踢小团子", points: 0 },
+  { level: 2, title: "踢踢软糖", points: 100 },
+  { level: 3, title: "踢踢汽水", points: 250 },
+  { level: 4, title: "踢踢旅人", points: 450 },
+  { level: 5, title: "踢踢居民", points: 700 },
+  { level: 6, title: "踢踢房客", points: 1000 },
+  { level: 7, title: "踢踢收藏家", points: 1400 },
+  { level: 8, title: "踢踢守护者", points: 1900 },
+  { level: 9, title: "踢踢限定VIP", points: 2500 },
+  { level: 10, title: "踢踢宇宙居民", points: 3500 }
+];
 
-    if (pointsContainer) {
-      pointsContainer.textContent =
-        `${profile.points_balance} 积分`;
-    }
+const currentIndex = levels.reduce(
+  (result, item, index) =>
+    points >= item.points ? index : result,
+  0
+);
+
+const currentLevel = levels[currentIndex];
+const nextLevel = levels[currentIndex + 1];
+
+const levelElement = document.getElementById("customer-level");
+const titleElement = document.getElementById("customer-level-title");
+const pointsElement = document.getElementById("customer-points");
+const currentLabel = document.getElementById("customer-current-level-label");
+const nextLabel = document.getElementById("customer-next-level");
+const progressFill = document.getElementById("customer-growth-progress-fill");
+
+if (levelElement) {
+  levelElement.textContent = `LV ${currentLevel.level}`;
+}
+
+if (titleElement) {
+  titleElement.textContent = currentLevel.title;
+}
+
+if (pointsElement) {
+  pointsElement.textContent = `${points} 积分`;
+}
+
+if (currentLabel) {
+  currentLabel.textContent = `Lv${currentLevel.level}`;
+}
+
+if (nextLevel) {
+  const needed = nextLevel.points - points;
+  const range = nextLevel.points - currentLevel.points;
+  const progress = Math.min(
+    100,
+    Math.max(0, ((points - currentLevel.points) / range) * 100)
+  );
+
+  if (nextLabel) {
+    nextLabel.textContent = `距离下一级还差 ${needed} 积分`;
   }
+
+  if (progressFill) {
+    progressFill.style.width = `${progress}%`;
+  }
+} else {
+  if (nextLabel) {
+    nextLabel.textContent = "已达到最高等级 ♡";
+  }
+
+  if (progressFill) {
+    progressFill.style.width = "100%";
+  }
+}
+
 
   /* Hide login entry after successful login */
 
