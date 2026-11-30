@@ -2418,3 +2418,113 @@ img {
 .customer-growth-progress {
   margin-top: 12px;
 }
+
+
+
+/* =====================================
+   TT STUDIO - Membership Design
+===================================== */
+
+/* Profile row: clean and transparent */
+
+#profile-info-section {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.profile-top-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 10px 0;
+}
+
+/* Membership level card */
+
+.customer-level-section {
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #FFF9F1, #FFF3EA);
+  border: 1px solid #F2E3D6;
+  box-shadow: 0 4px 12px rgba(180, 145, 115, 0.06);
+}
+
+.customer-level-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #B69A83;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.customer-level-main {
+  margin-top: 22px;
+}
+
+#customer-level {
+  color: #B58A68;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#customer-level-title {
+  margin-top: 5px;
+  color: #806654;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+#customer-points {
+  margin-top: 9px;
+  color: #A58A76;
+  font-size: 14px;
+}
+
+.customer-level-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #A58A76;
+  font-size: 11px;
+}
+
+#customer-next-level {
+  text-align: right;
+}
+
+.customer-growth-progress {
+  width: 100%;
+  height: 9px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #EDE1D5;
+}
+
+.customer-growth-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #E9C9AE, #D5AD91);
+  transition: width 0.5s ease;
+}
+
+/* Benefits entry */
+
+.customer-benefits-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #F0E3D7;
+  color: #A98570;
+  font-size: 13px;
+  font-weight: 600;
+}
