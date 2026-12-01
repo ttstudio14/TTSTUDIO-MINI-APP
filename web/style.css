@@ -3291,3 +3291,30 @@ img {
     flex: 0 0 42%;
   }
 }
+
+
+/* Fix booking expansion blocking bottom navigation */
+
+#page-booking {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 110px !important;
+}
+
+#booking-category-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-category-inline-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+#bottom-nav,
+.bottom-nav {
+  position: fixed;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
