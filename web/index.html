@@ -202,20 +202,80 @@
       <span id="booking-assignment-type">工作室安排</span>
     </section>
 
+    
     <!-- 服务选择 -->
-    <section class="booking-card">
-      <h3> 选择服务</h3>
+    <section class="booking-card" id="booking-service-section">
 
-      <label for="booking-category">服务类型</label>
-      <select id="booking-category" required>
-        <option value="">请选择服务类型</option>
-        <option value="chat">陪聊</option>
-        <option value="game">陪玩</option>
-        <option value="virtual">虚拟恋人</option>
-        <option value="other">其他服务</option>
-      </select>
+      <h3>♡ 选择你想要的快乐</h3>
+      <p class="booking-section-hint">
+        选一个喜欢的服务分类吧！
+      </p>
 
-      <div id="booking-service-options"></div>
+      <!-- 四个服务分类 -->
+      <div id="booking-category-grid"
+        class="booking-category-grid">
+
+        <button type="button"
+          class="booking-category-card"
+          data-booking-category="chat">
+          <span class="booking-category-icon">💬</span>
+          <strong>陪聊</strong>
+          <small>把心里话说出来～</small>
+        </button>
+
+        <button type="button"
+          class="booking-category-card"
+          data-booking-category="game">
+          <span class="booking-category-icon">🎮</span>
+          <strong>陪玩</strong>
+          <small>一起组队玩游戏！</small>
+        </button>
+
+        <button type="button"
+          class="booking-category-card"
+          data-booking-category="virtual">
+          <span class="booking-category-icon">💕</span>
+          <strong>虚拟恋人</strong>
+          <small>专属甜蜜时光</small>
+        </button>
+
+        <button type="button"
+          class="booking-category-card"
+          data-booking-category="other">
+          <span class="booking-category-icon">🌷</span>
+          <strong>其他服务</strong>
+          <small>还有更多小惊喜</small>
+        </button>
+
+      </div>
+
+      <!-- 分类展开区域 -->
+      <div id="booking-category-panel" hidden>
+
+        <div class="booking-category-panel-header">
+
+          <button type="button"
+            id="booking-category-back"
+            hidden>
+            ←
+          </button>
+
+          <h3 id="booking-category-panel-title">
+            服务选择
+          </h3>
+
+          <button type="button"
+            id="booking-category-close"
+            aria-label="关闭分类">
+            ×
+          </button>
+
+        </div>
+
+        <div id="booking-service-options"></div>
+
+      </div>
+
     </section>
 
     <!-- 预约时间 -->
