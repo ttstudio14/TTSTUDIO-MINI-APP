@@ -195,7 +195,21 @@
 
   /* Service category selection */
 
-  
+
+/* Service category selection — Inline Expansion */
+
+const bookingSelections = {
+  chat: [],
+  other: [],
+  game: {},
+  virtual: {}
+};
+
+const simpleServiceOptions = {
+  chat: ["打字", "语音条", "语音通话", "视频通话", "树洞"],
+  other: ["哄睡", "挂睡", "叫醒", "陪看", "头像单"]
+};
+
 function selectCategory(category) {
   if (!categoryNames[category]) return;
 
@@ -206,41 +220,204 @@ function selectCategory(category) {
 function openBookingCategory(category) {
   if (!categoryNames[category]) return;
 
+  const grid = document.getElementById("booking-category-grid");
+  if (!grid) return;
+
   appState.selectedCategory = category;
 
-  const grid = document.getElementById("booking-category-grid");
-  const panel = document.getElementById("booking-category-panel");
-  const title = document.getElementById("booking-category-panel-title");
-  const options = document.getElementById("booking-service-options");
+  const cards = grid.querySelectorAll("[data-booking-category]");
 
-  if (!grid || !panel || !title || !options) return;
+  cards.forEach(card => {
+    const isSelected = card.dataset.bookingCategory === category;
 
-  grid.hidden = true;
-  panel.hidden = false;
+    card.hidden = !isSelected;
+    card.classList.toggle("is-expanded", isSelected);
 
-  title.textContent = categoryNames[category];
+    if (!isSelected) return;
 
-  options.innerHTML = `
-    <p class="booking-section-hint">
-      正在为你准备…… ${categoryNames[category]} 服务选项～
-    </p>
+    let content = card.querySelector(".booking-category-inline-content");
+
+    if (!content) {
+      content = document.createElement("div");
+      content.className = "booking-category-inline-content";
+      content.addEventListener("click", event => {
+        event.stopPropagation();
+      });
+      card.appendChild(content);
+    }
+
+    renderBookingCategoryContent(category, content);
+  });
+
+  grid.classList.add("has-expanded-card");
+
+  const oldPanel = document.getElementById("booking-category-panel");
+  if (oldPanel) oldPanel.hidden = true;
+}
+
+function renderBookingCategoryContent(category, container) {
+  const title = categoryNames[category];
+
+  let html = `
+    <div class="booking-inline-heading">
+      <span>${title} · 选择服务</span>
+      <button type="button" class="booking-inline-close">收起 ×</button>
+    </div>
   `;
+
+  if (category === "chat" || category === "other") {
+    const options = simpleServiceOptions[category];
+
+    html += `
+      <div class="booking-inline-options">
+        ${options.map(option => `
+          <label class="booking-inline-option">
+            <input type="checkbox"
+              value="${option}"
+              data-inline-service="${category}">
+            <span>${option}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if (category === "game") {
+    html += `
+      <p class="booking-inline-subtitle">选择游戏平台</p>
+      <div class="booking-inline-options">
+        <button type="button" data-game-platform="端游">端游</button>
+        <button type="button" data-game-platform="手游">手游</button>
+      </div>
+      <div class="booking-game-next"></div>
+    `;
+  }
+
+  if (category === "virtual") {
+    html += `
+      <p class="booking-inline-subtitle">选择陪伴模式</p>
+      <div class="booking-inline-options">
+        <button type="button" data-virtual-mode="买断">买断</button>
+        <button type="button" data-virtual-mode="不买断">不买断</button>
+      </div>
+
+      <div class="booking-virtual-next"></div>
+    `;
+  }
+
+  container.innerHTML = html;
+
+  container.querySelector(".booking-inline-close")
+    ?.addEventListener("click", closeBookingCategory);
+
+  container.querySelectorAll("[data-inline-service]")
+    .forEach(input => {
+      input.checked = bookingSelections[category].includes(input.value);
+
+      input.addEventListener("change", () => {
+        const selected = bookingSelections[category];
+
+        if (input.checked && !selected.includes(input.value)) {
+          selected.push(input.value);
+        } else if (!input.checked) {
+          bookingSelections[category] = selected.filter(
+            item => item !== input.value
+          );
+        }
+      });
+    });
+
+  container.querySelectorAll("[data-game-platform]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        bookingSelections.game.platform = button.dataset.gamePlatform;
+
+        container.querySelector(".booking-game-next").innerHTML = `
+          <p class="booking-inline-subtitle">选择游戏</p>
+          <input type="text"
+            class="booking-inline-text-input"
+            placeholder="输入游戏名称">
+          <p class="booking-inline-subtitle">选择陪玩类型</p>
+          <div class="booking-inline-options">
+            <button type="button" data-game-type="技术">技术</button>
+            <button type="button" data-game-type="娱乐">娱乐</button>
+          </div>
+        `;
+
+        container.querySelectorAll("[data-game-type]")
+          .forEach(typeButton => {
+            typeButton.addEventListener("click", () => {
+              bookingSelections.game.type = typeButton.dataset.gameType;
+              typeButton.classList.toggle("selected", true);
+            });
+          });
+      });
+    });
+
+  container.querySelectorAll("[data-virtual-mode]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        bookingSelections.virtual.mode = button.dataset.virtualMode;
+
+        container.querySelector(".booking-virtual-next").innerHTML = `
+          <p class="booking-inline-subtitle">选择陪伴时长</p>
+          <div class="booking-inline-options">
+            <button type="button" data-virtual-duration="1小时">1小时</button>
+            <button type="button" data-virtual-duration="1天">1天</button>
+            <button type="button" data-virtual-duration="1星期">1星期</button>
+            <button type="button" data-virtual-duration="1个月">1个月</button>
+          </div>
+          <p class="booking-inline-subtitle">额外加购服务</p>
+          <div class="booking-inline-options">
+            <label class="booking-inline-option">
+              <input type="checkbox" value="语音通话">
+              <span>语音通话</span>
+            </label>
+            <label class="booking-inline-option">
+              <input type="checkbox" value="视频通话">
+              <span>视频通话</span>
+            </label>
+          </div>
+        `;
+
+        container.querySelectorAll("[data-virtual-duration]")
+          .forEach(durationButton => {
+            durationButton.addEventListener("click", () => {
+              bookingSelections.virtual.duration =
+                durationButton.dataset.virtualDuration;
+
+              container.querySelectorAll("[data-virtual-duration]")
+                .forEach(item => item.classList.remove("selected"));
+
+              durationButton.classList.add("selected");
+            });
+          });
+      });
+    });
 }
 
 function closeBookingCategory() {
   const grid = document.getElementById("booking-category-grid");
-  const panel = document.getElementById("booking-category-panel");
+  if (!grid) return;
 
-  if (!grid || !panel) return;
+  grid.classList.remove("has-expanded-card");
 
-  panel.hidden = true;
-  grid.hidden = false;
+  grid.querySelectorAll("[data-booking-category]").forEach(card => {
+    card.hidden = false;
+    card.classList.remove("is-expanded");
+
+    const content = card.querySelector(
+      ".booking-category-inline-content"
+    );
+
+    if (content) content.remove();
+  });
 
   appState.selectedCategory = null;
 }
 
 function bindCategoryButtons() {
-  document.querySelectorAll("[data-category]").forEach((button) => {
+  document.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
       selectCategory(button.dataset.category);
     });
@@ -248,16 +425,12 @@ function bindCategoryButtons() {
 }
 
 function bindBookingCategoryButtons() {
-  document.querySelectorAll("[data-booking-category]").forEach((button) => {
+  document.querySelectorAll("[data-booking-category]").forEach(button => {
     button.addEventListener("click", () => {
       openBookingCategory(button.dataset.bookingCategory);
     });
   });
-
-  document.getElementById("booking-category-close")
-    ?.addEventListener("click", closeBookingCategory);
 }
-
 
   /* Monthly Stars - Date helpers */
 
