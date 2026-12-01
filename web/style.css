@@ -3330,67 +3330,51 @@ img {
 }
 
 
-/* TT STUDIO — Clear Selection Feedback */
-
-.booking-inline-option:has(input:checked) {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(120, 90, 90, 0.16);
-}
-
-.booking-inline-option input:checked + span {
-  font-weight: 800;
-}
-
-.booking-inline-content button.selected,
-.booking-game-next button.selected,
-.booking-virtual-next button.selected {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(120, 90, 90, 0.18);
-}
-
-.booking-inline-content button,
-.booking-game-next button,
-.booking-virtual-next button,
-.booking-inline-option {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
 
 /* =====================================
-   TT STUDIO — Bubble Selected Effects
+   TT STUDIO — Unified Bubble Selection
 ===================================== */
 
-/* 所有已选中的泡泡按钮 */
-#booking-category-grid .booking-category-inline-content button.selected,
-#booking-category-grid .booking-category-inline-content .selected,
-#booking-category-grid .booking-game-next button.selected,
-#booking-category-grid .booking-virtual-next button.selected {
-  transform: translateY(-3px) scale(1.035) !important;
-  filter: brightness(1.08) drop-shadow(0 5px 5px rgba(120, 90, 90, 0.22));
-  transition: all .22s ease !important;
-}
-
-/* 按下时的反馈 */
-#booking-category-grid .booking-category-inline-content button:active,
-#booking-category-grid .booking-game-next button:active,
-#booking-category-grid .booking-virtual-next button:active {
-  transform: scale(.96) !important;
-}
-
-/* 多选泡泡：选中时凸起 */
-#booking-category-grid .booking-inline-option:has(input:checked) {
-  transform: translateY(-3px) scale(1.035);
-  filter: brightness(1.08) drop-shadow(0 5px 5px rgba(120, 90, 90, 0.22));
-  outline: none !important;
-}
-
-/* 平滑动画 */
+/* 所有选择泡泡：统一过渡 */
 #booking-category-grid .booking-inline-option,
 #booking-category-grid .booking-category-inline-content button,
 #booking-category-grid .booking-game-next button,
 #booking-category-grid .booking-virtual-next button {
-  transition: all .22s ease !important;
+  transition:
+    transform 0.22s ease,
+    filter 0.22s ease,
+    box-shadow 0.22s ease !important;
+}
+
+/* 隐藏多选框本身，保留原本勾选功能 */
+#booking-category-grid .booking-inline-option {
+  position: relative;
+}
+
+#booking-category-grid .booking-inline-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* 所有选中的泡泡：统一凸起 */
+#booking-category-grid .booking-inline-option:has(input:checked),
+#booking-category-grid .booking-category-inline-content button.selected,
+#booking-category-grid .booking-game-next button.selected,
+#booking-category-grid .booking-virtual-next button.selected {
+  transform: translateY(-3px) scale(1.035) !important;
+  filter: brightness(1.08)
+    drop-shadow(0 5px 6px rgba(120, 90, 90, 0.22));
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 按下时轻轻压下 */
+#booking-category-grid .booking-inline-option:active,
+#booking-category-grid .booking-category-inline-content button:active,
+#booking-category-grid .booking-game-next button:active,
+#booking-category-grid .booking-virtual-next button:active {
+  transform: scale(0.96) !important;
 }
