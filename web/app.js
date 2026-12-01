@@ -416,6 +416,16 @@ function closeBookingCategory() {
   appState.selectedCategory = null;
 }
 
+
+function bindNavigation() {
+  document.querySelectorAll("[data-navigate]").forEach(button => {
+    button.addEventListener("click", () => {
+      navigateTo(button.dataset.navigate);
+    });
+  });
+}
+
+   
 function bindCategoryButtons() {
   document.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
