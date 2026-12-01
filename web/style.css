@@ -3328,3 +3328,33 @@ img {
   z-index: 100000;
   pointer-events: auto !important;
 }
+
+
+/* TT STUDIO — Clear Selection Feedback */
+
+.booking-inline-option:has(input:checked) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(120, 90, 90, 0.16);
+}
+
+.booking-inline-option input:checked + span {
+  font-weight: 800;
+}
+
+.booking-inline-content button.selected,
+.booking-game-next button.selected,
+.booking-virtual-next button.selected {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(120, 90, 90, 0.18);
+}
+
+.booking-inline-content button,
+.booking-game-next button,
+.booking-virtual-next button,
+.booking-inline-option {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
