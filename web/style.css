@@ -3351,14 +3351,6 @@ img {
   position: relative;
 }
 
-#booking-category-grid .booking-inline-option input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
 /* 所有选中的泡泡：统一凸起 */
 #booking-category-grid .booking-inline-option:has(input:checked),
 #booking-category-grid .booking-category-inline-content button.selected,
