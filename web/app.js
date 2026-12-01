@@ -195,38 +195,69 @@
 
   /* Service category selection */
 
-  function selectCategory(category) {
-    if (!categoryNames[category]) return;
+  
+function selectCategory(category) {
+  if (!categoryNames[category]) return;
 
-    appState.selectedCategory = category;
+  navigateTo("booking");
+  openBookingCategory(category);
+}
 
-    const selectedServices = document.getElementById(
-      "booking-selected-services"
-    );
+function openBookingCategory(category) {
+  if (!categoryNames[category]) return;
 
-    if (selectedServices) {
-      selectedServices.textContent =
-        `已选择服务分类：${categoryNames[category]}`;
-    }
+  appState.selectedCategory = category;
 
-    navigateTo("booking");
-  }
+  const grid = document.getElementById("booking-category-grid");
+  const panel = document.getElementById("booking-category-panel");
+  const title = document.getElementById("booking-category-panel-title");
+  const options = document.getElementById("booking-service-options");
 
-  function bindNavigation() {
-    document.querySelectorAll("[data-navigate]").forEach((button) => {
-      button.addEventListener("click", () => {
-        navigateTo(button.dataset.navigate);
-      });
+  if (!grid || !panel || !title || !options) return;
+
+  grid.hidden = true;
+  panel.hidden = false;
+
+  title.textContent = categoryNames[category];
+
+  options.innerHTML = `
+    <p class="booking-section-hint">
+      正在为你准备…… ${categoryNames[category]} 服务选项～
+    </p>
+  `;
+}
+
+function closeBookingCategory() {
+  const grid = document.getElementById("booking-category-grid");
+  const panel = document.getElementById("booking-category-panel");
+
+  if (!grid || !panel) return;
+
+  panel.hidden = true;
+  grid.hidden = false;
+
+  appState.selectedCategory = null;
+}
+
+function bindCategoryButtons() {
+  document.querySelectorAll("[data-category]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectCategory(button.dataset.category);
     });
-  }
+  });
+}
 
-  function bindCategoryButtons() {
-    document.querySelectorAll("[data-category]").forEach((button) => {
-      button.addEventListener("click", () => {
-        selectCategory(button.dataset.category);
-      });
+function bindBookingCategoryButtons() {
+  document.querySelectorAll("[data-booking-category]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openBookingCategory(button.dataset.bookingCategory);
     });
-  }
+  });
+
+  document.getElementById("booking-category-close")
+    ?.addEventListener("click", closeBookingCategory);
+}
+
 
   /* Monthly Stars - Date helpers */
 
@@ -1178,6 +1209,7 @@ function initializeBookingDateTimeValidation() {
     initializeTelegram();
     bindNavigation();
     bindCategoryButtons();
+    bindBookingCategoryButtons();
     initializeBookingTime();
     bindAdminLogin();
     bindGoogleLogin();
