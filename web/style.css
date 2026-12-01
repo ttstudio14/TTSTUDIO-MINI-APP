@@ -3208,3 +3208,86 @@ img {
 #page-booking #booking-price-summary {
   background: rgba(255, 205, 190, 0.38);
 }
+
+
+/* =====================================
+   TT STUDIO — Booking Category Expansion
+===================================== */
+
+#booking-category-grid [hidden] {
+  display: none !important;
+}
+
+#booking-category-grid.has-expanded-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#booking-category-grid .booking-category-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#booking-category-grid .booking-category-card.is-expanded {
+  width: 100%;
+  min-height: 280px;
+  cursor: default;
+}
+
+.booking-category-inline-content {
+  width: 100%;
+  margin-top: 16px;
+  animation: bookingInlineReveal 0.3s ease both;
+}
+
+.booking-inline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.booking-inline-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.booking-inline-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-inline-subtitle {
+  margin-top: 16px;
+}
+
+.booking-inline-text-input {
+  width: 100%;
+}
+
+@keyframes bookingInlineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  #booking-category-grid:not(.has-expanded-card) {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+  }
+
+  #booking-category-grid:not(.has-expanded-card)
+  .booking-category-card {
+    flex: 0 0 42%;
+  }
+}
