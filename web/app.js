@@ -321,6 +321,28 @@ const simpleServiceOptions = {
     lines.push("<p>虚拟恋人额外通话：价格尚未设定，暂未计入</p>");
   }
 
+  // 夜单费用：11:30 PM 至早上 7:00 AM 前
+  const bookingHour = Number(
+    document.getElementById("booking-hour")?.value
+  );
+  const bookingMinute = Number(
+    document.getElementById("booking-minute")?.value
+  );
+  const bookingPeriod =
+    document.getElementById("booking-period")?.value;
+
+  if (lines.length > 0 && bookingPeriod && bookingHour > 0) {
+    const hour24 =
+      (bookingHour % 12) + (bookingPeriod === "PM" ? 12 : 0);
+
+    const startMinutes = hour24 * 60 + bookingMinute;
+
+    if (startMinutes >= 1410 || startMinutes < 420) {
+      lines.push("<p>夜单费用：RM5.00</p>");
+      total += 5;
+    }
+  }
+      
   if (lines.length === 0) {
     details.textContent = "请选择服务后查看价格哟～";
   } else {
@@ -425,6 +447,7 @@ function renderBookingExtraOptions(container, category) {
             item !== input.value
           );
       }
+             updateBookingPrice();
     });
   });
 }
@@ -567,6 +590,7 @@ function renderBookingCategoryContent(category, container) {
       }
 
       renderBookingExtraOptions(container, category);
+      updateBookingPrice();
     });
   });
 
@@ -584,6 +608,7 @@ renderBookingExtraOptions(container, category);
         button.classList.add("selected");
 
         renderGameNext(container);
+         updateBookingPrice();
       });
     });
 
@@ -604,6 +629,7 @@ renderBookingExtraOptions(container, category);
         button.classList.add("selected");
 
         renderVirtualNext(container);
+        updateBookingPrice();
       });
     });
 
@@ -660,6 +686,7 @@ function renderGameNext(container) {
           .forEach(item => item.classList.remove("selected"));
 
         button.classList.add("selected");
+        updateBookingPrice();
       });
     });
    renderBookingExtraOptions(next, "game");
@@ -717,6 +744,7 @@ function renderVirtualNext(container) {
           .forEach(item => item.classList.remove("selected"));
 
         button.classList.add("selected");
+        updateBookingPrice();
       });
     });
 
@@ -731,6 +759,7 @@ function renderVirtualNext(container) {
           bookingSelections.virtual.addons =
             addons.filter(item => item !== input.value);
         }
+         updateBookingPrice();
       });
     });
 }
@@ -1598,6 +1627,7 @@ function initializeBookingTime() {
 
       quantities[duration] = nextValue;
       updateBookingTime();
+      updateBookingPrice();
     });
   });
 
@@ -1606,6 +1636,7 @@ function initializeBookingTime() {
     input.addEventListener("change", () => {
       updateAvailableTimes();
       updateBookingTime();
+      updateBookingPrice();
     });
   });
 
@@ -1738,6 +1769,7 @@ function initializeBookingDateTimeValidation() {
     bindCategoryButtons();
     bindBookingCategoryButtons();
     initializeBookingTime();
+    updateBookingPrice();
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
