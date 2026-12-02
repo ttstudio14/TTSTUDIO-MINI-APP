@@ -86,6 +86,11 @@
     selectedCategory: null
   };
 
+   const bookingDurationQuantities = {
+  30: 0,
+  60: 1
+};
+   
   function initializeTelegram() {
     if (!telegram) return;
 
