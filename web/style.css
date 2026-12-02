@@ -3365,14 +3365,23 @@ img {
 }
 
 
+
 /* =====================================
-   TT STUDIO — Heart Jelly Selection
-   Unified 3D Jelly Buttons
+   TT STUDIO — Creamy Heart Jelly
+   Unified Booking Selection
 ===================================== */
 
+/* Category visibility */
+#booking-category-grid .booking-category-card[hidden],
+#booking-category-grid.has-expanded-card
+.booking-category-card:not(.is-expanded) {
+  display: none !important;
+}
+
+/* Content */
 .booking-category-inline-content {
   width: 100%;
-  margin-top: 16px;
+  margin-top: 18px;
   animation: bookingInlineReveal .3s ease both;
 }
 
@@ -3381,40 +3390,47 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  font-size: 17px;
+  font-weight: 900;
 }
 
 .booking-inline-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 12px;
+  margin-top: 14px;
 }
 
-/* All selection buttons */
+/* All selection options */
 #booking-category-grid .booking-inline-options button,
 #booking-category-grid .booking-inline-option {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 11px 30px 11px 17px;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 18px;
-  background: linear-gradient(145deg, #FFF8FB, #F9E2ED 65%, #FCEEF4);
+  min-height: 54px;
+  padding: 14px 40px 14px 20px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #FFF9FC,
+    #F8E2EC 65%,
+    #FCEEF4
+  );
   color: #79596A;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   box-shadow:
-    0 5px 10px rgba(170,125,145,.12),
-    inset 0 3px 5px rgba(255,255,255,.95),
-    inset 0 -3px 6px rgba(190,140,160,.10);
+    0 7px 13px rgba(170,125,145,.15),
+    inset 0 3px 6px rgba(255,255,255,.98),
+    inset 0 -4px 7px rgba(190,140,160,.12);
   cursor: pointer;
   box-sizing: border-box;
-  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+  transition: all .23s ease;
 }
 
-/* Hide original blue checkbox */
+/* Hide native checkbox but keep selection */
 #booking-category-grid .booking-inline-option {
   gap: 0;
 }
@@ -3427,58 +3443,61 @@ img {
   pointer-events: none;
 }
 
-/* Selected multi-select options */
-#booking-category-grid .booking-inline-option:has(input:checked) {
-  transform: translateY(-3px) scale(1.025);
-  background: linear-gradient(145deg, #FCE5EF, #F2C9DC 65%, #F9E0EB);
-  box-shadow:
-    0 8px 15px rgba(190,125,155,.20),
-    inset 0 3px 6px rgba(255,255,255,.95),
-    inset 0 -3px 6px rgba(190,120,150,.12);
-}
-
-#booking-category-grid .booking-inline-option:has(input:checked)::after {
-  content: "♥";
-  position: absolute;
-  top: 5px;
-  right: 9px;
-  color: #D987AC;
-  font-size: 12px;
-}
-
-/* Selected single-select buttons */
+/* Selected jelly */
+#booking-category-grid .booking-inline-option:has(input:checked),
 #booking-category-grid .booking-inline-options button.selected {
   transform: translateY(-3px) scale(1.025);
-  background: linear-gradient(145deg, #FCE5EF, #F2C9DC 65%, #F9E0EB);
+  background: linear-gradient(
+    145deg,
+    #FCEAF2,
+    #F0CDDE 65%,
+    #F9E5EE
+  );
   box-shadow:
-    0 8px 15px rgba(190,125,155,.20),
-    inset 0 3px 6px rgba(255,255,255,.95),
-    inset 0 -3px 6px rgba(190,120,150,.12);
+    0 9px 17px rgba(180,120,150,.22),
+    inset 0 4px 7px rgba(255,255,255,.98),
+    inset 0 -4px 8px rgba(180,120,150,.14);
 }
 
+/* White carved-out heart */
+#booking-category-grid .booking-inline-option:has(input:checked)::after,
 #booking-category-grid .booking-inline-options button.selected::after {
-  content: "♥";
+  content: "♡";
   position: absolute;
-  top: 5px;
+  top: 4px;
   right: 9px;
-  color: #D987AC;
-  font-size: 12px;
+  color: rgba(255,255,255,.98);
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 900;
+  text-shadow:
+    0 1px 1px rgba(255,255,255,.9),
+    0 -1px 1px rgba(160,110,135,.35);
+  pointer-events: none;
 }
 
-/* Press animation */
+/* Press effect */
 #booking-category-grid .booking-inline-options button:active,
 #booking-category-grid .booking-inline-option:active {
   transform: scale(.96);
 }
 
-.booking-inline-subtitle {
-  margin-top: 16px;
+/* Subtitles */
+#booking-category-grid .booking-inline-subtitle {
+  margin-top: 19px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #79596A;
 }
 
+/* Game name input */
 .booking-inline-text-input {
   width: 100%;
+  min-height: 48px;
+  font-size: 15px;
 }
 
+/* Animation */
 @keyframes bookingInlineReveal {
   from {
     opacity: 0;
