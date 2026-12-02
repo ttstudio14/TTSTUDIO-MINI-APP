@@ -3401,15 +3401,18 @@ img {
   margin-top: 14px;
 }
 
-/* All selection options */
-#booking-category-grid .booking-inline-options button,
+
+/* =====================================
+   Multi-select Only — Heart Jelly
+===================================== */
+
 #booking-category-grid .booking-inline-option {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 54px;
-  padding: 14px 40px 14px 20px;
+  padding: 14px 38px 14px 20px;
   border: 1px solid rgba(255,255,255,.95);
   border-radius: 20px;
   background: linear-gradient(
@@ -3427,14 +3430,11 @@ img {
     inset 0 -4px 7px rgba(190,140,160,.12);
   cursor: pointer;
   box-sizing: border-box;
-  transition: all .23s ease;
-}
-
-/* Hide native checkbox but keep selection */
-#booking-category-grid .booking-inline-option {
   gap: 0;
+  transition: transform .23s ease, box-shadow .23s ease;
 }
 
+/* Hide original checkbox */
 #booking-category-grid .booking-inline-option input {
   position: absolute;
   width: 1px;
@@ -3443,9 +3443,8 @@ img {
   pointer-events: none;
 }
 
-/* Selected jelly */
-#booking-category-grid .booking-inline-option:has(input:checked),
-#booking-category-grid .booking-inline-options button.selected {
+/* Selected multi-select */
+#booking-category-grid .booking-inline-option:has(input:checked) {
   transform: translateY(-3px) scale(1.025);
   background: linear-gradient(
     145deg,
@@ -3459,28 +3458,23 @@ img {
     inset 0 -4px 8px rgba(180,120,150,.14);
 }
 
-/* White carved-out heart */
-#booking-category-grid .booking-inline-option:has(input:checked)::after,
-#booking-category-grid .booking-inline-options button.selected::after {
+/* White hollow heart */
+#booking-category-grid .booking-inline-option:has(input:checked)::after {
   content: "♡";
   position: absolute;
   top: 4px;
   right: 9px;
-  color: rgba(255,255,255,.98);
+  color: #FFFFFF;
   font-size: 20px;
   line-height: 1;
-  font-weight: 900;
-  text-shadow:
-    0 1px 1px rgba(255,255,255,.9),
-    0 -1px 1px rgba(160,110,135,.35);
+  text-shadow: 0 1px 2px rgba(150,100,125,.35);
   pointer-events: none;
 }
 
-/* Press effect */
-#booking-category-grid .booking-inline-options button:active,
 #booking-category-grid .booking-inline-option:active {
   transform: scale(.96);
 }
+
 
 /* Subtitles */
 #booking-category-grid .booking-inline-subtitle {
