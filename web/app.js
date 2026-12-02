@@ -220,28 +220,59 @@ const simpleServiceOptions = {
   other: ["哄睡", "挂睡", "叫醒", "陪看", "头像单"]
 };
 
+
 function renderBookingExtraOptions(container, category) {
   let available = [];
 
-  if (category === "chat" && bookingSelections.chat.length > 0) {
-    available = ["甜蜜单"];
-  }
+  const hasChat = bookingSelections.chat.length > 0;
+  const hasGame = !!bookingSelections.game.platform;
+  const hasVirtual = !!bookingSelections.virtual.mode;
+  const hasOther = bookingSelections.other.length > 0;
 
-  if (category === "game") {
-    available = ["甜蜜单", "包赢"];
-  }
+  // 虚拟恋人 + 陪玩：甜蜜单自动包含
+  const sweetIncluded = hasVirtual && hasGame;
 
-  if (category === "other") {
-    const eligible = ["哄睡", "叫醒", "陪看"];
+  // 判断整张订单是否有陪玩
+  if (hasGame) {
+    available = ["包赢"];
 
-    if (bookingSelections.other.some(item => eligible.includes(item))) {
-      available = ["甜蜜单"];
+    if (!sweetIncluded) {
+      available.unshift("甜蜜单");
     }
   }
 
-  bookingSelections.extras = bookingSelections.extras.filter(
-    item => available.includes(item)
-  );
+  // 陪聊单独可选甜蜜单
+  if (hasChat && !hasGame && !hasVirtual) {
+    available.push("甜蜜单");
+  }
+
+  // 其他服务：指定项目可选甜蜜单
+  const eligibleOther = ["哄睡", "叫醒", "陪看"];
+
+  if (
+    hasOther &&
+    !hasGame &&
+    !hasVirtual &&
+    bookingSelections.other.some(item =>
+      eligibleOther.includes(item)
+    )
+  ) {
+    available.push("甜蜜单");
+  }
+
+  // 去除重复选项
+  available = [...new Set(available)];
+
+  // 自动包含甜蜜单时，不再要求顾客额外选择
+  if (sweetIncluded) {
+    bookingSelections.extras =
+      bookingSelections.extras.filter(item => item !== "甜蜜单");
+  }
+
+  bookingSelections.extras =
+    bookingSelections.extras.filter(item =>
+      available.includes(item)
+    );
 
   let box = container.querySelector(".booking-extra-options");
 
@@ -281,11 +312,14 @@ function renderBookingExtraOptions(container, category) {
         }
       } else {
         bookingSelections.extras =
-          bookingSelections.extras.filter(item => item !== input.value);
+          bookingSelections.extras.filter(item =>
+            item !== input.value
+          );
       }
     });
   });
 }
+
    
 function selectCategory(category) {
   if (!categoryNames[category]) return;
