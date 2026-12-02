@@ -211,7 +211,8 @@ const bookingSelections = {
     mode: "",
     duration: "",
     addons: []
-  }
+  },
+  extras: []
 };
 
 const simpleServiceOptions = {
@@ -219,6 +220,73 @@ const simpleServiceOptions = {
   other: ["哄睡", "挂睡", "叫醒", "陪看", "头像单"]
 };
 
+function renderBookingExtraOptions(container, category) {
+  let available = [];
+
+  if (category === "chat" && bookingSelections.chat.length > 0) {
+    available = ["甜蜜单"];
+  }
+
+  if (category === "game") {
+    available = ["甜蜜单", "包赢"];
+  }
+
+  if (category === "other") {
+    const eligible = ["哄睡", "叫醒", "陪看"];
+
+    if (bookingSelections.other.some(item => eligible.includes(item))) {
+      available = ["甜蜜单"];
+    }
+  }
+
+  bookingSelections.extras = bookingSelections.extras.filter(
+    item => available.includes(item)
+  );
+
+  let box = container.querySelector(".booking-extra-options");
+
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "booking-extra-options";
+    container.appendChild(box);
+  }
+
+  if (!available.length) {
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = `
+    <p class="booking-inline-subtitle">额外选项（可多选）</p>
+    <div class="booking-inline-options">
+      ${available.map(option => `
+        <label class="booking-inline-option">
+          <input
+            type="checkbox"
+            value="${option}"
+            data-booking-extra
+            ${bookingSelections.extras.includes(option) ? "checked" : ""}
+          >
+          <span>${option} +RM${option === "甜蜜单" ? 3 : 10}</span>
+        </label>
+      `).join("")}
+    </div>
+  `;
+
+  box.querySelectorAll("[data-booking-extra]").forEach(input => {
+    input.addEventListener("change", () => {
+      if (input.checked) {
+        if (!bookingSelections.extras.includes(input.value)) {
+          bookingSelections.extras.push(input.value);
+        }
+      } else {
+        bookingSelections.extras =
+          bookingSelections.extras.filter(item => item !== input.value);
+      }
+    });
+  });
+}
+   
 function selectCategory(category) {
   if (!categoryNames[category]) return;
 
@@ -344,19 +412,22 @@ function renderBookingCategoryContent(category, container) {
   /* Chat and Other multi-selection */
 
   container.querySelectorAll("[data-inline-service]")
-    .forEach(input => {
-      input.addEventListener("change", () => {
-        const selected = bookingSelections[category];
+  .forEach(input => {
+    input.addEventListener("change", () => {
+      const selected = bookingSelections[category];
 
-        if (input.checked && !selected.includes(input.value)) {
-          selected.push(input.value);
-        } else if (!input.checked) {
-          bookingSelections[category] =
-            selected.filter(item => item !== input.value);
-        }
-      });
+      if (input.checked && !selected.includes(input.value)) {
+        selected.push(input.value);
+      } else if (!input.checked) {
+        bookingSelections[category] =
+          selected.filter(item => item !== input.value);
+      }
+
+      renderBookingExtraOptions(container, category);
     });
+  });
 
+renderBookingExtraOptions(container, category);
   /* Game platform */
 
   container.querySelectorAll("[data-game-platform]")
@@ -448,6 +519,7 @@ function renderGameNext(container) {
         button.classList.add("selected");
       });
     });
+   renderBookingExtraOptions(next, "game");
 }
 
 /* Virtual Lover selection content */
