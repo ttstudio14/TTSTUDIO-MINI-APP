@@ -3482,14 +3482,6 @@ img {
   box-shadow: none !important;
 }
 
-/* 按下时轻轻压下 */
-#booking-category-grid .booking-inline-option:active,
-#booking-category-grid .booking-category-inline-content button:active,
-#booking-category-grid .booking-game-next button:active,
-#booking-category-grid .booking-virtual-next button:active {
-  transform: scale(0.96) !important;
-}
-
 /* TT STUDIO — Four Category Cards in One Row */
 
 #booking-category-grid:not(.has-expanded-card) {
