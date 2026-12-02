@@ -3210,34 +3210,165 @@ img {
 }
 
 
+
 /* =====================================
-   TT STUDIO — Booking Category Expansion
+   TT STUDIO — Creamy Jelly Category Cards
+   3D Glossy Jelly × Pastel Cream
 ===================================== */
 
 #booking-category-grid [hidden] {
   display: none !important;
 }
 
-#booking-category-grid.has-expanded-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+/* Four cards in one row */
+#booking-category-grid:not(.has-expanded-card) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  overflow: visible !important;
 }
 
+/* Base jelly card */
 #booking-category-grid .booking-category-card {
+  position: relative;
+  isolation: isolate;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 7px;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 112px;
+  padding: 13px 5px !important;
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 23px;
+
   cursor: pointer;
-  transition: all 0.3s ease;
+  overflow: hidden;
+
+  box-shadow:
+    0 7px 14px rgba(150, 120, 130, .15),
+    inset 0 3px 5px rgba(255,255,255,.95),
+    inset 0 -5px 8px rgba(180,140,150,.12);
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    filter .28s ease;
+}
+
+/* Jelly glossy highlight */
+#booking-category-grid .booking-category-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 5px;
+  left: 9%;
+  width: 82%;
+  height: 35%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.78),
+    rgba(255,255,255,0)
+  );
+  pointer-events: none;
+}
+
+/* Soft jelly shine */
+#booking-category-grid .booking-category-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.28),
+    transparent 48%,
+    rgba(255,255,255,.12)
+  );
+  pointer-events: none;
+}
+
+/* Four pastel colors */
+#booking-category-grid .booking-category-card:nth-child(1) {
+  background: linear-gradient(145deg, #FFEAF2, #F7CFE0 58%, #FCE4ED);
+}
+
+#booking-category-grid .booking-category-card:nth-child(2) {
+  background: linear-gradient(145deg, #E7F8F0, #C8EBDD 58%, #E3F5EC);
+}
+
+#booking-category-grid .booking-category-card:nth-child(3) {
+  background: linear-gradient(145deg, #F4EAFE, #E0D0F3 58%, #F0E5FA);
+}
+
+#booking-category-grid .booking-category-card:nth-child(4) {
+  background: linear-gradient(145deg, #FFF5DE, #F5E2B9 58%, #FFF1D4);
+}
+
+/* Centered title */
+#booking-category-grid .booking-category-card strong {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: clamp(11px, 2.8vw, 14px);
+  font-weight: 900;
+  line-height: 1.35;
+  position: relative;
+  z-index: 1;
+}
+
+/* Description directly below title */
+#booking-category-grid .booking-category-card small {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: clamp(8px, 2vw, 10px);
+  line-height: 1.45;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  opacity: .82;
+}
+
+/* Press animation */
+#booking-category-grid .booking-category-card:active {
+  transform: scale(.96) translateY(2px);
+  box-shadow:
+    0 2px 5px rgba(150,120,130,.14),
+    inset 0 3px 8px rgba(180,140,150,.16);
+}
+
+/* Expanded category */
+#booking-category-grid.has-expanded-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px;
 }
 
 #booking-category-grid .booking-category-card.is-expanded {
-  width: 100%;
-  min-height: 280px;
+  width: 100% !important;
+  min-height: 150px;
   cursor: default;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 22px rgba(150,120,130,.19),
+    inset 0 4px 7px rgba(255,255,255,.95),
+    inset 0 -5px 9px rgba(180,140,150,.12);
 }
 
+/* Inline options */
 .booking-category-inline-content {
   width: 100%;
   margin-top: 16px;
-  animation: bookingInlineReveal 0.3s ease both;
+  animation: bookingInlineReveal .3s ease both;
 }
 
 .booking-inline-heading {
@@ -3279,18 +3410,6 @@ img {
   }
 }
 
-@media (max-width: 600px) {
-  #booking-category-grid:not(.has-expanded-card) {
-    display: flex;
-    overflow-x: auto;
-    gap: 12px;
-  }
-
-  #booking-category-grid:not(.has-expanded-card)
-  .booking-category-card {
-    flex: 0 0 42%;
-  }
-}
 
 
 
