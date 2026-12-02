@@ -3370,3 +3370,24 @@ img {
 #booking-category-grid .booking-virtual-next button:active {
   transform: scale(0.96) !important;
 }
+
+/* TT STUDIO — Four Category Cards in One Row */
+
+#booking-category-grid:not(.has-expanded-card) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  overflow: visible !important;
+}
+
+#booking-category-grid:not(.has-expanded-card)
+.booking-category-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+}
+
+#booking-category-grid.has-expanded-card {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
