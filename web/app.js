@@ -592,6 +592,51 @@ function renderVirtualNext(container) {
     });
 }
 
+/* Open category — Multi-category booking */
+
+function openBookingCategory(category) {
+  if (!categoryNames[category]) return;
+
+  const grid = document.getElementById("booking-category-grid");
+  if (!grid) return;
+
+  appState.selectedCategory = category;
+
+  grid.classList.remove("has-expanded-card");
+
+  grid.querySelectorAll("[data-booking-category]").forEach(card => {
+    card.hidden = false;
+  });
+
+  const card = grid.querySelector(
+    `[data-booking-category="${category}"]`
+  );
+
+  if (!card) return;
+
+  card.classList.add("is-expanded");
+
+  let content = card.querySelector(
+    ".booking-category-inline-content"
+  );
+
+  if (!content) {
+    content = document.createElement("div");
+    content.className = "booking-category-inline-content";
+
+    content.addEventListener("click", event => {
+      event.stopPropagation();
+    });
+
+    card.appendChild(content);
+  }
+
+  renderBookingCategoryContent(category, content);
+
+  const oldPanel = document.getElementById("booking-category-panel");
+  if (oldPanel) oldPanel.hidden = true;
+}
+   
 /* Close category */
 
 function closeBookingCategory() {
