@@ -1329,7 +1329,7 @@ function initializeBookingTime() {
 
 
 function initializeBookingTime() {
-  const quantities = { 30: 0, 60: 1 };
+    const quantities = bookingDurationQuantities;
 
   const quantity30 = document.getElementById("quantity-30");
   const quantity60 = document.getElementById("quantity-60");
