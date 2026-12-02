@@ -267,7 +267,7 @@ function renderBookingExtraOptions(container, category) {
             data-booking-extra
             ${bookingSelections.extras.includes(option) ? "checked" : ""}
           >
-          <span>${option} +RM${option === "甜蜜单" ? 3 : 10}</span>
+          <span>${option}</span>
         </label>
       `).join("")}
     </div>
