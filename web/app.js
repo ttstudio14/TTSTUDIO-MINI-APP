@@ -225,6 +225,110 @@ const simpleServiceOptions = {
   other: ["哄睡", "挂睡", "叫醒", "陪看", "头像单"]
 };
 
+   function updateBookingPrice() {
+  const details = document.getElementById("booking-price-details");
+  const totalElement = document.getElementById("booking-final-total");
+
+  if (!details || !totalElement) return;
+
+  const prices = {
+    chat: {
+      "打字": { 30: 7, 60: 13 },
+      "树洞": { 30: 7, 60: 13 },
+      "语音条": { 30: 10, 60: 16 },
+      "语音通话": { 30: 14, 60: 22 },
+      "视频通话": { 30: 20, 60: 30 }
+    },
+    game: {
+      "端游-技术": { 30: 20, 60: 35 },
+      "端游-娱乐": { 30: 14, 60: 21 },
+      "手游-技术": { 30: 13, 60: 18 },
+      "手游-娱乐": { 30: 10, 60: 15 }
+    },
+    other: {
+      "哄睡": { 30: 15, 60: 20 },
+      "挂睡": { 30: 5, 60: 8 },
+      "叫醒": { 30: 9, 60: 14 },
+      "陪看": { 30: 15, 60: 25 }
+    }
+  };
+
+  const qty30 = bookingDurationQuantities[30] || 0;
+  const qty60 = bookingDurationQuantities[60] || 0;
+  const lines = [];
+  let total = 0;
+
+  function addDurationService(name, rate) {
+    const amount = rate[30] * qty30 + rate[60] * qty60;
+    if (amount > 0) {
+      lines.push(`<p>${name} × ${qty30 * 30 + qty60 * 60}分钟：RM${amount.toFixed(2)}</p>`);
+      total += amount;
+    }
+  }
+
+  bookingSelections.chat.forEach(name => {
+    addDurationService(name, prices.chat[name]);
+  });
+
+  if (bookingSelections.game.platform && bookingSelections.game.type) {
+    const key = `${bookingSelections.game.platform}-${bookingSelections.game.type}`;
+    addDurationService(`陪玩（${bookingSelections.game.platform}・${bookingSelections.game.type}）`, prices.game[key]);
+  }
+
+  bookingSelections.other.forEach(name => {
+    if (name === "头像单") {
+      lines.push("<p>头像单：RM18.00</p>");
+      total += 18;
+    } else {
+      addDurationService(name, prices.other[name]);
+    }
+  });
+
+  const virtualPrices = {
+    "1小时": { "不买断": 30, "买断": 40 },
+    "1天": { "不买断": 259, "买断": 348 },
+    "1星期": { "不买断": 838, "买断": 888 },
+    "1个月": { "不买断": 2179, "买断": 2388 }
+  };
+
+  if (
+    bookingSelections.virtual.mode &&
+    bookingSelections.virtual.duration
+  ) {
+    const amount =
+      virtualPrices[bookingSelections.virtual.duration]?.[bookingSelections.virtual.mode];
+
+    if (amount !== undefined) {
+      lines.push(`<p>虚拟恋人（${bookingSelections.virtual.duration}・${bookingSelections.virtual.mode}）：RM${amount.toFixed(2)}</p>`);
+      total += amount;
+    }
+  }
+
+  const sweetIncluded =
+    !!bookingSelections.virtual.mode && !!bookingSelections.game.platform;
+
+  if (sweetIncluded || bookingSelections.extras.includes("甜蜜单")) {
+    lines.push("<p>甜蜜单：RM3.00</p>");
+    total += 3;
+  }
+
+  if (bookingSelections.extras.includes("包赢")) {
+    lines.push("<p>包赢：RM10.00</p>");
+    total += 10;
+  }
+
+  if (bookingSelections.virtual.addons.length > 0) {
+    lines.push("<p>虚拟恋人额外通话：价格尚未设定，暂未计入</p>");
+  }
+
+  if (lines.length === 0) {
+    details.textContent = "请选择服务后查看价格哟～";
+  } else {
+    details.innerHTML = lines.join("");
+  }
+
+  totalElement.textContent = `RM${total.toFixed(2)}`;
+}
 
 function renderBookingExtraOptions(container, category) {
   let available = [];
