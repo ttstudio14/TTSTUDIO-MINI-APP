@@ -215,7 +215,8 @@ const bookingSelections = {
   virtual: {
     mode: "",
     duration: "",
-    addons: []
+    addons: [],
+    addonDurations: {}
   },
   extras: []
 };
@@ -317,9 +318,23 @@ const simpleServiceOptions = {
     total += 10;
   }
 
-  if (bookingSelections.virtual.addons.length > 0) {
-    lines.push("<p>虚拟恋人额外通话：价格尚未设定，暂未计入</p>");
+  
+bookingSelections.virtual.addons.forEach(name => {
+  const minutes = bookingSelections.virtual.addonDurations[name];
+
+  if (!minutes) {
+    lines.push(`<p>${name}：请选择时长</p>`);
+    return;
   }
+
+  const amount = prices.chat[name][minutes];
+
+  lines.push(
+    `<p>虚拟恋人额外${name}（${minutes}分钟）：RM${amount.toFixed(2)}</p>`
+  );
+  total += amount;
+});
+
 
   // 夜单费用：11:30 PM 至早上 7:00 AM 前
   const bookingHour = Number(
@@ -694,11 +709,13 @@ function renderGameNext(container) {
 
 /* Virtual Lover selection content */
 
+
 function renderVirtualNext(container) {
   const next = container.querySelector(".booking-virtual-next");
   if (!next) return;
 
   const durations = ["1小时", "1天", "1星期", "1个月"];
+  const addons = ["语音通话", "视频通话"];
 
   next.innerHTML = `
     <p class="booking-inline-subtitle">选择陪伴时长</p>
@@ -715,35 +732,41 @@ function renderVirtualNext(container) {
 
     <p class="booking-inline-subtitle">额外加购服务</p>
 
-    <div class="booking-inline-options">
-      <label class="booking-inline-option">
-        <input type="checkbox"
-          value="语音通话"
-          data-virtual-addon
-          ${bookingSelections.virtual.addons.includes("语音通话") ? "checked" : ""}>
-        <span>语音通话</span>
-      </label>
+    ${addons.map(name => `
+      <div class="booking-inline-option">
+        <label>
+          <input type="checkbox"
+            value="${name}"
+            data-virtual-addon
+            ${bookingSelections.virtual.addons.includes(name) ? "checked" : ""}>
+          <span>${name}</span>
+        </label>
 
-      <label class="booking-inline-option">
-        <input type="checkbox"
-          value="视频通话"
-          data-virtual-addon
-          ${bookingSelections.virtual.addons.includes("视频通话") ? "checked" : ""}>
-        <span>视频通话</span>
-      </label>
-    </div>
+        ${bookingSelections.virtual.addons.includes(name) ? `
+          <div class="booking-inline-options">
+            <button type="button"
+              data-addon-name="${name}"
+              data-addon-minutes="30"
+              class="${bookingSelections.virtual.addonDurations[name] === 30 ? "selected" : ""}">
+              30分钟
+            </button>
+            <button type="button"
+              data-addon-name="${name}"
+              data-addon-minutes="60"
+              class="${bookingSelections.virtual.addonDurations[name] === 60 ? "selected" : ""}">
+              1小时
+            </button>
+          </div>
+        ` : ""}
+      </div>
+    `).join("")}
   `;
 
   next.querySelectorAll("[data-virtual-duration]")
     .forEach(button => {
       button.addEventListener("click", () => {
-        bookingSelections.virtual.duration =
-          button.dataset.virtualDuration;
-
-        next.querySelectorAll("[data-virtual-duration]")
-          .forEach(item => item.classList.remove("selected"));
-
-        button.classList.add("selected");
+        bookingSelections.virtual.duration = button.dataset.virtualDuration;
+        renderVirtualNext(container);
         updateBookingPrice();
       });
     });
@@ -751,20 +774,35 @@ function renderVirtualNext(container) {
   next.querySelectorAll("[data-virtual-addon]")
     .forEach(input => {
       input.addEventListener("change", () => {
-        const addons = bookingSelections.virtual.addons;
+        const name = input.value;
 
-        if (input.checked && !addons.includes(input.value)) {
-          addons.push(input.value);
-        } else if (!input.checked) {
+        if (input.checked) {
+          if (!bookingSelections.virtual.addons.includes(name)) {
+            bookingSelections.virtual.addons.push(name);
+          }
+        } else {
           bookingSelections.virtual.addons =
-            addons.filter(item => item !== input.value);
+            bookingSelections.virtual.addons.filter(item => item !== name);
+          delete bookingSelections.virtual.addonDurations[name];
         }
-         updateBookingPrice();
+
+        renderVirtualNext(container);
+        updateBookingPrice();
+      });
+    });
+
+  next.querySelectorAll("[data-addon-name]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.addonName;
+        bookingSelections.virtual.addonDurations[name] =
+          Number(button.dataset.addonMinutes);
+
+        renderVirtualNext(container);
+        updateBookingPrice();
       });
     });
 }
-
-
    
 /* Close category */
 
@@ -1642,6 +1680,18 @@ function initializeBookingTime() {
 
   // 提交时再次检查，防止预约过去的时间
   form.addEventListener("submit", event => {
+     
+    const missingAddonDuration =
+      bookingSelections.virtual.addons.some(name =>
+        !bookingSelections.virtual.addonDurations[name]
+      );
+
+    if (missingAddonDuration) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      alert("请先选择额外通话服务的时长哦 ♡");
+      return;
+    }
     updateAvailableTimes();
 
     const now = getMalaysiaTime();
