@@ -3364,7 +3364,12 @@ img {
     inset 0 -5px 9px rgba(180,140,150,.12);
 }
 
-/* Inline options */
+
+/* =====================================
+   TT STUDIO — Heart Jelly Selection
+   Unified 3D Jelly Buttons
+===================================== */
+
 .booking-category-inline-content {
   width: 100%;
   margin-top: 16px;
@@ -3385,10 +3390,85 @@ img {
   margin-top: 12px;
 }
 
-.booking-inline-option {
-  display: flex;
+/* All selection buttons */
+#booking-category-grid .booking-inline-options button,
+#booking-category-grid .booking-inline-option {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 30px 11px 17px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #FFF8FB, #F9E2ED 65%, #FCEEF4);
+  color: #79596A;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow:
+    0 5px 10px rgba(170,125,145,.12),
+    inset 0 3px 5px rgba(255,255,255,.95),
+    inset 0 -3px 6px rgba(190,140,160,.10);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+/* Hide original blue checkbox */
+#booking-category-grid .booking-inline-option {
+  gap: 0;
+}
+
+#booking-category-grid .booking-inline-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Selected multi-select options */
+#booking-category-grid .booking-inline-option:has(input:checked) {
+  transform: translateY(-3px) scale(1.025);
+  background: linear-gradient(145deg, #FCE5EF, #F2C9DC 65%, #F9E0EB);
+  box-shadow:
+    0 8px 15px rgba(190,125,155,.20),
+    inset 0 3px 6px rgba(255,255,255,.95),
+    inset 0 -3px 6px rgba(190,120,150,.12);
+}
+
+#booking-category-grid .booking-inline-option:has(input:checked)::after {
+  content: "♥";
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  color: #D987AC;
+  font-size: 12px;
+}
+
+/* Selected single-select buttons */
+#booking-category-grid .booking-inline-options button.selected {
+  transform: translateY(-3px) scale(1.025);
+  background: linear-gradient(145deg, #FCE5EF, #F2C9DC 65%, #F9E0EB);
+  box-shadow:
+    0 8px 15px rgba(190,125,155,.20),
+    inset 0 3px 6px rgba(255,255,255,.95),
+    inset 0 -3px 6px rgba(190,120,150,.12);
+}
+
+#booking-category-grid .booking-inline-options button.selected::after {
+  content: "♥";
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  color: #D987AC;
+  font-size: 12px;
+}
+
+/* Press animation */
+#booking-category-grid .booking-inline-options button:active,
+#booking-category-grid .booking-inline-option:active {
+  transform: scale(.96);
 }
 
 .booking-inline-subtitle {
@@ -3409,9 +3489,6 @@ img {
     transform: translateY(0);
   }
 }
-
-
-
 
 /* Fix booking expansion blocking bottom navigation */
 
