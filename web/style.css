@@ -3564,3 +3564,13 @@ img {
 #booking-category-grid.has-expanded-card {
   grid-template-columns: minmax(0, 1fr) !important;
 }
+
+/* Multi-category expansion layout fix */
+
+#booking-category-grid {
+  align-items: start !important;
+}
+
+#booking-category-grid .booking-category-card {
+  align-self: start !important;
+}
