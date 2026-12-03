@@ -213,11 +213,9 @@ const bookingSelections = {
     type: ""
   },
   virtual: {
-    mode: "",
-    duration: "",
-    addons: [],
-    addonDurations: {}
-  },
+  mode: "",
+  duration: ""
+},
   extras: []
 };
 
@@ -317,24 +315,6 @@ const simpleServiceOptions = {
     lines.push("<p>包赢：RM10.00</p>");
     total += 10;
   }
-
-  
-bookingSelections.virtual.addons.forEach(name => {
-  const minutes = bookingSelections.virtual.addonDurations[name];
-
-  if (!minutes) {
-    lines.push(`<p>${name}：请选择时长</p>`);
-    return;
-  }
-
-  const amount = prices.chat[name][minutes];
-
-  lines.push(
-    `<p>虚拟恋人额外${name}（${minutes}分钟）：RM${amount.toFixed(2)}</p>`
-  );
-  total += amount;
-});
-
 
   // 夜单费用：11:30 PM 至早上 7:00 AM 前
   const bookingHour = Number(
@@ -715,7 +695,6 @@ function renderVirtualNext(container) {
   if (!next) return;
 
   const durations = ["1小时", "1天", "1星期", "1个月"];
-  const addons = ["语音通话", "视频通话"];
 
   next.innerHTML = `
     <p class="booking-inline-subtitle">选择陪伴时长</p>
@@ -729,74 +708,13 @@ function renderVirtualNext(container) {
         </button>
       `).join("")}
     </div>
-
-    <p class="booking-inline-subtitle">额外加购服务</p>
-
-    ${addons.map(name => `
-      <div class="booking-inline-option">
-        <label>
-          <input type="checkbox"
-            value="${name}"
-            data-virtual-addon
-            ${bookingSelections.virtual.addons.includes(name) ? "checked" : ""}>
-          <span>${name}</span>
-        </label>
-
-        ${bookingSelections.virtual.addons.includes(name) ? `
-          <div class="booking-inline-options">
-            <button type="button"
-              data-addon-name="${name}"
-              data-addon-minutes="30"
-              class="${bookingSelections.virtual.addonDurations[name] === 30 ? "selected" : ""}">
-              30分钟
-            </button>
-            <button type="button"
-              data-addon-name="${name}"
-              data-addon-minutes="60"
-              class="${bookingSelections.virtual.addonDurations[name] === 60 ? "selected" : ""}">
-              1小时
-            </button>
-          </div>
-        ` : ""}
-      </div>
-    `).join("")}
   `;
 
   next.querySelectorAll("[data-virtual-duration]")
     .forEach(button => {
       button.addEventListener("click", () => {
-        bookingSelections.virtual.duration = button.dataset.virtualDuration;
-        renderVirtualNext(container);
-        updateBookingPrice();
-      });
-    });
-
-  next.querySelectorAll("[data-virtual-addon]")
-    .forEach(input => {
-      input.addEventListener("change", () => {
-        const name = input.value;
-
-        if (input.checked) {
-          if (!bookingSelections.virtual.addons.includes(name)) {
-            bookingSelections.virtual.addons.push(name);
-          }
-        } else {
-          bookingSelections.virtual.addons =
-            bookingSelections.virtual.addons.filter(item => item !== name);
-          delete bookingSelections.virtual.addonDurations[name];
-        }
-
-        renderVirtualNext(container);
-        updateBookingPrice();
-      });
-    });
-
-  next.querySelectorAll("[data-addon-name]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        const name = button.dataset.addonName;
-        bookingSelections.virtual.addonDurations[name] =
-          Number(button.dataset.addonMinutes);
+        bookingSelections.virtual.duration =
+          button.dataset.virtualDuration;
 
         renderVirtualNext(container);
         updateBookingPrice();
