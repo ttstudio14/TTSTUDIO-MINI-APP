@@ -3546,12 +3546,12 @@ img {
    TT STUDIO — Unified Bubble Selection
 ===================================== */
 
-/* TT STUDIO — Four Category Cards in One Row */
+/* TT STUDIO — Responsive 4 Category Cards */
 
 #booking-category-grid:not(.has-expanded-card) {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 10px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
   overflow: visible !important;
 }
 
@@ -3559,8 +3559,18 @@ img {
 .booking-category-card {
   width: 100% !important;
   min-width: 0 !important;
+  min-height: 138px;
+  padding: 16px 10px !important;
   flex: none !important;
   box-sizing: border-box !important;
+}
+
+/* Tablet and desktop */
+@media (min-width: 600px) {
+  #booking-category-grid:not(.has-expanded-card) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
 }
 
 #booking-category-grid.has-expanded-card {
