@@ -2870,6 +2870,7 @@ img {
 #page-booking select,
 #page-booking textarea {
   width: 100%;
+  box-sizing: border-box;
   min-height: 48px;
   padding: 12px 15px;
   border: 1.5px solid #ffffff;
@@ -2912,8 +2913,9 @@ img {
 
 #page-booking .booking-time-row {
   display: grid;
-  grid-template-columns: 1fr 0.8fr 0.9fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, .9fr);
   gap: 9px;
+  min-width: 0;
 }
 
 #page-booking .booking-time-row select {
