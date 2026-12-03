@@ -401,41 +401,36 @@ function renderBookingExtraOptions() {
     { name: "包赢", fee: "RM10", enabled: winEligible }
   ];
 
-  box.innerHTML = `
+      box.innerHTML = `
     <p class="booking-inline-subtitle">额外服务（可多选）</p>
 
-    <div class="booking-inline-options">
+    <div class="booking-extra-grid">
       ${options.map(option => `
-        <label class="booking-inline-option ${option.enabled ? "" : "is-locked"}">
-          <input
-            type="checkbox"
-            value="${option.name}"
-            data-booking-extra
-            ${option.enabled ? "" : "disabled"}
-            ${bookingSelections.extras.includes(option.name) ? "checked" : ""}
-          >
-          <span>
-            ${option.name} · ${option.fee}
-            ${option.enabled ? "" : "（暂未开放）"}
-          </span>
-        </label>
+        <button
+          type="button"
+          class="booking-extra-tile ${option.enabled ? "" : "is-locked"} ${bookingSelections.extras.includes(option.name) ? "selected" : ""}"
+          data-booking-extra="${option.name}"
+          ${option.enabled ? "" : "disabled"}
+        >
+          <span>${option.name}</span>
+          <small>${option.fee}</small>
+        </button>
       `).join("")}
     </div>
   `;
 
-  box.querySelectorAll("[data-booking-extra]").forEach(input => {
-    input.addEventListener("change", () => {
-      if (input.checked) {
-        if (!bookingSelections.extras.includes(input.value)) {
-          bookingSelections.extras.push(input.value);
-        }
-      } else {
+  box.querySelectorAll("[data-booking-extra]").forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.dataset.bookingExtra;
+
+      if (bookingSelections.extras.includes(name)) {
         bookingSelections.extras =
-          bookingSelections.extras.filter(item =>
-            item !== input.value
-          );
+          bookingSelections.extras.filter(item => item !== name);
+      } else {
+        bookingSelections.extras.push(name);
       }
 
+      renderBookingExtraOptions();
       updateBookingPrice();
     });
   });
