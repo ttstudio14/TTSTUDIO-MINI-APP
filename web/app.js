@@ -589,19 +589,25 @@ if (category !== "game") {
   /* Game platform */
 
   container.querySelectorAll("[data-game-platform]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        bookingSelections.game.platform = button.dataset.gamePlatform;
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedPlatform = button.dataset.gamePlatform;
 
-        container.querySelectorAll("[data-game-platform]")
-          .forEach(item => item.classList.remove("selected"));
+      if (bookingSelections.game.platform === selectedPlatform) {
+        bookingSelections.game.platform = "";
+        bookingSelections.game.name = "";
+        bookingSelections.game.type = "";
+      } else {
+        bookingSelections.game.platform = selectedPlatform;
+        bookingSelections.game.name = "";
+        bookingSelections.game.type = "";
+      }
 
-        button.classList.add("selected");
-
-        renderGameNext(container);
-         updateBookingPrice();
-      });
+      renderBookingCategoryContent(category, container);
+      renderBookingExtraOptions();
+      updateBookingPrice();
     });
+  });
 
   if (category === "game" && bookingSelections.game.platform) {
     renderGameNext(container);
@@ -610,20 +616,23 @@ if (category !== "game") {
   /* Virtual Lover mode */
 
   container.querySelectorAll("[data-virtual-mode]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        bookingSelections.virtual.mode = button.dataset.virtualMode;
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedMode = button.dataset.virtualMode;
 
-        container.querySelectorAll("[data-virtual-mode]")
-          .forEach(item => item.classList.remove("selected"));
+      if (bookingSelections.virtual.mode === selectedMode) {
+        bookingSelections.virtual.mode = "";
+        bookingSelections.virtual.duration = "";
+      } else {
+        bookingSelections.virtual.mode = selectedMode;
+        bookingSelections.virtual.duration = "";
+      }
 
-        button.classList.add("selected");
-
-        renderVirtualNext(container);
-        renderBookingExtraOptions(container, "virtual");
-        updateBookingPrice();
-      });
+      renderBookingCategoryContent(category, container);
+      renderBookingExtraOptions();
+      updateBookingPrice();
     });
+  });
 
   if (category === "virtual" && bookingSelections.virtual.mode) {
     renderVirtualNext(container);
@@ -670,17 +679,20 @@ function renderGameNext(container) {
   });
 
   next.querySelectorAll("[data-game-type]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        bookingSelections.game.type = button.dataset.gameType;
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedType = button.dataset.gameType;
 
-        next.querySelectorAll("[data-game-type]")
-          .forEach(item => item.classList.remove("selected"));
+      if (bookingSelections.game.type === selectedType) {
+        bookingSelections.game.type = "";
+      } else {
+        bookingSelections.game.type = selectedType;
+      }
 
-        button.classList.add("selected");
-        updateBookingPrice();
-      });
+      renderGameNext(container);
+      updateBookingPrice();
     });
+  });
    renderBookingExtraOptions(next, "game");
 }
 
@@ -708,15 +720,20 @@ function renderVirtualNext(container) {
   `;
 
   next.querySelectorAll("[data-virtual-duration]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        bookingSelections.virtual.duration =
-          button.dataset.virtualDuration;
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedDuration = button.dataset.virtualDuration;
 
-        renderVirtualNext(container);
-        updateBookingPrice();
-      });
+      if (bookingSelections.virtual.duration === selectedDuration) {
+        bookingSelections.virtual.duration = "";
+      } else {
+        bookingSelections.virtual.duration = selectedDuration;
+      }
+
+      renderVirtualNext(container);
+      updateBookingPrice();
     });
+  });
 }
    
 /* Close category */
