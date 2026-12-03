@@ -197,19 +197,6 @@
       behavior: "smooth"
     });
   }
-
-   // 独立处理底部导航点击
-document.addEventListener("click", function(event) {
-  alert("收到导航点击！");
-  const button = event.target.closest(
-    "#bottom-navigation [data-navigate]"
-  );
-
-  if (!button) return;
-
-  event.preventDefault();
-  navigateTo(button.dataset.navigate);
-}, true);
    
   /* Service category selection */
 
