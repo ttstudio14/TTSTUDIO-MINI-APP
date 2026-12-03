@@ -346,50 +346,45 @@ if (!hasVirtual && bookingSelections.extras.includes("包赢")) {
   totalElement.textContent = `RM${total.toFixed(2)}`;
 }
 
+
 function renderBookingExtraOptions(container, category) {
   let available = [];
 
   const hasChat = bookingSelections.chat.length > 0;
   const hasGame = !!bookingSelections.game.platform;
   const hasVirtual = !!bookingSelections.virtual.mode;
-  const hasOther = bookingSelections.other.length > 0;
 
-  // 虚拟恋人 + 陪玩：甜蜜单自动包含
-  const sweetIncluded = hasVirtual && hasGame;
+  const eligibleOther = ["哄睡", "叫醒", "头像单"];
 
-  // 陪玩可选甜蜜单；虚拟恋人 + 陪玩时自动包含
-if (hasGame && !sweetIncluded) {
-  available.push("甜蜜单");
-}
+  const hasEligibleOther = bookingSelections.other.some(item =>
+    eligibleOther.includes(item)
+  );
 
-  // 陪聊单独可选甜蜜单
-  if (hasChat && !hasGame && !hasVirtual) {
-    available.push("甜蜜单");
-  }
+  // 虚拟恋人不提供额外选项
+  if (hasVirtual) {
+    available = [];
+    bookingSelections.extras = [];
+  } else {
+    // 陪玩：甜蜜单 + 包赢
+    if (hasGame) {
+      available.push("甜蜜单", "包赢");
+    }
 
-  // 其他服务：指定项目可选甜蜜单
-  const eligibleOther = ["哄睡", "叫醒"];
+    // 陪聊：甜蜜单
+    if (hasChat) {
+      available.push("甜蜜单");
+    }
 
-  if (
-    hasOther &&
-    !hasGame &&
-    !hasVirtual &&
-    bookingSelections.other.some(item =>
-      eligibleOther.includes(item)
-    )
-  ) {
-    available.push("甜蜜单");
+    // 其他服务：只有指定项目可以选择甜蜜单
+    if (hasEligibleOther) {
+      available.push("甜蜜单");
+    }
   }
 
   // 去除重复选项
   available = [...new Set(available)];
 
-  // 自动包含甜蜜单时，不再要求顾客额外选择
-  if (sweetIncluded) {
-    bookingSelections.extras =
-      bookingSelections.extras.filter(item => item !== "甜蜜单");
-  }
-
+  // 清除目前不符合条件的选项
   bookingSelections.extras =
     bookingSelections.extras.filter(item =>
       available.includes(item)
@@ -437,10 +432,12 @@ if (hasGame && !sweetIncluded) {
             item !== input.value
           );
       }
-             updateBookingPrice();
+
+      updateBookingPrice();
     });
   });
 }
+
 
    
 function selectCategory(category) {
@@ -621,6 +618,7 @@ if (category !== "game") {
         button.classList.add("selected");
 
         renderVirtualNext(container);
+        renderBookingExtraOptions(container, "virtual");
         updateBookingPrice();
       });
     });
