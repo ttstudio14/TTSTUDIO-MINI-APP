@@ -1157,8 +1157,13 @@ async function loadCustomerProfile() {
       avatarContainer.textContent = "♡";
     };
 
-    avatarContainer.replaceChildren(image);
-  }
+    // 登录成功后显示个人资料区域
+const profileInfoSection =
+  document.getElementById("profile-info-section");
+
+if (profileInfoSection) {
+  profileInfoSection.hidden = false;
+}
 
   /* Points */
 
