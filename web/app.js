@@ -198,6 +198,18 @@
     });
   }
 
+   // 独立处理底部导航点击
+document.addEventListener("click", function(event) {
+  const button = event.target.closest(
+    "#bottom-navigation [data-navigate]"
+  );
+
+  if (!button) return;
+
+  event.preventDefault();
+  navigateTo(button.dataset.navigate);
+}, true);
+   
   /* Service category selection */
 
 
