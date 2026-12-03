@@ -360,80 +360,113 @@ if (winEligible && bookingSelections.extras.includes("包赢")) {
   totalElement.textContent = `RM${total.toFixed(2)}`;
 }
 
+function renderBookingExtraOptions(container, category) {
+  if (!container) {
+    category = category || appState.selectedCategory;
 
+    const card = document.querySelector(
+      `#booking-category-grid [data-booking-category="${category}"]`
+    );
 
-function renderBookingExtraOptions() {
-  const box = document.querySelector(
-    "#booking-extra-services .booking-extra-options"
+    container = card?.querySelector(
+      ".booking-category-inline-content"
+    );
+  }
+
+  if (container?.classList.contains("booking-game-next")) {
+    container = container.closest(
+      ".booking-category-inline-content"
+    );
+  }
+
+  if (!container) return;
+
+  category = category || appState.selectedCategory;
+
+  const oldBox = container.querySelector(
+    ".booking-extra-services"
   );
 
-  if (!box) return;
+  if (oldBox) oldBox.remove();
 
-  const hasVirtual = !!bookingSelections.virtual.mode;
+  if (category === "virtual") {
+    bookingSelections.extras = [];
+    return;
+  }
+
   const hasChat = bookingSelections.chat.length > 0;
   const hasGame = !!bookingSelections.game.platform;
 
   const eligibleOther = ["哄睡", "叫醒", "头像单"];
+
   const hasEligibleOther = bookingSelections.other.some(item =>
     eligibleOther.includes(item)
   );
 
   const sweetEligible =
-    !hasVirtual && (hasChat || hasGame || hasEligibleOther);
+    (category === "chat" && hasChat) ||
+    (category === "game" && hasGame) ||
+    (category === "other" && hasEligibleOther);
 
   const winEligible =
-    !hasVirtual && hasGame;
+    category === "game" && hasGame;
 
   const eligible = [];
+
   if (sweetEligible) eligible.push("甜蜜单");
   if (winEligible) eligible.push("包赢");
 
   bookingSelections.extras =
-    bookingSelections.extras.filter(item => eligible.includes(item));
+    bookingSelections.extras.filter(item =>
+      eligible.includes(item)
+    );
 
-  // 点击事件只绑定一次，按钮重新生成也不会失效
-  if (!box.dataset.clickBound) {
-    box.addEventListener("click", event => {
-      const button = event.target.closest("[data-booking-extra]");
-      if (!button || button.disabled) return;
-
-      const name = button.dataset.bookingExtra;
-
-      if (bookingSelections.extras.includes(name)) {
-        bookingSelections.extras =
-          bookingSelections.extras.filter(item => item !== name);
-      } else {
-        bookingSelections.extras.push(name);
-      }
-
-      renderBookingExtraOptions();
-      updateBookingPrice();
-    });
-
-    box.dataset.clickBound = "true";
-  }
-
-  const options = [
-    { name: "甜蜜单", fee: "RM3", enabled: sweetEligible },
-    { name: "包赢", fee: "RM10", enabled: winEligible }
-  ];
+  const box = document.createElement("div");
+  box.className = "booking-extra-services";
 
   box.innerHTML = `
-    <p class="booking-inline-subtitle">额外服务（可多选）</p>
-    <div class="booking-extra-grid">
-      ${options.map(option => `
-        <button
-          type="button"
-          class="booking-extra-tile ${option.enabled ? "" : "is-locked"} ${bookingSelections.extras.includes(option.name) ? "selected" : ""}"
-          data-booking-extra="${option.name}"
-          ${option.enabled ? "" : "disabled"}
-        >
-          <span>${option.name}</span>
-          <small>${option.fee}</small>
-        </button>
-      `).join("")}
+    <p class="booking-inline-subtitle">♡ 额外服务</p>
+
+    <div class="booking-inline-options">
+      <button
+        type="button"
+        data-booking-extra="甜蜜单"
+        class="${bookingSelections.extras.includes("甜蜜单") ? "selected" : ""}"
+        ${sweetEligible ? "" : "disabled"}
+      >
+        甜蜜单 RM3
+      </button>
+
+      <button
+        type="button"
+        data-booking-extra="包赢"
+        class="${bookingSelections.extras.includes("包赢") ? "selected" : ""}"
+        ${winEligible ? "" : "disabled"}
+      >
+        包赢 RM10
+      </button>
     </div>
   `;
+
+  box.addEventListener("click", event => {
+    const button = event.target.closest("[data-booking-extra]");
+
+    if (!button || button.disabled) return;
+
+    const name = button.dataset.bookingExtra;
+
+    if (bookingSelections.extras.includes(name)) {
+      bookingSelections.extras =
+        bookingSelections.extras.filter(item => item !== name);
+    } else {
+      bookingSelections.extras.push(name);
+    }
+
+    renderBookingExtraOptions(container, category);
+    updateBookingPrice();
+  });
+
+  container.appendChild(box);
 }
    
 function selectCategory(category) {
