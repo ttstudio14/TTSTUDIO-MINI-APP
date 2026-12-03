@@ -3641,6 +3641,73 @@ img {
     inset 0 3px 6px rgba(180,120,140,.15);
 }
 
+/* =====================================
+   Extra Services — Jelly Tiles
+===================================== */
+
+.booking-extra-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.booking-extra-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 112px;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #FFF9FC,
+    #F8E2EC 65%,
+    #FCEEF4
+  );
+  color: #79596A;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow:
+    0 7px 13px rgba(170,125,145,.15),
+    inset 0 3px 6px rgba(255,255,255,.98),
+    inset 0 -4px 7px rgba(190,140,160,.12);
+  cursor: pointer;
+  transition: transform .23s ease, box-shadow .23s ease;
+}
+
+.booking-extra-tile small {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.booking-extra-tile.selected {
+  transform: translateY(-3px) scale(1.025);
+  background: linear-gradient(
+    145deg,
+    #FCEAF2,
+    #F0CDDE 65%,
+    #F9E5EE
+  );
+  box-shadow:
+    0 9px 17px rgba(180,120,150,.22),
+    inset 0 4px 7px rgba(255,255,255,.98),
+    inset 0 -4px 8px rgba(180,120,150,.14);
+}
+
+.booking-extra-tile:active {
+  transform: scale(.96);
+}
+
+.booking-extra-tile.is-locked {
+  opacity: .42;
+  cursor: not-allowed;
+  filter: grayscale(.15);
+}
+
 /* 收起按钮 */
 #booking-category-grid .booking-inline-close {
   padding: 8px 15px;
