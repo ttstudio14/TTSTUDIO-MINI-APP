@@ -303,13 +303,17 @@ const simpleServiceOptions = {
     }
   }
 
-  const sweetIncluded =
-    !!bookingSelections.virtual.mode && !!bookingSelections.game.platform;
+  const hasVirtual = !!bookingSelections.virtual.mode;
 
-  if (sweetIncluded || bookingSelections.extras.includes("甜蜜单")) {
-    lines.push("<p>甜蜜单：RM3.00</p>");
-    total += 3;
-  }
+if (!hasVirtual && bookingSelections.extras.includes("甜蜜单")) {
+  lines.push("<p>甜蜜单：RM3.00</p>");
+  total += 3;
+}
+
+if (!hasVirtual && bookingSelections.extras.includes("包赢")) {
+  lines.push("<p>包赢：RM10.00</p>");
+  total += 10;
+}
 
   // 夜单费用：11:30 PM 至早上 7:00 AM 前
   const bookingHour = Number(
