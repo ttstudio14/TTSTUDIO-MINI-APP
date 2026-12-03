@@ -311,11 +311,6 @@ const simpleServiceOptions = {
     total += 3;
   }
 
-  if (bookingSelections.extras.includes("包赢")) {
-    lines.push("<p>包赢：RM10.00</p>");
-    total += 10;
-  }
-
   // 夜单费用：11:30 PM 至早上 7:00 AM 前
   const bookingHour = Number(
     document.getElementById("booking-hour")?.value
@@ -358,14 +353,10 @@ function renderBookingExtraOptions(container, category) {
   // 虚拟恋人 + 陪玩：甜蜜单自动包含
   const sweetIncluded = hasVirtual && hasGame;
 
-  // 判断整张订单是否有陪玩
-  if (hasGame) {
-    available = ["包赢"];
-
-    if (!sweetIncluded) {
-      available.unshift("甜蜜单");
-    }
-  }
+  // 陪玩可选甜蜜单；虚拟恋人 + 陪玩时自动包含
+if (hasGame && !sweetIncluded) {
+  available.push("甜蜜单");
+}
 
   // 陪聊单独可选甜蜜单
   if (hasChat && !hasGame && !hasVirtual) {
@@ -373,7 +364,7 @@ function renderBookingExtraOptions(container, category) {
   }
 
   // 其他服务：指定项目可选甜蜜单
-  const eligibleOther = ["哄睡", "叫醒", "陪看"];
+  const eligibleOther = ["哄睡", "叫醒"];
 
   if (
     hasOther &&
@@ -589,7 +580,9 @@ function renderBookingCategoryContent(category, container) {
     });
   });
 
-renderBookingExtraOptions(container, category);
+if (category !== "game") {
+  renderBookingExtraOptions(container, category);
+}
   /* Game platform */
 
   container.querySelectorAll("[data-game-platform]")
@@ -1599,17 +1592,6 @@ function initializeBookingTime() {
   // 提交时再次检查，防止预约过去的时间
   form.addEventListener("submit", event => {
      
-    const missingAddonDuration =
-      bookingSelections.virtual.addons.some(name =>
-        !bookingSelections.virtual.addonDurations[name]
-      );
-
-    if (missingAddonDuration) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      alert("请先选择额外通话服务的时长哦 ♡");
-      return;
-    }
     updateAvailableTimes();
 
     const now = getMalaysiaTime();
