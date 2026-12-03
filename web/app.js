@@ -304,13 +304,27 @@ const simpleServiceOptions = {
   }
 
   const hasVirtual = !!bookingSelections.virtual.mode;
+const hasChat = bookingSelections.chat.length > 0;
+const hasGame = !!bookingSelections.game.platform;
 
-if (!hasVirtual && bookingSelections.extras.includes("甜蜜单")) {
+const eligibleOther = ["哄睡", "叫醒", "头像单"];
+
+const hasEligibleOther = bookingSelections.other.some(item =>
+  eligibleOther.includes(item)
+);
+
+const sweetEligible =
+  !hasVirtual && (hasChat || hasGame || hasEligibleOther);
+
+const winEligible =
+  !hasVirtual && hasGame;
+
+if (sweetEligible && bookingSelections.extras.includes("甜蜜单")) {
   lines.push("<p>甜蜜单：RM3.00</p>");
   total += 3;
 }
 
-if (!hasVirtual && bookingSelections.extras.includes("包赢")) {
+if (winEligible && bookingSelections.extras.includes("包赢")) {
   lines.push("<p>包赢：RM10.00</p>");
   total += 10;
 }
@@ -347,12 +361,17 @@ if (!hasVirtual && bookingSelections.extras.includes("包赢")) {
 }
 
 
-function renderBookingExtraOptions(container, category) {
-  let available = [];
+function renderBookingExtraOptions() {
+  const box = document.querySelector(
+    "#booking-extra-services .booking-extra-options"
+  );
+
+  if (!box) return;
+
+  const hasVirtual = !!bookingSelections.virtual.mode;
 
   const hasChat = bookingSelections.chat.length > 0;
   const hasGame = !!bookingSelections.game.platform;
-  const hasVirtual = !!bookingSelections.virtual.mode;
 
   const eligibleOther = ["哄睡", "叫醒", "头像单"];
 
@@ -360,61 +379,45 @@ function renderBookingExtraOptions(container, category) {
     eligibleOther.includes(item)
   );
 
-  // 虚拟恋人不提供额外选项
-  if (hasVirtual) {
-    available = [];
-    bookingSelections.extras = [];
-  } else {
-    // 陪玩：甜蜜单 + 包赢
-    if (hasGame) {
-      available.push("甜蜜单", "包赢");
-    }
+  const sweetEligible =
+    !hasVirtual && (hasChat || hasGame || hasEligibleOther);
 
-    // 陪聊：甜蜜单
-    if (hasChat) {
-      available.push("甜蜜单");
-    }
+  const winEligible =
+    !hasVirtual && hasGame;
 
-    // 其他服务：只有指定项目可以选择甜蜜单
-    if (hasEligibleOther) {
-      available.push("甜蜜单");
-    }
-  }
+  const eligible = [];
 
-  // 去除重复选项
-  available = [...new Set(available)];
+  if (sweetEligible) eligible.push("甜蜜单");
+  if (winEligible) eligible.push("包赢");
 
-  // 清除目前不符合条件的选项
+  // 不符合条件的选项自动取消，避免继续收费
   bookingSelections.extras =
     bookingSelections.extras.filter(item =>
-      available.includes(item)
+      eligible.includes(item)
     );
 
-  let box = container.querySelector(".booking-extra-options");
-
-  if (!box) {
-    box = document.createElement("div");
-    box.className = "booking-extra-options";
-    container.appendChild(box);
-  }
-
-  if (!available.length) {
-    box.innerHTML = "";
-    return;
-  }
+  const options = [
+    { name: "甜蜜单", fee: "RM3", enabled: sweetEligible },
+    { name: "包赢", fee: "RM10", enabled: winEligible }
+  ];
 
   box.innerHTML = `
-    <p class="booking-inline-subtitle">额外选项（可多选）</p>
+    <p class="booking-inline-subtitle">额外服务（可多选）</p>
+
     <div class="booking-inline-options">
-      ${available.map(option => `
-        <label class="booking-inline-option">
+      ${options.map(option => `
+        <label class="booking-inline-option ${option.enabled ? "" : "is-locked"}">
           <input
             type="checkbox"
-            value="${option}"
+            value="${option.name}"
             data-booking-extra
-            ${bookingSelections.extras.includes(option) ? "checked" : ""}
+            ${option.enabled ? "" : "disabled"}
+            ${bookingSelections.extras.includes(option.name) ? "checked" : ""}
           >
-          <span>${option}</span>
+          <span>
+            ${option.name} · ${option.fee}
+            ${option.enabled ? "" : "（暂未开放）"}
+          </span>
         </label>
       `).join("")}
     </div>
@@ -437,7 +440,6 @@ function renderBookingExtraOptions(container, category) {
     });
   });
 }
-
 
    
 function selectCategory(category) {
