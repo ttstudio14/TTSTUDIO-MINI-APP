@@ -3688,8 +3688,3 @@ img {
   transform: scale(.93);
   box-shadow: inset 0 3px 6px rgba(180,120,145,.18);
 }
-
-/* 不显示勾选爱心 */
-#booking-category-grid .booking-inline-option:has(input:checked)::after {
-  content: none;
-}
