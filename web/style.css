@@ -3404,14 +3404,16 @@ img {
 
 
 /* =====================================
-   Multi-select Only — Heart Jelly
+   TT STUDIO — Unified Jelly Service Options
 ===================================== */
 
-#booking-category-grid .booking-inline-option {
+#booking-category-grid .booking-inline-option,
+#booking-category-grid .booking-inline-options button {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   min-height: 54px;
   padding: 14px 38px 14px 20px;
   border: 1px solid rgba(255,255,255,.95);
@@ -3430,12 +3432,14 @@ img {
     inset 0 3px 6px rgba(255,255,255,.98),
     inset 0 -4px 7px rgba(190,140,160,.12);
   cursor: pointer;
-  box-sizing: border-box;
   gap: 0;
-  transition: transform .23s ease, box-shadow .23s ease;
+  transition:
+    transform .23s ease,
+    background .23s ease,
+    box-shadow .23s ease;
 }
 
-/* Hide original checkbox */
+/* 隐藏原本 checkbox */
 #booking-category-grid .booking-inline-option input {
   position: absolute;
   width: 1px;
@@ -3444,23 +3448,26 @@ img {
   pointer-events: none;
 }
 
-/* Selected multi-select */
-#booking-category-grid .booking-inline-option:has(input:checked) {
-  transform: translateY(-3px) scale(1.025);
+/* 已选择：统一凹下去 */
+#booking-category-grid .booking-inline-option:has(input:checked),
+#booking-category-grid .booking-inline-options button.selected {
+  transform: translateY(1px);
   background: linear-gradient(
     145deg,
-    #FCEAF2,
-    #F0CDDE 65%,
-    #F9E5EE
+    #EBC1D5,
+    #F3D5E3 65%,
+    #E8BBD0
   );
+  border-color: #FFFFFF;
   box-shadow:
-    0 9px 17px rgba(180,120,150,.22),
-    inset 0 4px 7px rgba(255,255,255,.98),
-    inset 0 -4px 8px rgba(180,120,150,.14);
+    inset 0 4px 7px rgba(170,105,135,.20),
+    inset 0 -2px 4px rgba(255,255,255,.65),
+    0 1px 2px rgba(170,125,145,.08);
 }
 
-/* White hollow heart */
-#booking-category-grid .booking-inline-option:has(input:checked)::after {
+/* 已选择：小爱心 */
+#booking-category-grid .booking-inline-option:has(input:checked)::after,
+#booking-category-grid .booking-inline-options button.selected::after {
   content: "♡";
   position: absolute;
   top: 4px;
@@ -3472,8 +3479,17 @@ img {
   pointer-events: none;
 }
 
-#booking-category-grid .booking-inline-option:active {
+/* 按下时的软糖反馈 */
+#booking-category-grid .booking-inline-option:active,
+#booking-category-grid .booking-inline-options button:active {
   transform: scale(.96);
+}
+
+/* 不可选择的额外服务 */
+#booking-category-grid .booking-inline-options button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 
