@@ -432,7 +432,7 @@ function renderBookingExtraOptions(container, category) {
         class="${bookingSelections.extras.includes("甜蜜单") ? "selected" : ""}"
         ${sweetEligible ? "" : "disabled"}
       >
-        甜蜜单 RM3
+        甜蜜单
       </button>
 
       <button
@@ -441,7 +441,7 @@ function renderBookingExtraOptions(container, category) {
         class="${bookingSelections.extras.includes("包赢") ? "selected" : ""}"
         ${winEligible ? "" : "disabled"}
       >
-        包赢 RM10
+        包赢
       </button>
     </div>
   `;
