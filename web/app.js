@@ -608,9 +608,8 @@ function renderBookingCategoryContent(category, container) {
     });
   });
 
-if (category !== "game") {
-  renderBookingExtraOptions(container, category);
-}
+renderBookingExtraOptions(container, category);
+   
   /* Game platform */
 
   container.querySelectorAll("[data-game-platform]")
