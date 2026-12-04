@@ -654,7 +654,7 @@ if (category !== "game") {
       }
 
       renderBookingCategoryContent(category, container);
-      renderBookingExtraOptions();
+      renderBookingExtraOptions(container, category);
       updateBookingPrice();
     });
   });
