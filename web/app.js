@@ -390,10 +390,8 @@ function renderBookingExtraOptions(container, category) {
   if (oldBox) oldBox.remove();
 
   if (category === "virtual") {
-    bookingSelections.extras = [];
-    return;
-  }
-
+  bookingSelections.extras = [];
+}
   const hasChat = bookingSelections.chat.length > 0;
   const hasGame = !!bookingSelections.game.platform;
 
