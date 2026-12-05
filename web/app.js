@@ -391,6 +391,7 @@ function renderBookingExtraOptions(container, category) {
 
   if (category === "virtual") {
   bookingSelections.extras = [];
+  return;
 }
   const hasChat = bookingSelections.chat.length > 0;
   const hasGame = !!bookingSelections.game.platform;
@@ -431,18 +432,19 @@ const sweetEligible =
   box.className = "booking-extra-services";
 
   box.innerHTML = `
-    <p class="booking-inline-subtitle">♡ 额外服务</p>
+  <p class="booking-inline-subtitle">♡ 额外服务</p>
 
-    <div class="booking-inline-options">
-      <button
-        type="button"
-        data-booking-extra="甜蜜单"
-        class="${bookingSelections.extras.includes("甜蜜单") ? "selected" : ""}"
-        ${sweetEligible ? "" : "disabled"}
-      >
-        甜蜜单
-      </button>
+  <div class="booking-inline-options">
+    <button
+      type="button"
+      data-booking-extra="甜蜜单"
+      class="${bookingSelections.extras.includes("甜蜜单") ? "selected" : ""}"
+      ${sweetEligible ? "" : "disabled"}
+    >
+      甜蜜单
+    </button>
 
+    ${category === "game" ? `
       <button
         type="button"
         data-booking-extra="包赢"
@@ -451,8 +453,9 @@ const sweetEligible =
       >
         包赢
       </button>
-    </div>
-  `;
+    ` : ""}
+  </div>
+`;
 
   box.addEventListener("click", event => {
     const button = event.target.closest("[data-booking-extra]");
