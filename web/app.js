@@ -1619,7 +1619,15 @@ function initializeBookingTime() {
 
     quantity30.textContent = quantities[30];
     quantity60.textContent = quantities[60];
-    totalDuration.textContent = `${totalMinutes} 分钟`;
+    const hours = Math.floor(totalMinutes / 60);
+const minutes = totalMinutes % 60;
+
+totalDuration.textContent =
+  minutes === 0
+    ? `${hours}小时`
+    : hours === 0
+      ? `${minutes}分钟`
+      : `${hours}小时${minutes}分钟`;
 
     if (!hourInput.value || totalMinutes === 0) {
       endTime.textContent = "--:-- --";
