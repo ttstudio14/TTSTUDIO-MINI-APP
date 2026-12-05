@@ -377,7 +377,13 @@
           <h1>📋 我的订单记录</h1>
           <p>你与陪陪的时光，我们都帮你寄存下来了 ♡</p>
         </header>
-        <div id="order-status-filter"></div>
+        <div id="order-status-filter" class="order-status-filter">
+  <button type="button" class="active" data-order-filter="ongoing">进行中</button>
+  <button type="button" data-order-filter="completed">已完成</button>
+  <button type="button" data-order-filter="cancelled">已取消</button>
+  <button type="button" data-order-filter="refunded">已退款</button>
+  <button type="button" data-order-filter="saved">存单</button>
+</div>
         <div id="customer-orders">
           <p class="empty-state">还没有订单记录哦～</p>
         </div>
