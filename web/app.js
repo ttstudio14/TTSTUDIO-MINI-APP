@@ -260,7 +260,17 @@ const simpleServiceOptions = {
   function addDurationService(name, rate) {
     const amount = rate[30] * qty30 + rate[60] * qty60;
     if (amount > 0) {
-      lines.push(`<p>${name} × ${qty30 * 30 + qty60 * 60}分钟：RM${amount.toFixed(2)}</p>`);
+      const totalServiceMinutes = qty30 * 30 + qty60 * 60;
+const serviceHours = Math.floor(totalServiceMinutes / 60);
+const serviceMinutes = totalServiceMinutes % 60;
+
+const durationText = serviceMinutes === 0
+  ? `${serviceHours}小时`
+  : serviceHours === 0
+    ? `${serviceMinutes}分钟`
+    : `${serviceHours}小时${serviceMinutes}分钟`;
+
+lines.push(`<p>${name} × ${durationText}：RM${amount.toFixed(2)}</p>`);
       total += amount;
     }
   }
