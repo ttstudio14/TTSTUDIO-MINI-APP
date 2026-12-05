@@ -397,14 +397,22 @@ function renderBookingExtraOptions(container, category) {
 
   const eligibleOther = ["哄睡", "叫醒", "头像单"];
 
-  const hasEligibleOther = bookingSelections.other.some(item =>
-    eligibleOther.includes(item)
-  );
+const hasEligibleOther = bookingSelections.other.some(item =>
+  eligibleOther.includes(item)
+);
 
-  const sweetEligible =
-    (category === "chat" && hasChat) ||
-    (category === "game" && hasGame) ||
-    (category === "other" && hasEligibleOther);
+const hasLockedOther = bookingSelections.other.some(item =>
+  ["挂睡", "陪看"].includes(item)
+);
+
+const sweetEligible =
+  (category === "chat" && hasChat) ||
+  (category === "game" && hasGame) ||
+  (
+    category === "other" &&
+    hasEligibleOther &&
+    !hasLockedOther
+  );
 
   const winEligible =
     category === "game" && hasGame;
