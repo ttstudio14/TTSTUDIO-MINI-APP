@@ -813,6 +813,137 @@ function bindNavigation() {
   });
 }
 
+
+let currentOrderFilter = "ongoing";
+
+async function loadCustomerOrders() {
+  const container = document.getElementById("customer-orders");
+  if (!container || !supabaseClient) return;
+
+  container.textContent = "正在整理你的订单 ♡";
+
+  const { data: { session }, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !session) {
+    container.textContent = "请先登录，才能查看订单记录哦 ♡";
+    return;
+  }
+
+  const [bookingResult, refundResult] = await Promise.all([
+    supabaseClient
+      .from("bookings")
+      .select("*")
+      .eq("customer_id", session.user.id)
+      .order("created_at", { ascending: false }),
+
+    supabaseClient
+      .from("refunds")
+      .select("booking_id")
+      .eq("status", "completed")
+  ]);
+
+  if (bookingResult.error) {
+    console.error("读取订单失败：", bookingResult.error);
+    container.textContent = "订单读取失败，请稍后再试 ♡";
+    return;
+  }
+
+  if (refundResult.error) {
+    console.error("读取退款记录失败：", refundResult.error);
+    container.textContent = "退款记录读取失败，请稍后再试 ♡";
+    return;
+  }
+
+  const bookings = bookingResult.data || [];
+  const refundedIds = new Set(
+    (refundResult.data || []).map(item => item.booking_id)
+  );
+
+  let filteredOrders = [];
+
+  switch (currentOrderFilter) {
+    case "ongoing":
+      filteredOrders = bookings.filter(
+        order => order.status === "in_progress"
+      );
+      break;
+
+    case "completed":
+      filteredOrders = bookings.filter(
+        order => order.status === "completed"
+      );
+      break;
+
+    case "cancelled":
+      filteredOrders = bookings.filter(
+        order => order.status === "cancelled"
+      );
+      break;
+
+    case "refunded":
+      filteredOrders = bookings.filter(
+        order => refundedIds.has(order.id)
+      );
+      break;
+
+    case "saved":
+      filteredOrders = bookings.filter(
+        order => order.is_saved === true
+      );
+      break;
+  }
+
+  container.replaceChildren();
+
+  if (filteredOrders.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "这里暂时还没有订单记录哦～";
+    container.appendChild(empty);
+    return;
+  }
+
+  filteredOrders.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "customer-order-card";
+
+    const number = document.createElement("p");
+    number.className = "customer-order-number";
+    number.textContent = `订单编号：${order.order_number || "-"}`;
+
+    const time = document.createElement("p");
+    time.className = "customer-order-time";
+    time.textContent = order.start_time
+      ? new Date(order.start_time).toLocaleString("zh-MY")
+      : "预约时间：未设置";
+
+    const amount = document.createElement("p");
+    amount.className = "customer-order-amount";
+    amount.textContent = `订单金额：RM ${Number(order.total_amount || 0).toFixed(2)}`;
+
+    card.append(number, time, amount);
+    container.appendChild(card);
+  });
+}
+
+function bindOrderStatusFilters() {
+  const filter = document.getElementById("order-status-filter");
+  if (!filter) return;
+
+  filter.querySelectorAll("[data-order-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      currentOrderFilter = button.dataset.orderFilter;
+
+      filter.querySelectorAll("[data-order-filter]").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      loadCustomerOrders();
+    });
+  });
+}
+
    
 function bindCategoryButtons() {
   document.querySelectorAll("[data-category]").forEach(button => {
