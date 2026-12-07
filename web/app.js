@@ -165,38 +165,44 @@
    
    /* Navigation */
 
-  function navigateTo(pageName) {
-    if (!pageNames.includes(pageName)) {
-      console.warn("Unknown page:", pageName);
-      return;
-    }
-
-    appState.currentPage = pageName;
-
-    document.querySelectorAll(".page").forEach((page) => {
-      page.classList.toggle(
-        "active",
-        page.id === `page-${pageName}`
-      );
-    });
-
-    document.querySelectorAll(".nav-item").forEach((button) => {
-      const active = button.dataset.navigate === pageName;
-
-      button.classList.toggle("active", active);
-
-      if (active) {
-        button.setAttribute("aria-current", "page");
-      } else {
-        button.removeAttribute("aria-current");
-      }
-    });
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+  
+function navigateTo(pageName) {
+  if (!pageNames.includes(pageName)) {
+    console.warn("Unknown page:", pageName);
+    return;
   }
+
+  appState.currentPage = pageName;
+
+  document.querySelectorAll(".page").forEach((page) => {
+    page.classList.toggle(
+      "active",
+      page.id === `page-${pageName}`
+    );
+  });
+
+  document.querySelectorAll(".nav-item").forEach((button) => {
+    const active = button.dataset.navigate === pageName;
+
+    button.classList.toggle("active", active);
+
+    if (active) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (pageName === "orders") {
+    loadCustomerOrders();
+  }
+}
+
    
   /* Service category selection */
 
@@ -1936,6 +1942,7 @@ function initializeBookingDateTimeValidation() {
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
+    bindOrderStatusFilters();
 
     loadMonthlyStars();
 
