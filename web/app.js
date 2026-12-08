@@ -1954,10 +1954,17 @@ async function submitCustomerBooking(event) {
   const minute = Number(document.getElementById("booking-minute")?.value);
   const period = document.getElementById("booking-period")?.value;
 
-  if (!date || !hour || !period || ![0, 30].includes(minute)) {
-    alert("请检查预约日期和时间，分钟只能选择 00 或 30 哦 ♡");
-    return;
-  }
+ if (
+  !date ||
+  !hour ||
+  !period ||
+  !Number.isInteger(minute) ||
+  minute < 0 ||
+  minute > 59
+) {
+  alert("请检查预约日期和时间哦 ♡");
+  return;
+}
 
   const hour24 = (hour % 12) + (period === "PM" ? 12 : 0);
   const startTime = new Date(
