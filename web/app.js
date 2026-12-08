@@ -1927,6 +1927,318 @@ function initializeBookingDateTimeValidation() {
 }
 
    
+async function submitCustomerBooking(event) {
+  event.preventDefault();
+
+  if (!supabaseClient) {
+    alert("系统连接暂时有问题，请稍后再试 ♡");
+    return;
+  }
+
+  const button = document.getElementById("submit-booking");
+  if (button?.disabled) return;
+
+  const {
+    data: { session },
+    error: sessionError
+  } = await supabaseClient.auth.getSession();
+
+  if (sessionError || !session?.user) {
+    alert("请先登录，才能提交预约哦 ♡");
+    navigateTo("login");
+    return;
+  }
+
+  const date = document.getElementById("booking-date")?.value;
+  const hour = Number(document.getElementById("booking-hour")?.value);
+  const minute = Number(document.getElementById("booking-minute")?.value);
+  const period = document.getElementById("booking-period")?.value;
+
+  if (!date || !hour || !period || ![0, 30].includes(minute)) {
+    alert("请检查预约日期和时间，分钟只能选择 00 或 30 哦 ♡");
+    return;
+  }
+
+  const hour24 = (hour % 12) + (period === "PM" ? 12 : 0);
+  const startTime = new Date(
+    `${date}T${String(hour24).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+08:00`
+  );
+
+  if (Number.isNaN(startTime.getTime()) || startTime <= new Date()) {
+    alert("请选择一个未来的预约时间哦 ♡");
+    return;
+  }
+
+  const qty30 = bookingDurationQuantities[30] || 0;
+  const qty60 = bookingDurationQuantities[60] || 0;
+  const normalDuration = qty30 * 30 + qty60 * 60;
+
+  const items = [];
+  let subtotal = 0;
+  let addonTotal = 0;
+
+  function addItem(name, duration, quantity, price) {
+    if (!quantity || !price) return;
+
+    const amount = quantity * price;
+
+    items.push({
+      service_id: null,
+      service_name: name,
+      duration_minutes: duration,
+      quantity,
+      unit_price: price,
+      subtotal: amount
+    });
+
+    subtotal += amount;
+  }
+
+  function addDurationService(name, rates) {
+    if (!rates) return;
+
+    addItem(name, 30, qty30, rates[30]);
+    addItem(name, 60, qty60, rates[60]);
+  }
+
+  const chatPrices = {
+    "打字": {30: 7, 60: 13},
+    "树洞": {30: 7, 60: 13},
+    "语音条": {30: 10, 60: 16},
+    "语音通话": {30: 14, 60: 22},
+    "视频通话": {30: 20, 60: 30}
+  };
+
+  const gamePrices = {
+    "端游-技术": {30: 20, 60: 35},
+    "端游-娱乐": {30: 14, 60: 21},
+    "手游-技术": {30: 13, 60: 18},
+    "手游-娱乐": {30: 10, 60: 15}
+  };
+
+  const otherPrices = {
+    "哄睡": {30: 15, 60: 20},
+    "挂睡": {30: 5, 60: 8},
+    "叫醒": {30: 9, 60: 14},
+    "陪看": {30: 15, 60: 25}
+  };
+
+  bookingSelections.chat.forEach(name => {
+    addDurationService(name, chatPrices[name]);
+  });
+
+  if (bookingSelections.game.platform) {
+    const game = bookingSelections.game;
+
+    if (!game.name.trim() || !game.type) {
+      alert("请填写游戏名称，并选择陪玩类型哦 ♡");
+      return;
+    }
+
+    const gameKey = `${game.platform}-${game.type}`;
+
+    addDurationService(
+      `陪玩（${game.platform}・${game.type}）- ${game.name.trim()}`,
+      gamePrices[gameKey]
+    );
+  }
+
+  bookingSelections.other.forEach(name => {
+    if (name === "头像单") {
+      addItem("头像单", 1440, 1, 18);
+    } else {
+      addDurationService(name, otherPrices[name]);
+    }
+  });
+
+  const virtualPrices = {
+    "1小时": {"不买断": 30, "买断": 40},
+    "1天": {"不买断": 259, "买断": 348},
+    "1星期": {"不买断": 838, "买断": 888},
+    "1个月": {"不买断": 2179, "买断": 2388}
+  };
+
+  const virtualMinutes = {
+    "1小时": 60,
+    "1天": 1440,
+    "1星期": 10080,
+    "1个月": 43200
+  };
+
+  if (bookingSelections.virtual.mode) {
+    const mode = bookingSelections.virtual.mode;
+    const duration = bookingSelections.virtual.duration;
+    const price = virtualPrices[duration]?.[mode];
+
+    if (!duration || price === undefined) {
+      alert("请先选择虚拟恋人的陪伴时长哦 ♡");
+      return;
+    }
+
+    addItem(
+      `虚拟恋人（${duration}・${mode}）`,
+      virtualMinutes[duration],
+      1,
+      price
+    );
+  }
+
+  if (items.length === 0) {
+    alert("请先选择至少一项服务哦 ♡");
+    return;
+  }
+
+  const hasVirtual = !!bookingSelections.virtual.mode;
+  const hasChat = bookingSelections.chat.length > 0;
+  const hasGame = !!bookingSelections.game.platform;
+
+  const eligibleOther = bookingSelections.other.some(name =>
+    ["哄睡", "叫醒", "头像单"].includes(name)
+  );
+
+  const lockedOther = bookingSelections.other.some(name =>
+    ["挂睡", "陪看"].includes(name)
+  );
+
+  const sweetEligible =
+    !hasVirtual &&
+    !lockedOther &&
+    (hasChat || hasGame || eligibleOther);
+
+  const winEligible = !hasVirtual && hasGame;
+
+  if (
+    bookingSelections.extras.includes("甜蜜单") &&
+    sweetEligible
+  ) {
+    addItem("甜蜜单", 0, 1, 3);
+    addonTotal += 3;
+  }
+
+  if (
+    bookingSelections.extras.includes("包赢") &&
+    winEligible
+  ) {
+    addItem("包赢", 0, 1, 10);
+    addonTotal += 10;
+  }
+
+  const startMinutes = hour24 * 60 + minute;
+  const nightCharge =
+    startMinutes >= 1410 || startMinutes < 420
+      ? 5
+      : 0;
+
+  const durationMinutes = bookingSelections.virtual.mode
+    ? virtualMinutes[bookingSelections.virtual.duration]
+    : normalDuration;
+
+  if (!durationMinutes || durationMinutes <= 0) {
+    alert("请确认预约时长哦 ♡");
+    return;
+  }
+
+  const endTime = new Date(
+    startTime.getTime() + durationMinutes * 60000
+  );
+
+  const { data: profile } = await supabaseClient
+    .from("profiles")
+    .select("display_name")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  const metadata = session.user.user_metadata || {};
+
+  const customerName =
+    profile?.display_name ||
+    metadata.full_name ||
+    metadata.name ||
+    session.user.email?.split("@")[0] ||
+    "板板";
+
+  const bookingPayload = {
+    customer_id: session.user.id,
+    customer_name: customerName,
+    order_number: `TT${Date.now()}`,
+    channel: "studio_dispatch",
+    companion_gender_preference: "any",
+    start_time: startTime.toISOString(),
+    end_time: endTime.toISOString(),
+    customer_notes:
+      document.getElementById("booking-customer-notes")?.value || "",
+    game_name: bookingSelections.game.name || null,
+    game_mode: bookingSelections.game.type || null,
+    virtual_partner_type: bookingSelections.virtual.mode || null,
+    virtual_partner_duration: bookingSelections.virtual.duration || null,
+    buyout: bookingSelections.virtual.mode === "买断",
+    subtotal,
+    tier_surcharge: 0,
+    night_charge: items.length > 0 ? nightCharge : 0,
+    addon_total: addonTotal,
+    discount_amount: 0,
+    total_amount: subtotal + addonTotal + nightCharge
+  };
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "正在提交预约…";
+  }
+
+  try {
+    const { data: bookingId, error } = await supabaseClient.rpc(
+      "create_customer_booking",
+      {
+        p_booking: bookingPayload,
+        p_items: items
+      }
+    );
+
+    if (error) throw error;
+
+    alert(
+      `预约提交成功啦 ♡\n订单编号：${bookingPayload.order_number}`
+    );
+
+    document.getElementById("booking-form")?.reset();
+
+    bookingSelections.chat = [];
+    bookingSelections.other = [];
+    bookingSelections.game = {
+      platform: "",
+      name: "",
+      type: ""
+    };
+    bookingSelections.virtual = {
+      mode: "",
+      duration: ""
+    };
+    bookingSelections.extras = [];
+
+    bookingDurationQuantities[30] = 0;
+    bookingDurationQuantities[60] = 1;
+
+    document.getElementById("quantity-30").textContent = "0";
+    document.getElementById("quantity-60").textContent = "1";
+
+    closeBookingCategory();
+    updateBookingPrice();
+
+    navigateTo("orders");
+    loadCustomerOrders();
+
+  } catch (error) {
+    console.error("预约提交失败：", error);
+    alert(`预约提交失败：${error.message || "请稍后再试"} ♡`);
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "确认预约";
+    }
+  }
+}
+
+
      /* App startup */
 
   function startApp() {
