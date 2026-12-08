@@ -2524,11 +2524,14 @@ showBookingSuccessModal({
     };
     bookingSelections.extras = [];
 
-    bookingDurationQuantities[30] = 0;
-    bookingDurationQuantities[60] = 1;
+    Object.keys(bookingDurationQuantities).forEach(key => {
+      delete bookingDurationQuantities[key];
+    });
 
-    document.getElementById("quantity-30").textContent = "0";
-    document.getElementById("quantity-60").textContent = "1";
+    renderBookingServiceDurations();
+
+    document.getElementById("booking-total-duration").textContent = "0分钟";
+    document.getElementById("booking-end-time").textContent = "--:-- --";
 
     closeBookingCategory();
     updateBookingPrice();
