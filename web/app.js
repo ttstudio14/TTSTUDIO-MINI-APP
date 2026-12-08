@@ -2313,8 +2313,12 @@ async function submitCustomerBooking(event) {
     "陪看": {30: 15, 60: 25}
   };
 
-  bookingSelections.chat.forEach(name => {
-    addDurationService(name, chatPrices[name]);
+    bookingSelections.chat.forEach(name => {
+    addDurationService(
+      name,
+      chatPrices[name],
+      `chat:${name}`
+    );
   });
 
   if (bookingSelections.game.platform) {
@@ -2329,7 +2333,8 @@ async function submitCustomerBooking(event) {
 
     addDurationService(
       `陪玩（${game.platform}・${game.type}）- ${game.name.trim()}`,
-      gamePrices[gameKey]
+      gamePrices[gameKey],
+      `game:${gameKey}`
     );
   }
 
@@ -2337,7 +2342,11 @@ async function submitCustomerBooking(event) {
     if (name === "头像单") {
       addItem("头像单", 1440, 1, 18);
     } else {
-      addDurationService(name, otherPrices[name]);
+      addDurationService(
+        name,
+        otherPrices[name],
+        `other:${name}`
+      );
     }
   });
 
