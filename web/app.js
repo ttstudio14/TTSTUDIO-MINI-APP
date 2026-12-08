@@ -367,36 +367,45 @@ function renderBookingServiceDurations() {
     }
   };
 
-  const qty30 = bookingDurationQuantities[30] || 0;
-  const qty60 = bookingDurationQuantities[60] || 0;
-  const lines = [];
+    const lines = [];
   let total = 0;
 
-  function addDurationService(name, rate) {
+  function addDurationService(name, rate, durationKey) {
+    if (!rate) return;
+
+    const quantity = getBookingDuration(durationKey);
+    const qty30 = quantity[30] || 0;
+    const qty60 = quantity[60] || 0;
+
     const amount = rate[30] * qty30 + rate[60] * qty60;
+
     if (amount > 0) {
       const totalServiceMinutes = qty30 * 30 + qty60 * 60;
-const serviceHours = Math.floor(totalServiceMinutes / 60);
-const serviceMinutes = totalServiceMinutes % 60;
+      const serviceHours = Math.floor(totalServiceMinutes / 60);
+      const serviceMinutes = totalServiceMinutes % 60;
 
-const durationText = serviceMinutes === 0
-  ? `${serviceHours}小时`
-  : serviceHours === 0
-    ? `${serviceMinutes}分钟`
-    : `${serviceHours}小时${serviceMinutes}分钟`;
+      const durationText = serviceMinutes === 0
+        ? `${serviceHours}小时`
+        : serviceHours === 0
+          ? `${serviceMinutes}分钟`
+          : `${serviceHours}小时${serviceMinutes}分钟`;
 
-lines.push(`<p>${name} × ${durationText}：RM${amount.toFixed(2)}</p>`);
+      lines.push(`<p>${name} × ${durationText}：RM${amount.toFixed(2)}</p>`);
       total += amount;
     }
   }
 
   bookingSelections.chat.forEach(name => {
-    addDurationService(name, prices.chat[name]);
+    addDurationService(name, prices.chat[name], `chat:${name}`);
   });
 
   if (bookingSelections.game.platform && bookingSelections.game.type) {
     const key = `${bookingSelections.game.platform}-${bookingSelections.game.type}`;
-    addDurationService(`陪玩（${bookingSelections.game.platform}・${bookingSelections.game.type}）`, prices.game[key]);
+    addDurationService(
+  `陪玩（${bookingSelections.game.platform}・${bookingSelections.game.type}）`,
+  prices.game[key],
+  `game:${key}`
+);
   }
 
   bookingSelections.other.forEach(name => {
@@ -404,7 +413,7 @@ lines.push(`<p>${name} × ${durationText}：RM${amount.toFixed(2)}</p>`);
       lines.push("<p>头像单：RM18.00</p>");
       total += 18;
     } else {
-      addDurationService(name, prices.other[name]);
+      addDurationService(name, prices.other[name], `other:${name}`);
     }
   });
 
