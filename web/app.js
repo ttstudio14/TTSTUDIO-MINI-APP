@@ -595,7 +595,7 @@ const sweetEligible =
       type="button"
       data-booking-extra="甜蜜单"
       class="${bookingSelections.extras.includes("甜蜜单") ? "selected" : ""}"
-      ${sweetEligible ? "" : "disabled"}
+      ${sweetEligible || bookingSelections.virtual.mode ? "" : "disabled"}
     >
       甜蜜单
     </button>
