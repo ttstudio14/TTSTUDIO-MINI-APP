@@ -1952,6 +1952,7 @@ totalDuration.textContent =
   }, true);
 
   updateAvailableTimes();
+  renderBookingServiceDurations();
   updateBookingTime();
 }
 
