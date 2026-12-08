@@ -618,7 +618,15 @@ const sweetEligible =
 
     if (!button || button.disabled) return;
 
-    const name = button.dataset.bookingExtra;
+    const name = button.dataset.bookingExtra;if (
+      name === "甜蜜单" &&
+      bookingSelections.virtual.mode
+    ) {
+      showBookingNoticeModal(
+        "虚拟恋人已经包含专属甜蜜服务啦～所以这张预约单暂时不能再加甜蜜单哦 ♡"
+      );
+      return;
+    }
 
     if (bookingSelections.extras.includes(name)) {
       bookingSelections.extras =
