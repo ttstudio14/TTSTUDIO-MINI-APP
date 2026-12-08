@@ -2251,6 +2251,8 @@ async function submitCustomerBooking(event) {
     bindBookingCategoryButtons();
     initializeBookingTime();
     updateBookingPrice();
+    document.getElementById("booking-form")
+    ?.addEventListener("submit", submitCustomerBooking);
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
