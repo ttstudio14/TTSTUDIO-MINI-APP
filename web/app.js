@@ -227,6 +227,118 @@ const simpleServiceOptions = {
   other: ["哄睡", "挂睡", "叫醒", "陪看", "头像单"]
 };
 
+
+function getBookingDurationServices() {
+  const services = [];
+
+  bookingSelections.chat.forEach(name => {
+    services.push({
+      key: `chat:${name}`,
+      name
+    });
+  });
+
+  if (bookingSelections.game.platform && bookingSelections.game.type) {
+    const game = bookingSelections.game;
+    services.push({
+      key: `game:${game.platform}-${game.type}`,
+      name: `陪玩（${game.platform}・${game.type}）`
+    });
+  }
+
+  bookingSelections.other.forEach(name => {
+    if (name !== "头像单") {
+      services.push({
+        key: `other:${name}`,
+        name
+      });
+    }
+  });
+
+  return services;
+}
+
+function getBookingDuration(key) {
+  if (!bookingDurationQuantities[key]) {
+    bookingDurationQuantities[key] = {
+      30: 0,
+      60: 0
+    };
+  }
+
+  return bookingDurationQuantities[key];
+}
+
+function getBookingTotalMinutes() {
+  return getBookingDurationServices().reduce((total, service) => {
+    const quantity = getBookingDuration(service.key);
+
+    return total + quantity[30] * 30 + quantity[60] * 60;
+  }, 0);
+}
+
+function renderBookingServiceDurations() {
+  const container = document.getElementById(
+    "booking-service-duration-list"
+  );
+
+  if (!container) return;
+
+  const services = getBookingDurationServices();
+
+  if (services.length === 0) {
+    container.innerHTML = `
+      <p class="booking-duration-empty">
+        请选择服务后设置时长 ♡
+      </p>
+    `;
+    return;
+  }
+
+  container.innerHTML = services.map(service => {
+    const quantity = getBookingDuration(service.key);
+
+    return `
+      <div class="booking-service-duration">
+        <p class="booking-service-duration-name">${service.name}</p>
+
+        <div class="booking-duration-option">
+          <button
+            type="button"
+            data-service-duration-toggle="30"
+            data-service-key="${service.key}"
+            class="${quantity[30] === 1 ? "selected" : ""}">
+            30分钟
+          </button>
+        </div>
+
+        <div class="booking-duration-option">
+          <span>1小时</span>
+
+          <div class="quantity-control">
+            <button
+              type="button"
+              data-service-duration-change="-1"
+              data-service-key="${service.key}">
+              −
+            </button>
+
+            <span>${quantity[60]}</span>
+
+            <button
+              type="button"
+              data-service-duration-change="1"
+              data-service-key="${service.key}">
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+   
    function updateBookingPrice() {
   const details = document.getElementById("booking-price-details");
   const totalElement = document.getElementById("booking-final-total");
