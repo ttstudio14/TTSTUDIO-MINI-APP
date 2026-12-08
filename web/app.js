@@ -285,6 +285,15 @@ function renderBookingServiceDurations() {
   if (!container) return;
 
   const services = getBookingDurationServices();
+     const activeKeys = new Set(
+    services.map(service => service.key)
+  );
+
+  Object.keys(bookingDurationQuantities).forEach(key => {
+    if (!activeKeys.has(key)) {
+      delete bookingDurationQuantities[key];
+    }
+  });
 
   if (services.length === 0) {
     container.innerHTML = `
