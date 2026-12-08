@@ -1740,12 +1740,9 @@ function initializeBookingTime() {
 
 
 function initializeBookingTime() {
-    const quantities = bookingDurationQuantities;
-
-  const quantity30 = document.getElementById("quantity-30");
-  const quantity60 = document.getElementById("quantity-60");
   const totalDuration = document.getElementById("booking-total-duration");
   const endTime = document.getElementById("booking-end-time");
+  const durationList = document.getElementById("booking-service-duration-list");
 
   const dateInput = document.getElementById("booking-date");
   const hourInput = document.getElementById("booking-hour");
@@ -1754,7 +1751,7 @@ function initializeBookingTime() {
   const form = document.getElementById("booking-form");
 
   if (
-    !quantity30 || !quantity60 || !totalDuration ||
+    !durationList || !totalDuration ||
     !endTime || !dateInput || !hourInput ||
     !minuteInput || !periodInput || !form
   ) return;
