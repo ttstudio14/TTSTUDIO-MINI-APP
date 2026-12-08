@@ -1887,27 +1887,34 @@ totalDuration.textContent =
     );
   }
 
-  // 时长数量按钮
-  document.querySelectorAll(
-    "#page-booking [data-duration][data-change]"
-  ).forEach(button => {
-    button.addEventListener("click", () => {
-      const duration = Number(button.dataset.duration);
-      const change = Number(button.dataset.change);
-      const nextValue = quantities[duration] + change;
+   // 每项服务独立选择时长
+  durationList.addEventListener("click", event => {
+    const toggleButton = event.target.closest(
+      "[data-service-duration-toggle]"
+    );
 
-      if (nextValue < 0) return;
+    const changeButton = event.target.closest(
+      "[data-service-duration-change]"
+    );
 
-      const otherDuration = duration === 30 ? 60 : 30;
+    const button = toggleButton || changeButton;
+    if (!button) return;
 
-      if (nextValue === 0 && quantities[otherDuration] === 0) {
-        return;
-      }
+    const key = button.dataset.serviceKey;
+    const quantity = getBookingDuration(key);
 
-      quantities[duration] = nextValue;
-      updateBookingTime();
-      updateBookingPrice();
-    });
+    if (toggleButton) {
+      quantity[30] = quantity[30] === 1 ? 0 : 1;
+    }
+
+    if (changeButton) {
+      const change = Number(changeButton.dataset.serviceDurationChange);
+      quantity[60] = Math.max(0, quantity[60] + change);
+    }
+
+    renderBookingServiceDurations();
+    updateBookingTime();
+    updateBookingPrice();
   });
 
   // 日期、小时、分钟、AM/PM 改变时重新检查
