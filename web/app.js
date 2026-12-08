@@ -2162,7 +2162,6 @@ async function submitCustomerBooking(event) {
   const bookingPayload = {
     customer_id: session.user.id,
     customer_name: customerName,
-    order_number: `TT${Date.now()}`,
     channel: "studio_dispatch",
     companion_gender_preference: "any",
     start_time: startTime.toISOString(),
@@ -2198,9 +2197,18 @@ async function submitCustomerBooking(event) {
 
     if (error) throw error;
 
-    alert(
-      `预约提交成功啦 ♡\n订单编号：${bookingPayload.order_number}`
-    );
+const { data: savedBooking, error: fetchError } =
+  await supabaseClient
+    .from("bookings")
+    .select("order_number")
+    .eq("id", bookingId)
+    .single();
+
+if (fetchError) throw fetchError;
+
+alert(
+  `预约提交成功啦 ♡\n订单编号：${savedBooking.order_number}`
+);
 
     document.getElementById("booking-form")?.reset();
 
