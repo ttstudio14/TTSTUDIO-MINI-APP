@@ -3810,3 +3810,179 @@ img {
   font-size: 14px;
   font-weight: 800;
 }
+
+
+/* =================================
+   TT STUDIO 预约成功弹窗
+   奶茶藕粉主题
+================================= */
+
+.booking-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(118, 89, 79, .26);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: bookingSuccessFade .22s ease;
+}
+
+.booking-success-card {
+  width: 100%;
+  max-width: 410px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 25px 21px 21px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  background: #F3EBE5;
+  color: #76594F;
+  box-shadow:
+    0 16px 45px rgba(104,75,65,.18),
+    inset 0 2px 5px rgba(255,255,255,.9);
+  animation: bookingSuccessPop .25s ease;
+}
+
+.booking-success-header {
+  text-align: center;
+}
+
+.booking-success-check {
+  display: block;
+  width: 43px;
+  height: 43px;
+  margin: 0 auto 9px;
+}
+
+.booking-success-header h2 {
+  margin: 0 0 7px;
+  color: #76594F;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.booking-success-header p {
+  margin: 0;
+  color: #92796F;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.booking-success-divider {
+  height: 1px;
+  margin: 19px 0;
+  background: #E5D8D0;
+}
+
+.booking-success-card h3 {
+  margin: 0 0 12px;
+  color: #76594F;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.booking-success-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #EAE0DA;
+}
+
+.booking-success-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.booking-success-row span {
+  flex-shrink: 0;
+  color: #92796F;
+}
+
+.booking-success-row strong {
+  color: #76594F;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.booking-success-row .booking-success-order-number {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.booking-success-reminder {
+  margin: 15px 0 0;
+  color: #76594F;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.booking-success-reminder a {
+  color: #B59AD8;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.booking-success-thanks {
+  margin: 12px 0 17px;
+  color: #92796F;
+  font-size: 11px;
+  text-align: center;
+}
+
+.booking-success-close {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 999px;
+  background: #DCC9C0;
+  color: #76594F;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow:
+    0 3px 8px rgba(160,120,110,.10),
+    inset 0 2px 4px rgba(255,255,255,.7);
+  cursor: pointer;
+}
+
+.booking-success-close:active {
+  transform: scale(.97);
+  box-shadow: inset 0 3px 6px rgba(120,85,75,.12);
+}
+
+@keyframes bookingSuccessFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bookingSuccessPop {
+  from {
+    opacity: 0;
+    transform: scale(.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-success-overlay,
+  .booking-success-card {
+    animation: none;
+  }
+}
