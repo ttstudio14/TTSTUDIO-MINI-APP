@@ -1918,15 +1918,21 @@ totalDuration.textContent =
    
    // 每项服务独立选择时长
   durationList.addEventListener("click", event => {
+    
     const toggleButton = event.target.closest(
       "[data-service-duration-toggle]"
+    );
+
+    const hourButton = event.target.closest(
+      "[data-service-duration-hour]"
     );
 
     const changeButton = event.target.closest(
       "[data-service-duration-change]"
     );
 
-    const button = toggleButton || changeButton;
+    const button = toggleButton || hourButton || changeButton;
+
     if (!button) return;
 
     const key = button.dataset.serviceKey;
@@ -1935,7 +1941,9 @@ totalDuration.textContent =
     if (toggleButton) {
       quantity[30] = quantity[30] === 1 ? 0 : 1;
     }
-
+    if (hourButton && quantity[60] === 0) {
+      quantity[60] = 1;
+    }
     if (changeButton) {
       const change = Number(changeButton.dataset.serviceDurationChange);
       quantity[60] = Math.max(0, quantity[60] + change);
