@@ -2247,6 +2247,45 @@ function showBookingSuccessModal({
     });
 }
 
+   function showBookingNoticeModal(message) {
+  document.getElementById("booking-notice-modal")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "booking-notice-modal";
+  modal.className = "booking-success-overlay";
+
+  modal.innerHTML = `
+    <div class="booking-success-card"
+      role="dialog"
+      aria-modal="true">
+
+      <div class="booking-success-header">
+        <div style="font-size:64px; margin-bottom:10px;">
+          🐻📋
+        </div>
+
+        <h2>小提醒哦～♡</h2>
+
+        <p>${message}</p>
+      </div>
+
+      <div class="booking-success-divider"></div>
+
+      <button type="button"
+        class="booking-success-close">
+        好哒，我知道啦 ♡
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  modal.querySelector(".booking-success-close")
+    .addEventListener("click", () => {
+      modal.remove();
+    });
+}
    
 async function submitCustomerBooking(event) {
   event.preventDefault();
