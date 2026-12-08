@@ -308,25 +308,20 @@
         </select>
       </div>
 
-      <label>预约时长</label>
+   
+<label>服务时长</label>
 
-      <div class="booking-quantity-row">
-        <span>30 分钟</span>
-        <div class="quantity-control">
-          <button type="button" data-duration="30" data-change="-1">−</button>
-          <span id="quantity-30">0</span>
-          <button type="button" data-duration="30" data-change="1">+</button>
-        </div>
-      </div>
+<div id="booking-service-duration-list">
+  <p class="booking-duration-empty">
+    请选择服务后设置时长 ♡
+  </p>
+</div>
 
-      <div class="booking-quantity-row">
-        <span>1 小时</span>
-        <div class="quantity-control">
-          <button type="button" data-duration="60" data-change="-1">−</button>
-          <span id="quantity-60">1</span>
-          <button type="button" data-duration="60" data-change="1">+</button>
-        </div>
-      </div>
+<div class="booking-time-summary">
+  <p>总预约时长：<strong id="booking-total-duration">0分钟</strong></p>
+  <p>预计结束时间：<strong id="booking-end-time">--:-- --</strong></p>
+</div>
+
 
       <div class="booking-time-summary">
         <p>总预约时长：<strong id="booking-total-duration">1 小时</strong></p>
