@@ -2282,11 +2282,13 @@ async function submitCustomerBooking(event) {
     }
   }
 
-  function addDurationService(name, rates) {
+  function addDurationService(name, rates, durationKey) {
     if (!rates) return;
 
-    addItem(name, 30, qty30, rates[30]);
-    addItem(name, 60, qty60, rates[60]);
+    const quantity = getBookingDuration(durationKey);
+
+    addItem(name, 30, quantity[30], rates[30]);
+    addItem(name, 60, quantity[60], rates[60]);
   }
 
   const chatPrices = {
