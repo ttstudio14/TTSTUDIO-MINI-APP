@@ -1889,7 +1889,8 @@ totalDuration.textContent =
       getSelectedTime() + totalMinutes
     );
   }
-
+  window.updateBookingTime = updateBookingTime;
+   
    // 每项服务独立选择时长
   durationList.addEventListener("click", event => {
     const toggleButton = event.target.closest(
