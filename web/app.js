@@ -1926,6 +1926,151 @@ function initializeBookingDateTimeValidation() {
   }, true);
 }
 
+
+function showBookingSuccessModal({
+  orderNumber,
+  items,
+  durationMinutes,
+  startTime,
+  virtualDuration
+}) {
+  const escapeText = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const serviceNames = [
+    ...new Set(items.map(item => item.service_name).filter(Boolean))
+  ];
+
+  const serviceText = serviceNames.join("、");
+
+  const hours = Math.floor(durationMinutes / 60);
+  const minutes = durationMinutes % 60;
+
+  const durationText = virtualDuration ||
+    (minutes === 0
+      ? `${hours}小时`
+      : hours === 0
+        ? `${minutes}分钟`
+        : `${hours}小时${minutes}分钟`);
+
+  const appointmentText = new Intl.DateTimeFormat("zh-MY", {
+    timeZone: "Asia/Kuala_Lumpur",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  }).format(startTime);
+
+  document.getElementById("booking-success-modal")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "booking-success-modal";
+  modal.className = "booking-success-overlay";
+
+  modal.innerHTML = `
+    <div class="booking-success-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-success-title">
+
+      <div class="booking-success-header">
+
+        <svg class="booking-success-check"
+          viewBox="0 0 48 48"
+          aria-hidden="true">
+          <circle cx="24" cy="24" r="20"
+            fill="none"
+            stroke="#EFAFC3"
+            stroke-width="3"/>
+          <path d="M14 24 L21 31 L34 17"
+            fill="none"
+            stroke="#EFAFC3"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+        </svg>
+
+        <h2 id="booking-success-title">
+          预约提交成功啦 ♡
+        </h2>
+
+        <p>
+          请耐心等待你的陪陪到来，我们会尽快为你安排哦！
+        </p>
+      </div>
+
+      <div class="booking-success-divider"></div>
+
+      <h3>请核对你的预约单子 ♡</h3>
+
+      <div class="booking-success-info">
+
+        <div class="booking-success-row">
+          <span>订单编号</span>
+          <strong class="booking-success-order-number">
+            ${escapeText(orderNumber)}
+          </strong>
+        </div>
+
+        <div class="booking-success-row">
+          <span>预约服务</span>
+          <strong>${escapeText(serviceText)}</strong>
+        </div>
+
+        <div class="booking-success-row">
+          <span>预约时长</span>
+          <strong>${escapeText(durationText)}</strong>
+        </div>
+
+        <div class="booking-success-row">
+          <span>预约时间</span>
+          <strong>${escapeText(appointmentText)}</strong>
+        </div>
+
+        <div class="booking-success-row">
+          <span>陪陪安排</span>
+          <strong>工作室安排中</strong>
+        </div>
+
+      </div>
+
+      <p class="booking-success-reminder">
+        请确认以上预约单子是否正确，如有问题请
+        <a href="https://t.me/ttstudio14"
+          target="_blank"
+          rel="noopener noreferrer">
+          联系客服
+        </a>
+        ♡
+      </p>
+
+      <p class="booking-success-thanks">
+        谢谢你的预约与支持！
+      </p>
+
+      <button type="button"
+        class="booking-success-close">
+        我知道啦 ♡
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  modal.querySelector(".booking-success-close")
+    .addEventListener("click", () => {
+      modal.remove();
+    });
+}
+
    
 async function submitCustomerBooking(event) {
   event.preventDefault();
@@ -2213,9 +2358,13 @@ const { data: savedBooking, error: fetchError } =
 
 if (fetchError) throw fetchError;
 
-alert(
-  `预约提交成功啦 ♡\n订单编号：${savedBooking.order_number}`
-);
+showBookingSuccessModal({
+  orderNumber: savedBooking.order_number,
+  items,
+  durationMinutes,
+  startTime,
+  virtualDuration: bookingSelections.virtual.duration
+});
 
     document.getElementById("booking-form")?.reset();
 
