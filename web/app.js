@@ -1866,11 +1866,7 @@ function initializeBookingTime() {
   }
 
   function updateBookingTime() {
-    const totalMinutes =
-      quantities[30] * 30 + quantities[60] * 60;
-
-    quantity30.textContent = quantities[30];
-    quantity60.textContent = quantities[60];
+    const totalMinutes = getBookingTotalMinutes();
     const hours = Math.floor(totalMinutes / 60);
 const minutes = totalMinutes % 60;
 
