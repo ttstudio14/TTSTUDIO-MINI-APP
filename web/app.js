@@ -831,7 +831,7 @@ renderBookingExtraOptions(container, category);
           ["打字", "语音条"].includes(name)
         )
       ) {
-        alert("虚拟恋人暂时不能选择这项服务，因为已经包括了打字跟语音条这项服务了嗷～♡");
+        showBookingNoticeModal("虚拟恋人暂时不能选择这项服务，因为已经包括了打字跟语音条这项服务了嗷～");
         return;
       }
 
