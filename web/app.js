@@ -311,40 +311,53 @@ function renderBookingServiceDurations() {
       <div class="booking-service-duration">
         <p class="booking-service-duration-name">${service.name}</p>
 
-        <div class="booking-duration-option">
+
+        <div class="booking-duration-choices">
           <button
             type="button"
             data-service-duration-toggle="30"
             data-service-key="${service.key}"
-            class="${quantity[30] === 1 ? "selected" : ""}">
+            class="booking-duration-button ${quantity[30] === 1 ? "selected" : ""}">
             30分钟
           </button>
-        </div>
 
-        <div class="booking-duration-option">
-          <span>1小时</span>
-
-          <div class="quantity-control">
+          <div class="booking-hour-choice">
             <button
               type="button"
-              data-service-duration-change="-1"
-              data-service-key="${service.key}">
-              −
+              data-service-duration-hour="1"
+              data-service-key="${service.key}"
+              class="booking-duration-button ${quantity[60] > 0 ? "selected" : ""}">
+              1小时
             </button>
 
-            <span>${quantity[60]}</span>
+            ${quantity[60] > 0 ? `
+              <div class="booking-hour-quantity">
+                <button
+                  type="button"
+                  data-service-duration-change="-1"
+                  data-service-key="${service.key}">
+                  −
+                </button>
 
-            <button
-              type="button"
-              data-service-duration-change="1"
-              data-service-key="${service.key}">
-              +
-            </button>
+                <span>${quantity[60]}</span>
+
+                <button
+                  type="button"
+                  data-service-duration-change="1"
+                  data-service-key="${service.key}">
+                  +
+                </button>
+              </div>
+            ` : ""}
           </div>
         </div>
       </div>
     `;
-  }).join("");
+    }).join("") + `
+    <p class="booking-duration-tip">
+      ♡ 小贴士：30分钟和1小时可以同时选择，但是30分钟只限按一次 预约总时长会自动计算噢～
+    </p>
+  `;
 }
 
    
