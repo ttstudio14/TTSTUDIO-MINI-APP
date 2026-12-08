@@ -768,7 +768,7 @@ function renderBookingCategoryContent(category, container) {
         bookingSelections.virtual.mode
       ) {
         input.checked = false;
-        alert("虚拟恋人暂时不能选择这项服务，因为已经包括了打字跟语音条这项服务了嗷～♡");
+        showBookingNoticeModal("虚拟恋人暂时不能选择这项服务，因为已经包括了打字跟语音条这项服务了嗷～♡");
         return;
       }
       const selected = bookingSelections[category];
