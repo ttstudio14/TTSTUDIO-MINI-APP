@@ -1977,7 +1977,7 @@ async function submitCustomerBooking(event) {
   let subtotal = 0;
   let addonTotal = 0;
 
-  function addItem(name, duration, quantity, price) {
+    function addItem(name, duration, quantity, price, isAddon = false) {
     if (!quantity || !price) return;
 
     const amount = quantity * price;
@@ -1991,7 +1991,11 @@ async function submitCustomerBooking(event) {
       subtotal: amount
     });
 
-    subtotal += amount;
+    if (isAddon) {
+      addonTotal += amount;
+    } else {
+      subtotal += amount;
+    }
   }
 
   function addDurationService(name, rates) {
@@ -2111,16 +2115,14 @@ async function submitCustomerBooking(event) {
     bookingSelections.extras.includes("甜蜜单") &&
     sweetEligible
   ) {
-    addItem("甜蜜单", 0, 1, 3);
-    addonTotal += 3;
+        addItem("甜蜜单", 0, 1, 3, true);
   }
 
   if (
     bookingSelections.extras.includes("包赢") &&
     winEligible
   ) {
-    addItem("包赢", 0, 1, 10);
-    addonTotal += 10;
+        addItem("包赢", 0, 1, 10, true);
   }
 
   const startMinutes = hour24 * 60 + minute;
