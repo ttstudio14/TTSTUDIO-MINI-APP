@@ -2243,9 +2243,19 @@ async function submitCustomerBooking(event) {
     return;
   }
 
-  const qty30 = bookingDurationQuantities[30] || 0;
-  const qty60 = bookingDurationQuantities[60] || 0;
-  const normalDuration = qty30 * 30 + qty60 * 60;
+  const durationServices = getBookingDurationServices();
+
+  const hasMissingDuration = durationServices.some(service => {
+    const quantity = getBookingDuration(service.key);
+    return quantity[30] === 0 && quantity[60] === 0;
+  });
+
+  if (hasMissingDuration) {
+    alert("请先为每项预约服务设置时长哦 ♡");
+    return;
+  }
+
+  const normalDuration = getBookingTotalMinutes();
 
   const items = [];
   let subtotal = 0;
