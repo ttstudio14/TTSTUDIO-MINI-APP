@@ -775,6 +775,7 @@ renderBookingExtraOptions(container, category);
 
       renderBookingCategoryContent(category, container);
       renderBookingExtraOptions(container, category);
+      renderBookingServiceDurations();
       updateBookingPrice();
     });
   });
