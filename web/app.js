@@ -861,6 +861,7 @@ function renderGameNext(container) {
       }
 
       renderGameNext(container);
+      renderBookingServiceDurations();
       updateBookingPrice();
     });
   });
