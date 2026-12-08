@@ -777,6 +777,7 @@ renderBookingExtraOptions(container, category);
       renderBookingCategoryContent(category, container);
       renderBookingExtraOptions(container, category);
       renderBookingServiceDurations();
+      window.updateBookingTime();
       updateBookingPrice();
     });
   });
@@ -863,6 +864,7 @@ function renderGameNext(container) {
 
       renderGameNext(container);
       renderBookingServiceDurations();
+      window.updateBookingTime();
       updateBookingPrice();
     });
   });
