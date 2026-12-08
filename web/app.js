@@ -749,6 +749,7 @@ function renderBookingCategoryContent(category, container) {
       }
 
       renderBookingExtraOptions(container, category);
+      renderBookingServiceDurations();
       updateBookingPrice();
     });
   });
