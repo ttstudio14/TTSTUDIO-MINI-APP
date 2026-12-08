@@ -825,6 +825,16 @@ renderBookingExtraOptions(container, category);
     button.addEventListener("click", () => {
       const selectedMode = button.dataset.virtualMode;
 
+             if (
+        bookingSelections.virtual.mode !== selectedMode &&
+        bookingSelections.chat.some(name =>
+          ["打字", "语音条"].includes(name)
+        )
+      ) {
+        alert("虚拟恋人暂时不能选择这项服务，因为已经包括了打字跟语音条这项服务了嗷～♡");
+        return;
+      }
+
       if (bookingSelections.virtual.mode === selectedMode) {
         bookingSelections.virtual.mode = "";
         bookingSelections.virtual.duration = "";
