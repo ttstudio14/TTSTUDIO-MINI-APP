@@ -2255,45 +2255,59 @@ function showBookingSuccessModal({
     });
 }
 
-   function showBookingNoticeModal(message) {
+
+function showBookingNoticeModal(message) {
   document.getElementById("booking-notice-modal")?.remove();
 
   const modal = document.createElement("div");
   modal.id = "booking-notice-modal";
-  modal.className = "booking-success-overlay";
+  modal.className = "booking-notice-overlay";
 
   modal.innerHTML = `
-    <div class="booking-success-card"
+    <div class="booking-notice-card"
       role="dialog"
-      aria-modal="true">
+      aria-modal="true"
+      aria-label="小提醒">
 
-      <div class="booking-success-header">
-        <div style="font-size:64px; margin-bottom:10px;">
-          🐻📋
+      <div class="booking-notice-art">
+        <img
+          src="./assets/25BE8C03-F459-44EB-A0A5-369CA35D622F.png"
+          alt="TT STUDIO 奶油油画风熊熊举牌"
+        />
+
+        <div class="booking-notice-copy">
+          <h2>小提醒哦～♡</h2>
+          <p class="booking-notice-message"></p>
         </div>
-
-        <h2>小提醒哦～♡</h2>
-
-        <p>${message}</p>
       </div>
-
-      <div class="booking-success-divider"></div>
-
-      <button type="button"
-        class="booking-success-close">
-        好哒，我知道啦 ♡
-      </button>
 
     </div>
   `;
 
+  modal.querySelector(".booking-notice-message").textContent = message;
+
   document.body.appendChild(modal);
 
-  modal.querySelector(".booking-success-close")
-    .addEventListener("click", () => {
-      modal.remove();
-    });
+  function closeNotice() {
+    modal.remove();
+    document.removeEventListener("keydown", handleEscape);
+  }
+
+  function handleEscape(event) {
+    if (event.key === "Escape") {
+      closeNotice();
+    }
+  }
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      closeNotice();
+    }
+  });
+
+  document.addEventListener("keydown", handleEscape);
 }
+
    
 async function submitCustomerBooking(event) {
   event.preventDefault();
