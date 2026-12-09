@@ -4074,3 +4074,99 @@ img {
   font-size: 12px;
   line-height: 1.6;
 }
+
+
+/* TT STUDIO 奶油油画熊熊提醒弹窗 */
+.booking-notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(91, 67, 57, 0.34);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: noticeFadeIn .25s ease;
+}
+
+.booking-notice-card {
+  width: 100%;
+  max-width: 430px;
+  animation: noticeBearPop .4s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.booking-notice-art {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.booking-notice-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 20px rgba(112, 76, 60, .16));
+}
+
+.booking-notice-copy {
+  position: absolute;
+  top: 59%;
+  left: 13%;
+  right: 13%;
+  height: 27%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.booking-notice-copy h2 {
+  margin: 0 0 10px;
+  color: #80513D;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.booking-notice-message {
+  margin: 0;
+  color: #80513D;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgba(255,255,255,.5);
+}
+
+@keyframes noticeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes noticeBearPop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(.82);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 390px) {
+  .booking-notice-copy h2 {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+
+  .booking-notice-message {
+    font-size: 18px;
+  }
+}
