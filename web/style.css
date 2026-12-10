@@ -4134,7 +4134,7 @@ img {
 .booking-notice-message {
   margin: 0;
   color: #80513D;
-  font-size: 21px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -4166,7 +4166,7 @@ img {
     margin-bottom: 7px;
   }
 
-  .booking-notice-message {
-    font-size: 18px;
-  }
+.booking-notice-message {
+  font-size: 16px;
+}
 }
