@@ -2241,7 +2241,7 @@ function showBookingSuccessModal({
 
       <button type="button"
         class="booking-success-close">
-        我知道啦 ♡
+        我知道啦！
       </button>
 
     </div>
@@ -2280,6 +2280,10 @@ function showBookingNoticeModal(message) {
           <p class="booking-notice-message"></p>
         </div>
       </div>
+      
+            <button type="button" class="booking-notice-close">
+        我知道啦！
+      </button>
 
     </div>
   `;
