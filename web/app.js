@@ -2271,7 +2271,7 @@ function showBookingNoticeModal(message) {
 
       <div class="booking-notice-art">
         <img
-          src="./assets/25BE8C03-F459-44EB-A0A5-369CA35D622F.png"
+          src="./assets/996E1825-F1BF-443F-A9C5-9E41304BF71.png"
           alt="TT STUDIO 奶油油画风熊熊举牌"
         />
 
