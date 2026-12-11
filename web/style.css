@@ -4107,7 +4107,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 20px rgba(112, 76, 60, .16));
+  filter: none;
 }
 
 .booking-notice-copy {
@@ -4138,7 +4138,7 @@ img {
   font-weight: 800;
   line-height: 1.45;
   overflow-wrap: anywhere;
-  text-shadow: 0 1px 0 rgba(255,255,255,.5);
+  white-space: pre-line;
 }
 
 @keyframes noticeFadeIn {
@@ -4176,7 +4176,9 @@ img {
   display: block;
   width: min(66%, 230px);
   min-height: 46px;
-  margin: -3px auto 0;
+  margin: -15px auto 0;
+  position: relative;
+  z-index: 2;
   padding: 10px 18px;
   border: 2px solid #A96F43;
   border-radius: 9px 13px 8px 12px;
