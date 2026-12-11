@@ -4171,45 +4171,32 @@ img {
 }
 }
 
-/* TT STUDIO 厚涂焦糖油画木牌 */
+/* TT STUDIO — 真实厚涂油画木牌按钮 */
 .booking-notice-close {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 1%;
+  transform: translateX(-50%);
+
   display: block;
-  position: relative;
-  z-index: 3;
-  width: min(68%, 235px);
-  min-height: 48px;
-  margin: -22px auto 0;
-  padding: 10px 18px;
+  width: 46%;
+  margin: 0;
+  padding: 0;
 
-  border: 3px solid #875331;
-  border-radius: 13px 8px 15px 10px;
-
-  background:
-    radial-gradient(ellipse at 18% 25%, rgba(255,224,174,.55), transparent 35%),
-    radial-gradient(ellipse at 78% 75%, rgba(105,55,29,.28), transparent 42%),
-    repeating-linear-gradient(165deg, rgba(255,220,170,.12) 0 3px, transparent 3px 9px),
-    linear-gradient(135deg, #D7A16B, #B77A4B 48%, #98603D);
-
-  color: #FFF0D7;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-shadow: 0 1px 2px rgba(75,42,24,.55);
-
-  box-shadow:
-    0 4px 0 #70452D,
-    0 6px 10px rgba(83,49,29,.2),
-    inset 2px 3px 5px rgba(255,232,190,.55),
-    inset -3px -4px 6px rgba(91,49,25,.25);
-
-  transform: rotate(-.4deg);
+  border: none;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
 }
 
+.booking-notice-close img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .booking-notice-close:active {
-  transform: translateY(3px);
-  box-shadow:
-    0 1px 0 #70452D,
-    inset 2px 4px 7px rgba(75,42,24,.3);
+  transform: translateX(-50%) scale(.96);
 }
