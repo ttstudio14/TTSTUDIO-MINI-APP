@@ -4180,7 +4180,7 @@ img {
   position: absolute;
   z-index: 5;
   left: 50%;
-  bottom: 1%;
+  bottom: -2%;
   transform: translateX(-50%);
 
   display: block;
