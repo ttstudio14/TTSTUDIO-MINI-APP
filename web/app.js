@@ -2292,10 +2292,10 @@ function showBookingNoticeModal(message) {
 
   document.body.appendChild(modal);
 
-  function closeNotice() {
+    function closeNotice() {
     modal.remove();
-    document.removeEventListener("keydown", handleEscape);
   }
+
   modal.querySelector(".booking-notice-close")
     .addEventListener("click", closeNotice);
   function handleEscape(event) {
