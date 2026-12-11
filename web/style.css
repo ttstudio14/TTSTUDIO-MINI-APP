@@ -4161,6 +4161,10 @@ img {
 }
 
 @media (max-width: 390px) {
+     .booking-notice-card {
+    max-width: 320px;
+    margin: 0 auto;
+  }
   .booking-notice-copy h2 {
     font-size: 16px;
     margin-bottom: 7px;
