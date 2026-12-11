@@ -4171,27 +4171,40 @@ img {
 }
 }
 
-/* TT STUDIO 小提醒按钮 */
+/* TT STUDIO 手绘焦糖木牌按钮 */
 .booking-notice-close {
   display: block;
-  width: min(78%, 260px);
-  min-height: 43px;
-  margin: 8px auto 0;
-  padding: 9px 20px;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 999px;
-  background: linear-gradient(145deg, #F8E8E2, #EAD2C8);
-  color: #80594B;
+  width: min(66%, 230px);
+  min-height: 46px;
+  margin: -3px auto 0;
+  padding: 10px 18px;
+  border: 2px solid #A96F43;
+  border-radius: 9px 13px 8px 12px;
+  background:
+    repeating-linear-gradient(
+      8deg,
+      rgba(105, 62, 34, .10) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(145deg, #D5A16C, #B97D4E 48%, #9D633F);
+  color: #FFF1D9;
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .3px;
-  box-shadow: 0 5px 10px rgba(133,95,76,.12),
-    inset 0 2px 4px rgba(255,255,255,.85);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(80, 43, 24, .5);
+  box-shadow:
+    0 4px 0 #805033,
+    0 6px 12px rgba(83, 49, 29, .18),
+    inset 0 2px 3px rgba(255, 226, 184, .55),
+    inset 0 -3px 5px rgba(91, 49, 25, .2);
   cursor: pointer;
+  transform: rotate(-.5deg);
 }
 
 .booking-notice-close:active {
-  transform: translateY(2px) scale(.98);
-  box-shadow: inset 0 3px 6px rgba(120,85,75,.14);
+  transform: translateY(3px) rotate(0deg);
+  box-shadow:
+    0 1px 0 #805033,
+    inset 0 3px 6px rgba(91, 49, 25, .28);
 }
