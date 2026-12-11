@@ -2279,11 +2279,13 @@ function showBookingNoticeModal(message) {
           <h2>小提醒哦～♡</h2>
           <p class="booking-notice-message"></p>
         </div>
+              <button type="button" class="booking-notice-close">
+          <img
+            src="./assets/notice-wood-button-transparent.png"
+            alt="我知道啦！"
+          />
+        </button>
       </div>
-
-            <button type="button" class="booking-notice-close">
-        我知道啦！
-      </button>
 
     </div>
   `;
