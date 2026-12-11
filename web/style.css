@@ -4170,3 +4170,28 @@ img {
   font-size: 16px;
 }
 }
+
+/* TT STUDIO 小提醒按钮 */
+.booking-notice-close {
+  display: block;
+  width: min(78%, 260px);
+  min-height: 43px;
+  margin: 8px auto 0;
+  padding: 9px 20px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #F8E8E2, #EAD2C8);
+  color: #80594B;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  box-shadow: 0 5px 10px rgba(133,95,76,.12),
+    inset 0 2px 4px rgba(255,255,255,.85);
+  cursor: pointer;
+}
+
+.booking-notice-close:active {
+  transform: translateY(2px) scale(.98);
+  box-shadow: inset 0 3px 6px rgba(120,85,75,.14);
+}
