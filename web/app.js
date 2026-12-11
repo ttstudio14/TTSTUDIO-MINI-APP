@@ -2297,8 +2297,8 @@ function showBookingNoticeModal(message) {
   }
 
   modal.querySelector(".booking-notice-close")
-    .addEventListener("click", closeNotice)；
-
+     .addEventListener("click", closeNotice);
+}
    
 async function submitCustomerBooking(event) {
   event.preventDefault();
