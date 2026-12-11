@@ -2297,21 +2297,7 @@ function showBookingNoticeModal(message) {
   }
 
   modal.querySelector(".booking-notice-close")
-    .addEventListener("click", closeNotice);
-  function handleEscape(event) {
-    if (event.key === "Escape") {
-      closeNotice();
-    }
-  }
-
-  modal.addEventListener("click", event => {
-    if (event.target === modal) {
-      closeNotice();
-    }
-  });
-
-  document.addEventListener("keydown", handleEscape);
-}
+    .addEventListener("click", closeNotice)；
 
    
 async function submitCustomerBooking(event) {
