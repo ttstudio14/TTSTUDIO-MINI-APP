@@ -2296,7 +2296,8 @@ function showBookingNoticeModal(message) {
     modal.remove();
     document.removeEventListener("keydown", handleEscape);
   }
-
+  modal.querySelector(".booking-notice-close")
+    .addEventListener("click", closeNotice);
   function handleEscape(event) {
     if (event.key === "Escape") {
       closeNotice();
