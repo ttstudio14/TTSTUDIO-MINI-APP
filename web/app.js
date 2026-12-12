@@ -217,7 +217,13 @@ const bookingSelections = {
   },
   virtual: {
   mode: "",
-  duration: ""
+  duration: "",
+  quantities: {
+    "1小时": 0,
+    "1天": 0,
+    "1星期": 0,
+    "1个月": 0
+  }
 },
   extras: []
 };
@@ -2672,9 +2678,15 @@ showBookingSuccessModal({
       type: ""
     };
     bookingSelections.virtual = {
-      mode: "",
-      duration: ""
-    };
+  mode: "",
+  duration: "",
+  quantities: {
+    "1小时": 0,
+    "1天": 0,
+    "1星期": 0,
+    "1个月": 0
+  }
+};
     bookingSelections.extras = [];
 
     Object.keys(bookingDurationQuantities).forEach(key => {
