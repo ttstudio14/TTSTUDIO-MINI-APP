@@ -247,13 +247,11 @@ function getBookingDurationServices() {
   }
 
   bookingSelections.other.forEach(name => {
-    if (name !== "头像单") {
-      services.push({
-        key: `other:${name}`,
-        name
-      });
-    }
+  services.push({
+    key: `other:${name}`,
+    name
   });
+});
 
   return services;
 }
