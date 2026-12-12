@@ -260,9 +260,13 @@ function getBookingDuration(key) {
   if (!bookingDurationQuantities[key]) {
     bookingDurationQuantities[key] = {
       30: 0,
-      60: 0
+      60: 0,
+      day: 0
     };
   }
+
+  return bookingDurationQuantities[key];
+}
 
   return bookingDurationQuantities[key];
 }
