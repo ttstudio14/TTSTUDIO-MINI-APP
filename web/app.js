@@ -1990,7 +1990,22 @@ function initializeBookingTime() {
   }
 
   function updateBookingTime() {
-    const totalMinutes = getBookingTotalMinutes();
+  const virtualMinutes = {
+    "1小时": 60,
+    "1天": 1440,
+    "1星期": 10080,
+    "1个月": 43200
+  };
+
+  const virtualTotalMinutes = Object.entries(
+    bookingSelections.virtual.quantities
+  ).reduce((total, [duration, quantity]) => {
+    return total + virtualMinutes[duration] * quantity;
+  }, 0);
+
+  const totalMinutes = bookingSelections.virtual.mode
+    ? virtualTotalMinutes
+    : getBookingTotalMinutes();
     const hours = Math.floor(totalMinutes / 60);
 const minutes = totalMinutes % 60;
 
