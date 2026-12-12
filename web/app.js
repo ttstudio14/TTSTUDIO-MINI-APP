@@ -2620,9 +2620,15 @@ async function submitCustomerBooking(event) {
       ? 5
       : 0;
 
-  const durationMinutes = bookingSelections.virtual.mode
-    ? virtualMinutes[bookingSelections.virtual.duration]
-    : normalDuration;
+  const virtualTotalMinutes = Object.entries(
+  bookingSelections.virtual.quantities
+).reduce((total, [duration, quantity]) => {
+  return total + (virtualMinutes[duration] || 0) * quantity;
+}, 0);
+
+const durationMinutes = bookingSelections.virtual.mode
+  ? virtualTotalMinutes
+  : normalDuration;
 
   if (!durationMinutes || durationMinutes <= 0) {
     alert("请确认预约时长！");
