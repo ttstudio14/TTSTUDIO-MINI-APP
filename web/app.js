@@ -2005,9 +2005,8 @@ function initializeBookingTime() {
     return total + virtualMinutes[duration] * quantity;
   }, 0);
 
-  const totalMinutes = bookingSelections.virtual.mode
-    ? virtualTotalMinutes
-    : getBookingTotalMinutes();
+  const totalMinutes =
+  virtualTotalMinutes + getBookingTotalMinutes();
     const hours = Math.floor(totalMinutes / 60);
 const minutes = totalMinutes % 60;
 
