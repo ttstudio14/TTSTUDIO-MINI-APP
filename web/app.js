@@ -2553,25 +2553,31 @@ async function submitCustomerBooking(event) {
   };
 
   if (bookingSelections.virtual.mode) {
-    const mode = bookingSelections.virtual.mode;
-    const duration = bookingSelections.virtual.duration;
-    const price = virtualPrices[duration]?.[mode];
+  const mode = bookingSelections.virtual.mode;
+  const quantities = bookingSelections.virtual.quantities;
 
-    if (!duration || price === undefined) {
-      alert("请先选择虚拟恋人的陪伴时长哦 ♡");
-      return;
-    }
+  const hasVirtualQuantity = Object.values(quantities)
+    .some(quantity => quantity > 0);
+
+  if (!hasVirtualQuantity) {
+    alert("请先选择虚拟恋人的陪伴时长和数量哦！");
+    return;
+  }
+
+  Object.entries(quantities).forEach(([duration, quantity]) => {
+    if (quantity <= 0) return;
 
     addItem(
       `虚拟恋人（${duration}・${mode}）`,
       virtualMinutes[duration],
-      1,
-      price
+      quantity,
+      virtualPrices[duration][mode]
     );
-  }
+  });
+}
 
   if (items.length === 0) {
-    alert("请先选择至少一项服务哦 ♡");
+    alert("请先选择至少一项服务！");
     return;
   }
 
@@ -2619,7 +2625,7 @@ async function submitCustomerBooking(event) {
     : normalDuration;
 
   if (!durationMinutes || durationMinutes <= 0) {
-    alert("请确认预约时长哦 ♡");
+    alert("请确认预约时长！");
     return;
   }
 
