@@ -2005,6 +2005,11 @@ totalDuration.textContent =
       quantity[60] = Math.max(0, quantity[60] + change);
     }
 
+     if (dayChangeButton) {
+  const change = Number(dayChangeButton.dataset.serviceDayChange);
+  quantity.day = Math.max(0, (quantity.day || 0) + change);
+}
+
     renderBookingServiceDurations();
     updateBookingTime();
     updateBookingPrice();
