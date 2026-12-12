@@ -4211,3 +4211,49 @@ img {
 .booking-notice-close:active {
   transform: translateX(-50%) scale(.96);
 }
+
+/* 头像单数量区：统一陪玩服务风格 */
+#page-booking .avatar-quantity {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+#page-booking .avatar-quantity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-right: auto;
+}
+
+#page-booking .avatar-quantity-info strong {
+  color: #98717a;
+  font-size: 14px;
+}
+
+#page-booking .avatar-quantity-info small {
+  color: #a48680;
+  font-size: 11px;
+}
+
+#page-booking .avatar-quantity button {
+  width: 46px;
+  min-width: 46px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff9f2, #f3dfdf);
+  color: #98717a;
+  box-shadow:
+    inset 0 2px 4px #fff,
+    0 4px 0 #e3c5cb,
+    0 6px 10px #d9b9c044;
+  transition: all .18s ease;
+}
+
+#page-booking .avatar-quantity button:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 3px 7px #c99eaa88;
+}
