@@ -4294,3 +4294,36 @@ img {
   transform: translateY(2px);
   box-shadow: inset 0 2px 4px #c99eaa66;
 }
+
+/* TT STUDIO — 清晰放大服务分类 */
+#booking-category-grid .booking-category-card {
+  min-height: 130px;
+  padding: 16px 7px !important;
+  gap: 10px;
+}
+
+#booking-category-grid .booking-category-card strong {
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.4;
+}
+
+#booking-category-grid .booking-category-card small {
+  font-size: clamp(11px, 2.8vw, 13px);
+  line-height: 1.5;
+}
+
+/* iPad */
+@media (min-width: 600px) {
+  #booking-category-grid .booking-category-card {
+    min-height: 150px;
+    padding: 20px 12px !important;
+  }
+
+  #booking-category-grid .booking-category-card strong {
+    font-size: 18px;
+  }
+
+  #booking-category-grid .booking-category-card small {
+    font-size: 13px;
+  }
+}
