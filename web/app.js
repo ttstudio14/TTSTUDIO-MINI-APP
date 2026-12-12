@@ -1003,7 +1003,15 @@ function renderVirtualNext(container) {
     <div class="booking-virtual-duration-list">
       ${durations.map(duration => `
         <div class="booking-service-duration">
-          <p class="booking-service-duration-name">${duration}</p>
+          <div class="booking-service-duration-header">
+  <p class="booking-service-duration-name">${duration}</p>
+  <button
+    type="button"
+    class="booking-service-remove"
+    data-remove-virtual-duration="${duration}">
+    ×
+  </button>
+</div>
 
           <div class="booking-hour-quantity">
             <button
