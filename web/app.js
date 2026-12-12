@@ -305,7 +305,33 @@ function renderBookingServiceDurations() {
 
   container.innerHTML = services.map(service => {
     const quantity = getBookingDuration(service.key);
+    if (service.key === "other:头像单") {
+      return `
+        <div class="booking-service-duration">
+          <p class="booking-service-duration-name">头像单</p>
 
+          <div class="booking-hour-quantity">
+            <span>1天</span>
+
+            <button
+              type="button"
+              data-service-day-change="-1"
+              data-service-key="${service.key}">
+              −
+            </button>
+
+            <span>${quantity.day || 0}</span>
+
+            <button
+              type="button"
+              data-service-day-change="1"
+              data-service-key="${service.key}">
+              +
+            </button>
+          </div>
+        </div>
+      `;
+    }
     return `
       <div class="booking-service-duration">
         <p class="booking-service-duration-name">${service.name}</p>
