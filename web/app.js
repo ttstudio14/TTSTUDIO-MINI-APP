@@ -457,7 +457,13 @@ function renderBookingServiceDurations() {
 
   bookingSelections.other.forEach(name => {
   if (name === "头像单") {
-    addDurationService(name, { 30: 0, 60: 18 }, `other:${name}`);
+    const quantity = getBookingDuration(`other:${name}`);
+    const amount = (quantity.day || 0) * 18;
+
+    if (amount > 0) {
+      lines.push(`<p>头像单 × ${quantity.day}天：RM${amount.toFixed(2)}</p>`);
+      total += amount;
+    }
   } else {
     addDurationService(name, prices.other[name], `other:${name}`);
   }
