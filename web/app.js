@@ -317,7 +317,15 @@ function renderBookingServiceDurations() {
     if (service.key === "other:头像单") {
       return `
         <div class="booking-service-duration">
-          <p class="booking-service-duration-name">头像单</p>
+          <div class="booking-service-duration-header">
+  <p class="booking-service-duration-name">头像单</p>
+  <button
+    type="button"
+    class="booking-service-remove"
+    data-remove-booking-service="${service.key}">
+    ×
+  </button>
+</div>
 
           <div class="booking-hour-quantity avatar-quantity">
   <div class="avatar-quantity-info">
