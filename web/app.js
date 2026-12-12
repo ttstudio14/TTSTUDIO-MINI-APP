@@ -969,34 +969,55 @@ function renderVirtualNext(container) {
   const durations = ["1小时", "1天", "1星期", "1个月"];
 
   next.innerHTML = `
-    <p class="booking-inline-subtitle">选择陪伴时长</p>
+    <p class="booking-inline-subtitle">选择陪伴时长及数量</p>
 
-    <div class="booking-inline-options">
+    <div class="booking-virtual-duration-list">
       ${durations.map(duration => `
-        <button type="button"
-          data-virtual-duration="${duration}"
-          class="${bookingSelections.virtual.duration === duration ? "selected" : ""}">
-          ${duration}
-        </button>
+        <div class="booking-service-duration">
+          <p class="booking-service-duration-name">${duration}</p>
+
+          <div class="booking-hour-quantity">
+            <button
+              type="button"
+              data-virtual-quantity-change="-1"
+              data-virtual-duration="${duration}">
+              −
+            </button>
+
+            <span>${bookingSelections.virtual.quantities[duration] || 0}</span>
+
+            <button
+              type="button"
+              data-virtual-quantity-change="1"
+              data-virtual-duration="${duration}">
+              +
+            </button>
+          </div>
+        </div>
       `).join("")}
     </div>
   `;
 
-  next.querySelectorAll("[data-virtual-duration]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      const selectedDuration = button.dataset.virtualDuration;
+  next.querySelectorAll("[data-virtual-quantity-change]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const duration = button.dataset.virtualDuration;
+        const change = Number(button.dataset.virtualQuantityChange);
 
-      if (bookingSelections.virtual.duration === selectedDuration) {
-        bookingSelections.virtual.duration = "";
-      } else {
-        bookingSelections.virtual.duration = selectedDuration;
-      }
+        const quantities = bookingSelections.virtual.quantities;
 
-      renderVirtualNext(container);
-      updateBookingPrice();
+        quantities[duration] = Math.max(
+          0,
+          (quantities[duration] || 0) + change
+        );
+
+        bookingSelections.virtual.duration =
+          durations.find(item => quantities[item] > 0) || "";
+
+        renderVirtualNext(container);
+        updateBookingPrice();
+      });
     });
-  });
 }
    
 /* Close category */
