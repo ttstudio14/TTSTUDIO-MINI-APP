@@ -268,9 +268,6 @@ function getBookingDuration(key) {
   return bookingDurationQuantities[key];
 }
 
-  return bookingDurationQuantities[key];
-}
-
 function getBookingTotalMinutes() {
   return getBookingDurationServices().reduce((total, service) => {
     const quantity = getBookingDuration(service.key);
