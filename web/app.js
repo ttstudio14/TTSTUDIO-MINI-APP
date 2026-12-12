@@ -2049,6 +2049,60 @@ totalDuration.textContent =
    
    // 每项服务独立选择时长
   durationList.addEventListener("click", event => {
+         const removeButton = event.target.closest(
+      "[data-remove-booking-service]"
+    );
+
+    if (removeButton) {
+      const key = removeButton.dataset.removeBookingService;
+
+      if (key.startsWith("chat:")) {
+        const name = key.replace("chat:", "");
+        bookingSelections.chat =
+          bookingSelections.chat.filter(item => item !== name);
+      }
+
+      if (key.startsWith("other:")) {
+        const name = key.replace("other:", "");
+        bookingSelections.other =
+          bookingSelections.other.filter(item => item !== name);
+      }
+
+      if (key.startsWith("game:")) {
+        bookingSelections.game.platform = "";
+        bookingSelections.game.name = "";
+        bookingSelections.game.type = "";
+      }
+
+      delete bookingDurationQuantities[key];
+
+      if (!bookingSelections.game.platform) {
+        bookingSelections.extras =
+          bookingSelections.extras.filter(item => item !== "包赢");
+      }
+
+      const hasSweetEligible =
+        bookingSelections.chat.length > 0 ||
+        !!bookingSelections.game.platform ||
+        bookingSelections.other.some(item =>
+          ["哄睡", "叫醒", "头像单"].includes(item)
+        );
+
+      if (!hasSweetEligible) {
+        bookingSelections.extras =
+          bookingSelections.extras.filter(item => item !== "甜蜜单");
+      }
+
+      renderBookingServiceDurations();
+      updateBookingTime();
+      updateBookingPrice();
+
+      if (appState.selectedCategory) {
+        openBookingCategory(appState.selectedCategory);
+      }
+
+      return;
+    }
     
     const toggleButton = event.target.closest(
       "[data-service-duration-toggle]"
