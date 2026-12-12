@@ -1987,7 +1987,7 @@ totalDuration.textContent =
       "[data-service-duration-change]"
     );
 
-    const button = toggleButton || hourButton || changeButton;
+    const button = toggleButton || hourButton || changeButton || dayChangeButton;
 
     if (!button) return;
 
