@@ -1979,6 +1979,10 @@ totalDuration.textContent =
       "[data-service-duration-hour]"
     );
 
+    const dayChangeButton = event.target.closest(
+  "[data-service-day-change]"
+    );
+
     const changeButton = event.target.closest(
       "[data-service-duration-change]"
     );
