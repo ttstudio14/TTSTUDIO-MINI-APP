@@ -901,6 +901,7 @@ renderBookingExtraOptions(container, category);
 
       renderBookingCategoryContent(category, container);
       renderBookingExtraOptions(container, category);
+      updateBookingTime();
       updateBookingPrice();
     });
   });
