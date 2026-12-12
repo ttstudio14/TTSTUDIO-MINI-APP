@@ -2487,7 +2487,8 @@ async function submitCustomerBooking(event) {
 
   bookingSelections.other.forEach(name => {
     if (name === "头像单") {
-      addItem("头像单", 1440, 1, 18);
+  const quantity = getBookingDuration(`other:${name}`);
+  addItem("头像单", 1440, quantity.day || 0, 18);
     } else {
       addDurationService(
         name,
