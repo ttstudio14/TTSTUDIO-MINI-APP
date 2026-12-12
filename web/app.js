@@ -1024,6 +1024,7 @@ function renderVirtualNext(container) {
           durations.find(item => quantities[item] > 0) || "";
 
         renderVirtualNext(container);
+        updateBookingTime();
         updateBookingPrice();
       });
     });
