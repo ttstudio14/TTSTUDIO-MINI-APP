@@ -2230,12 +2230,22 @@ function showBookingSuccessModal({
   const hours = Math.floor(durationMinutes / 60);
   const minutes = durationMinutes % 60;
 
-  const durationText = virtualDuration ||
-    (minutes === 0
+  const virtualItems = items.filter(item =>
+  item.service_name?.startsWith("虚拟恋人（")
+);
+
+const durationText = virtualItems.length > 0
+  ? virtualItems.map(item => {
+      const match = item.service_name.match(/虚拟恋人（(.+?)・/);
+      return match
+        ? `${match[1]} × ${item.quantity}`
+        : "";
+    }).filter(Boolean).join("、")
+  : (minutes === 0
       ? `${hours}小时`
       : hours === 0
         ? `${minutes}分钟`
-        : `${hours}小时${minutes}分钟`);
+        : `${hours}小时${minutes}分钟`);;
 
   const appointmentText = new Intl.DateTimeFormat("zh-MY", {
     timeZone: "Asia/Kuala_Lumpur",
