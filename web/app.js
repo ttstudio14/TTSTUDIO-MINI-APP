@@ -2394,7 +2394,9 @@ async function submitCustomerBooking(event) {
 
   const hasMissingDuration = durationServices.some(service => {
     const quantity = getBookingDuration(service.key);
-    return quantity[30] === 0 && quantity[60] === 0;
+    return quantity[30] === 0 &&
+       quantity[60] === 0 &&
+       (service.key !== "other:头像单" || !quantity.day);
   });
 
   if (hasMissingDuration) {
