@@ -354,7 +354,15 @@ function renderBookingServiceDurations() {
     }
     return `
       <div class="booking-service-duration">
-        <p class="booking-service-duration-name">${service.name}</p>
+        <div class="booking-service-duration-header">
+  <p class="booking-service-duration-name">${service.name}</p>
+  <button
+    type="button"
+    class="booking-service-remove"
+    data-remove-booking-service="${service.key}">
+    ×
+  </button>
+</div>
 
 
         <div class="booking-duration-choices">
