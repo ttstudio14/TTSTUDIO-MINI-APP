@@ -272,7 +272,10 @@ function getBookingTotalMinutes() {
   return getBookingDurationServices().reduce((total, service) => {
     const quantity = getBookingDuration(service.key);
 
-    return total + quantity[30] * 30 + quantity[60] * 60;
+    return total +
+  quantity[30] * 30 +
+  quantity[60] * 60 +
+  (quantity.day || 0) * 1440;
   }, 0);
 }
 
