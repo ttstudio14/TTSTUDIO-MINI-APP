@@ -962,7 +962,6 @@ function renderGameNext(container) {
 
 /* Virtual Lover selection content */
 
-
 function renderVirtualNext(container) {
   const next = container.querySelector(".booking-virtual-next");
   if (!next) return;
