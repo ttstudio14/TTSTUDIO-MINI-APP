@@ -319,25 +319,28 @@ function renderBookingServiceDurations() {
         <div class="booking-service-duration">
           <p class="booking-service-duration-name">头像单</p>
 
-          <div class="booking-hour-quantity">
-            <span>1天</span>
+          <div class="booking-hour-quantity avatar-quantity">
+  <div class="avatar-quantity-info">
+    <strong>选择数量</strong>
+    <small>每份固定 1 天 · RM18</small>
+  </div>
 
-            <button
-              type="button"
-              data-service-day-change="-1"
-              data-service-key="${service.key}">
-              −
-            </button>
+  <button
+    type="button"
+    data-service-day-change="-1"
+    data-service-key="${service.key}">
+    −
+  </button>
 
-            <span>${quantity.day || 0}</span>
+  <span>${quantity.day || 0}</span>
 
-            <button
-              type="button"
-              data-service-day-change="1"
-              data-service-key="${service.key}">
-              +
-            </button>
-          </div>
+  <button
+    type="button"
+    data-service-day-change="1"
+    data-service-key="${service.key}">
+    +
+  </button>
+</div>
         </div>
       `;
     }
