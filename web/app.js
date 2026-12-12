@@ -2690,7 +2690,12 @@ const durationMinutes = virtualTotalMinutes + normalDuration;
     game_name: bookingSelections.game.name || null,
     game_mode: bookingSelections.game.type || null,
     virtual_partner_type: bookingSelections.virtual.mode || null,
-    virtual_partner_duration: bookingSelections.virtual.duration || null,
+    virtual_partner_duration: bookingSelections.virtual.mode
+  ? Object.entries(bookingSelections.virtual.quantities)
+      .filter(([duration, quantity]) => quantity > 0)
+      .map(([duration, quantity]) => `${duration} × ${quantity}`)
+      .join("、")
+  : null,
     buyout: bookingSelections.virtual.mode === "买断",
     subtotal,
     tier_surcharge: 0,
