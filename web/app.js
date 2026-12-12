@@ -485,18 +485,27 @@ function renderBookingServiceDurations() {
     "1个月": { "不买断": 2179, "买断": 2388 }
   };
 
-  if (
-    bookingSelections.virtual.mode &&
-    bookingSelections.virtual.duration
-  ) {
-    const amount =
-      virtualPrices[bookingSelections.virtual.duration]?.[bookingSelections.virtual.mode];
+  if (bookingSelections.virtual.mode) {
+  Object.entries(bookingSelections.virtual.quantities).forEach(
+    ([duration, quantity]) => {
+      if (quantity <= 0) return;
 
-    if (amount !== undefined) {
-      lines.push(`<p>虚拟恋人（${bookingSelections.virtual.duration}・${bookingSelections.virtual.mode}）：RM${amount.toFixed(2)}</p>`);
+      const unitPrice = virtualPrices[duration]?.[
+        bookingSelections.virtual.mode
+      ];
+
+      if (unitPrice === undefined) return;
+
+      const amount = unitPrice * quantity;
+
+      lines.push(
+        `<p>虚拟恋人（${duration} × ${quantity}）：RM${amount.toFixed(2)}</p>`
+      );
+
       total += amount;
     }
-  }
+  );
+}
 
   const hasVirtual = !!bookingSelections.virtual.mode;
 const hasChat = bookingSelections.chat.length > 0;
