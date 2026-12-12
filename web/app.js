@@ -1035,6 +1035,24 @@ function renderVirtualNext(container) {
     </div>
   `;
 
+     next.querySelectorAll("[data-remove-virtual-duration]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const duration = button.dataset.removeVirtualDuration;
+
+        bookingSelections.virtual.quantities[duration] = 0;
+
+        bookingSelections.virtual.duration =
+          durations.find(item =>
+            bookingSelections.virtual.quantities[item] > 0
+          ) || "";
+
+        renderVirtualNext(container);
+        updateBookingTime();
+        updateBookingPrice();
+      });
+    });
+   
   next.querySelectorAll("[data-virtual-quantity-change]")
     .forEach(button => {
       button.addEventListener("click", () => {
