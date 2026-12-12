@@ -429,13 +429,12 @@ function renderBookingServiceDurations() {
   }
 
   bookingSelections.other.forEach(name => {
-    if (name === "头像单") {
-      lines.push("<p>头像单：RM18.00</p>");
-      total += 18;
-    } else {
-      addDurationService(name, prices.other[name], `other:${name}`);
-    }
-  });
+  if (name === "头像单") {
+    addDurationService(name, { 30: 0, 60: 18 }, `other:${name}`);
+  } else {
+    addDurationService(name, prices.other[name], `other:${name}`);
+  }
+});
 
   const virtualPrices = {
     "1小时": { "不买断": 30, "买断": 40 },
