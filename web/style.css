@@ -136,7 +136,7 @@ a {
   transform: translateX(-50%);
   pointer-events: none;
   background:
-    B6F89EB3-CF72-4DBC-A69D-E18B2E101CC7.png
+    url("./assets/B6F89EB3-CF72-4DBC-A69D-E18B2E101CC7.png")
     center top / 100% auto repeat-y;
   background-color: #fff3e8;
 }
