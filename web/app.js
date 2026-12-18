@@ -1270,7 +1270,7 @@ async function loadCustomerOrders() {
   cancelled: "已取消"
 };
 
-addRow("订单状态", statusLabels[order.status] || order.status || "-")
+addRow("订单状态", statusLabels[order.status] || order.status || "-");
   addRow("顾客姓名", order.customer_name);
   addRow("预约日期", order.start_time
     ? new Date(order.start_time).toLocaleDateString("zh-MY")
