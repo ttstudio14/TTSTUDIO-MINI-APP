@@ -1236,6 +1236,98 @@ async function loadCustomerOrders() {
   });
 }
 
+   async function showOrderDetail(order) {
+  const panel = document.getElementById("order-detail");
+  if (!panel) return;
+
+  panel.replaceChildren();
+
+  const title = document.createElement("h3");
+  title.textContent = `订单详情｜${order.order_number || "-"}`;
+  panel.appendChild(title);
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.textContent = "收起详情";
+  closeButton.addEventListener("click", () => {
+    panel.replaceChildren();
+  });
+  panel.appendChild(closeButton);
+
+  function addRow(label, value) {
+    const row = document.createElement("p");
+    row.textContent = `${label}：${value ?? "-"}`;
+    panel.appendChild(row);
+  }
+
+  addRow("订单状态", order.status);
+  addRow("顾客姓名", order.customer_name);
+  addRow("预约日期", order.start_time
+    ? new Date(order.start_time).toLocaleDateString("zh-MY")
+    : "-");
+  addRow("开始时间", order.start_time
+    ? new Date(order.start_time).toLocaleString("zh-MY")
+    : "-");
+  addRow("结束时间", order.end_time
+    ? new Date(order.end_time).toLocaleString("zh-MY")
+    : "-");
+  addRow("游戏名称", order.game_name);
+  addRow("游戏模式", order.game_mode);
+  addRow("虚拟恋人类型", order.virtual_partner_type);
+  addRow("虚拟恋人时长", order.virtual_partner_duration);
+  addRow("买断", order.buyout ? "是" : "否");
+  addRow("夜间附加费", `RM ${Number(order.night_charge || 0).toFixed(2)}`);
+  addRow("订单小计", `RM ${Number(order.subtotal || 0).toFixed(2)}`);
+  addRow("订单总额", `RM ${Number(order.total_amount || 0).toFixed(2)}`);
+  addRow("备注", order.notes || "没有备注");
+
+  const { data: items, error: itemsError } = await supabaseClient
+    .from("booking_items")
+    .select("*")
+    .eq("booking_id", order.id);
+
+  const { data: addons, error: addonsError } = await supabaseClient
+    .from("booking_addons")
+    .select("*")
+    .eq("booking_id", order.id);
+
+  const itemTitle = document.createElement("h4");
+  itemTitle.textContent = "服务项目";
+  panel.appendChild(itemTitle);
+
+  if (itemsError) {
+    addRow("服务项目", "读取失败");
+  } else if (!items || items.length === 0) {
+    addRow("服务项目", "暂无项目资料");
+  } else {
+    items.forEach(item => {
+      addRow(
+        item.service_name,
+        `${item.duration_minutes}分钟 × ${item.quantity}｜RM ${Number(item.subtotal || 0).toFixed(2)}`
+      );
+    });
+  }
+
+  const addonTitle = document.createElement("h4");
+  addonTitle.textContent = "额外服务";
+  panel.appendChild(addonTitle);
+
+  if (addonsError) {
+    addRow("额外服务", "读取失败");
+  } else if (!addons || addons.length === 0) {
+    addRow("额外服务", "没有额外服务");
+  } else {
+    addons.forEach(addon => {
+      addRow(
+        addon.addon_name,
+        `RM ${Number(addon.price || 0).toFixed(2)}`
+      );
+    });
+  }
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+   
 function bindOrderStatusFilters() {
   const filter = document.getElementById("order-status-filter");
   if (!filter) return;
