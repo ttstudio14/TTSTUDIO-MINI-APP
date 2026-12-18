@@ -1200,13 +1200,26 @@ async function loadCustomerOrders() {
     return;
   }
 
-  filteredOrders.forEach(order => {
+    filteredOrders.forEach(order => {
     const card = document.createElement("div");
     card.className = "customer-order-card";
+
+    const top = document.createElement("div");
+    top.className = "customer-order-top";
 
     const number = document.createElement("p");
     number.className = "customer-order-number";
     number.textContent = `订单编号：${order.order_number || "-"}`;
+
+    const detailButton = document.createElement("button");
+    detailButton.type = "button";
+    detailButton.className = "customer-order-detail-btn";
+    detailButton.textContent = "查看详情 →";
+    detailButton.addEventListener("click", () => {
+      showOrderDetail(order);
+    });
+
+    top.append(number, detailButton);
 
     const time = document.createElement("p");
     time.className = "customer-order-time";
@@ -1218,8 +1231,9 @@ async function loadCustomerOrders() {
     amount.className = "customer-order-amount";
     amount.textContent = `订单金额：RM ${Number(order.total_amount || 0).toFixed(2)}`;
 
-    card.append(number, time, amount);
+    card.append(top, time, amount);
     container.appendChild(card);
+  });
   });
 }
 
