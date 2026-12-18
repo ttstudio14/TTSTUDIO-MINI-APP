@@ -1238,121 +1238,207 @@ async function loadCustomerOrders() {
 }
 
    async function showOrderDetail(order) {
-  const panel = document.getElementById("order-detail");
+  const panel = document.getElementById("order-detail-content");
   if (!panel) return;
 
+  navigateTo("order-detail");
   panel.replaceChildren();
 
-  const title = document.createElement("h3");
-  title.textContent = `订单详情｜${order.order_number || "-"}`;
-  panel.appendChild(title);
+  const loading = document.createElement("p");
+  loading.textContent = "正在整理这份订单 ♡";
+  panel.appendChild(loading);
 
-  const closeButton = document.createElement("button");
-  closeButton.type = "button";
-  closeButton.textContent = "收起详情";
-  closeButton.addEventListener("click", () => {
-    panel.replaceChildren();
-  });
-  panel.appendChild(closeButton);
+  const [itemsResult, addonsResult] = await Promise.all([
+    supabaseClient
+      .from("booking_items")
+      .select("*")
+      .eq("booking_id", order.id),
 
-  function addRow(label, value) {
-    const row = document.createElement("p");
-    row.textContent = `${label}：${value ?? "-"}`;
-    panel.appendChild(row);
-  }
+    supabaseClient
+      .from("booking_addons")
+      .select("*")
+      .eq("booking_id", order.id)
+  ]);
 
-  const statusLabels = {
-  pending: "等待接单",
-  matching: "正在派单",
-  waiting_customer: "等待顾客确认",
-  confirmed: "预约已确认",
-  in_progress: "服务进行中",
-  completed: "已完成",
-  cancelled: "已取消"
-};
-
-addRow("订单状态", statusLabels[order.status] || order.status || "-");
-  addRow("顾客姓名", order.customer_name);
-  addRow("预约日期", order.start_time
-    ? new Date(order.start_time).toLocaleDateString("zh-MY")
-    : "-");
-  addRow("开始时间", order.start_time
-    ? new Date(order.start_time).toLocaleString("zh-MY")
-    : "-");
-  addRow("结束时间", order.end_time
-    ? new Date(order.end_time).toLocaleString("zh-MY")
-    : "-");
-  addRow("游戏名称", order.game_name);
-  addRow("游戏模式", order.game_mode);
-  addRow("虚拟恋人类型", order.virtual_partner_type);
-  addRow("虚拟恋人时长", order.virtual_partner_duration);
-  addRow("买断", order.buyout ? "是" : "否");
-
+  let companion = null;
 
   if (order.requested_companion_id) {
-    const { data: companion, error } = await supabaseClient
+    const result = await supabaseClient
       .from("companions")
       .select("display_name")
       .eq("id", order.requested_companion_id)
       .maybeSingle();
 
-    addRow(
-      "陪陪昵称",
-      error ? "暂时无法读取" : companion?.display_name || "等待工作室安排"
-    );
-  } else {
-    addRow("陪陪昵称", "等待工作室安排");
+    companion = result.data;
   }
-  addRow("夜间附加费", `RM ${Number(order.night_charge || 0).toFixed(2)}`);
-  addRow("订单小计", `RM ${Number(order.subtotal || 0).toFixed(2)}`);
-  addRow("订单总额", `RM ${Number(order.total_amount || 0).toFixed(2)}`);
-  addRow("备注", order.notes || "没有备注");
 
-  const { data: items, error: itemsError } = await supabaseClient
-    .from("booking_items")
-    .select("*")
-    .eq("booking_id", order.id);
+  panel.replaceChildren();
 
-  const { data: addons, error: addonsError } = await supabaseClient
-    .from("booking_addons")
-    .select("*")
-    .eq("booking_id", order.id);
+  const statusLabels = {
+    pending: "等待接单",
+    matching: "正在派单",
+    waiting_customer: "等待顾客确认",
+    confirmed: "预约已确认",
+    in_progress: "服务进行中",
+    completed: "已完成",
+    cancelled: "已取消"
+  };
 
-  const itemTitle = document.createElement("h4");
-  itemTitle.textContent = "服务项目";
-  panel.appendChild(itemTitle);
+  function addSection(title) {
+    const section = document.createElement("section");
+    section.className = "order-detail-section";
 
-  if (itemsError) {
-    addRow("服务项目", "读取失败");
-  } else if (!items || items.length === 0) {
-    addRow("服务项目", "暂无项目资料");
-  } else {
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    section.appendChild(heading);
+    panel.appendChild(section);
+
+    return section;
+  }
+
+  function addRow(section, label, value) {
+    if (value === null || value === undefined || value === "") return;
+
+    const row = document.createElement("div");
+    row.className = "order-detail-row";
+
+    const name = document.createElement("span");
+    name.textContent = label;
+
+    const content = document.createElement("strong");
+    content.textContent = value;
+
+    row.append(name, content);
+    section.appendChild(row);
+  }
+
+  function money(value) {
+    return `RM ${Number(value || 0).toFixed(2)}`;
+  }
+
+  const basic = addSection("订单基本资料");
+
+  addRow(basic, "订单编号", order.order_number);
+  addRow(
+    basic,
+    "下单日期",
+    order.created_at
+      ? new Date(order.created_at).toLocaleDateString("zh-MY")
+      : null
+  );
+  addRow(
+    basic,
+    "订单状态",
+    statusLabels[order.status] || order.status
+  );
+
+  const booking = addSection("预约资料");
+
+  addRow(
+    booking,
+    "预约日期",
+    order.start_time
+      ? new Date(order.start_time).toLocaleDateString("zh-MY")
+      : null
+  );
+
+  addRow(
+    booking,
+    "开始时间",
+    order.start_time
+      ? new Date(order.start_time).toLocaleTimeString("zh-MY")
+      : null
+  );
+
+  addRow(
+    booking,
+    "结束时间",
+    order.end_time
+      ? new Date(order.end_time).toLocaleTimeString("zh-MY")
+      : null
+  );
+
+  const items = itemsResult.data || [];
+
+  if (items.length > 0) {
+    const services = addSection("本次预约服务");
+
     items.forEach(item => {
       addRow(
+        services,
         item.service_name,
-        `${item.duration_minutes}分钟 × ${item.quantity}｜RM ${Number(item.subtotal || 0).toFixed(2)}`
+        `${item.duration_minutes}分钟 × ${item.quantity}｜${money(item.subtotal)}`
       );
     });
   }
 
-  const addonTitle = document.createElement("h4");
-  addonTitle.textContent = "额外服务";
-  panel.appendChild(addonTitle);
+  if (order.game_name || order.game_mode) {
+    const game = addSection("陪玩资料");
 
-  if (addonsError) {
-    addRow("额外服务", "读取失败");
-  } else if (!addons || addons.length === 0) {
-    addRow("额外服务", "没有额外服务");
-  } else {
+    addRow(game, "游戏名称", order.game_name);
+    addRow(game, "游戏模式", order.game_mode);
+  }
+
+  if (
+    order.virtual_partner_type ||
+    order.virtual_partner_duration
+  ) {
+    const virtual = addSection("虚拟恋人资料");
+
+    addRow(virtual, "恋人类型", order.virtual_partner_type);
+    addRow(virtual, "服务期限", order.virtual_partner_duration);
+    addRow(virtual, "买断", order.buyout ? "是" : "否");
+  }
+
+  const companionSection = addSection("陪陪资料");
+
+  addRow(
+    companionSection,
+    "陪陪昵称",
+    companion?.display_name || "等待工作室安排"
+  );
+
+  const addons = addonsResult.data || [];
+
+  if (addons.length > 0) {
+    const extra = addSection("额外服务");
+
     addons.forEach(addon => {
-      addRow(
-        addon.addon_name,
-        `RM ${Number(addon.price || 0).toFixed(2)}`
-      );
+      addRow(extra, addon.addon_name, money(addon.price));
     });
   }
 
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  const hasNightCharge = Number(order.night_charge || 0) > 0;
+  const hasSubtotal = Number(order.subtotal || 0) > 0;
+
+  if (hasSubtotal || hasNightCharge || Number(order.total_amount || 0) > 0) {
+    const payment = addSection("费用明细");
+
+    if (hasSubtotal) {
+      addRow(payment, "服务小计", money(order.subtotal));
+    }
+
+    if (hasNightCharge) {
+      addRow(payment, "夜间附加费", money(order.night_charge));
+    }
+
+    addRow(payment, "订单总额", money(order.total_amount));
+  }
+
+  if (order.notes) {
+    const notes = addSection("订单备注");
+    addRow(notes, "备注内容", order.notes);
+  }
+
+  if (itemsResult.error || addonsResult.error) {
+    const warning = document.createElement("p");
+    warning.className = "order-detail-warning";
+    warning.textContent = "部分订单项目暂时无法读取，请联系工作室。";
+    panel.appendChild(warning);
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
    
 function bindOrderStatusFilters() {
