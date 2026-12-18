@@ -1234,7 +1234,6 @@ async function loadCustomerOrders() {
     card.append(top, time, amount);
     container.appendChild(card);
   });
-  });
 }
 
 function bindOrderStatusFilters() {
