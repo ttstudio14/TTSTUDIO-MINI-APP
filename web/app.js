@@ -1286,7 +1286,7 @@ addRow("订单状态", statusLabels[order.status] || order.status || "-")
   addRow("虚拟恋人类型", order.virtual_partner_type);
   addRow("虚拟恋人时长", order.virtual_partner_duration);
   addRow("买断", order.buyout ? "是" : "否");
-  addRow("陪陪资料", "正在读取...");
+
 
   if (order.requested_companion_id) {
     const { data: companion, error } = await supabaseClient
