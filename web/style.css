@@ -3769,6 +3769,65 @@ img {
   margin-top: 12px;
 }
 
+/* 订单详情按钮 */
+.customer-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.customer-order-detail-btn {
+  flex-shrink: 0;
+  border: 1px solid #e8d5dc;
+  border-radius: 20px;
+  padding: 7px 12px;
+  background: #f7edf2;
+  color: #987184;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 订单详情面板 */
+#order-detail:not(:empty) {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #e8dce8;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffefa, #f5eff8);
+  box-shadow: 0 5px 16px rgba(130, 105, 135, .10);
+}
+
+#order-detail h3 {
+  margin: 0 0 14px;
+  color: #8f718c;
+  font-size: 17px;
+}
+
+#order-detail h4 {
+  margin: 18px 0 10px;
+  color: #987b91;
+  font-size: 14px;
+}
+
+#order-detail p {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(180, 155, 175, .18);
+  color: #756875;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#order-detail button {
+  margin-bottom: 12px;
+  padding: 7px 13px;
+  border: 1px solid #e5d4df;
+  border-radius: 18px;
+  background: #f4eaf1;
+  color: #92718b;
+  font-size: 12px;
+}
 
 /* 订单卡片：奶油油画软糯风 */
 .customer-order-card {
