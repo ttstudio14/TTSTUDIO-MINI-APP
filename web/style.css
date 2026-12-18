@@ -4335,20 +4335,44 @@ img {
   }
 }
 
-/* TT STUDIO — 各页面专属奶油色 */
+/* TT STUDIO — 全屏奶油色页面 */
 
-#page-companions {
+#page-companions,
+#page-booking,
+#page-orders,
+#page-profile {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+#page-companions::after,
+#page-booking::after,
+#page-orders::after,
+#page-profile::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+#page-companions::after {
   background: #E5F0F5;
 }
 
-#page-booking {
+#page-booking::after {
   background: #F8F0DF;
 }
 
-#page-orders {
+#page-orders::after {
   background: #EDEAF5;
 }
 
-#page-profile {
+#page-profile::after {
   background: #F5E9E8;
 }
