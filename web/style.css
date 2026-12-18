@@ -4334,3 +4334,21 @@ img {
     font-size: 13px;
   }
 }
+
+/* TT STUDIO — 各页面专属奶油色 */
+
+#page-companions {
+  background: #E5F0F5;
+}
+
+#page-booking {
+  background: #F8F0DF;
+}
+
+#page-orders {
+  background: #EDEAF5;
+}
+
+#page-profile {
+  background: #F5E9E8;
+}
