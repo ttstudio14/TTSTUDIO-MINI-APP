@@ -1260,7 +1260,17 @@ async function loadCustomerOrders() {
     panel.appendChild(row);
   }
 
-  addRow("订单状态", order.status);
+  const statusLabels = {
+  pending: "等待接单",
+  matching: "正在派单",
+  waiting_customer: "等待顾客确认",
+  confirmed: "预约已确认",
+  in_progress: "服务进行中",
+  completed: "已完成",
+  cancelled: "已取消"
+};
+
+addRow("订单状态", statusLabels[order.status] || order.status || "-")
   addRow("顾客姓名", order.customer_name);
   addRow("预约日期", order.start_time
     ? new Date(order.start_time).toLocaleDateString("zh-MY")
