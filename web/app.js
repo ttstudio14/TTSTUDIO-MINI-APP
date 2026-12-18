@@ -1286,6 +1286,22 @@ addRow("订单状态", statusLabels[order.status] || order.status || "-")
   addRow("虚拟恋人类型", order.virtual_partner_type);
   addRow("虚拟恋人时长", order.virtual_partner_duration);
   addRow("买断", order.buyout ? "是" : "否");
+  addRow("陪陪资料", "正在读取...");
+
+  if (order.requested_companion_id) {
+    const { data: companion, error } = await supabaseClient
+      .from("companions")
+      .select("display_name")
+      .eq("id", order.requested_companion_id)
+      .maybeSingle();
+
+    addRow(
+      "陪陪昵称",
+      error ? "暂时无法读取" : companion?.display_name || "等待工作室安排"
+    );
+  } else {
+    addRow("陪陪昵称", "等待工作室安排");
+  }
   addRow("夜间附加费", `RM ${Number(order.night_charge || 0).toFixed(2)}`);
   addRow("订单小计", `RM ${Number(order.subtotal || 0).toFixed(2)}`);
   addRow("订单总额", `RM ${Number(order.total_amount || 0).toFixed(2)}`);
