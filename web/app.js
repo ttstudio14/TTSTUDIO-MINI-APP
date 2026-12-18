@@ -1159,9 +1159,10 @@ async function loadCustomerOrders() {
 
   switch (currentOrderFilter) {
     case "ongoing":
-      filteredOrders = bookings.filter(
-        order => order.status === "in_progress"
-      );
+      filteredOrders = bookings.filter(order =>
+  ["pending", "matching", "waiting_customer", "confirmed", "in_progress"]
+    .includes(order.status)
+);
       break;
 
     case "completed":
