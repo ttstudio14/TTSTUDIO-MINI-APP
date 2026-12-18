@@ -69,6 +69,7 @@
   "companions",
   "booking",
   "orders",
+  "order-detail",
   "profile",
   "login",
   "admin"
