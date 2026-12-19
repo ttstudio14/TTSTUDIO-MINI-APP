@@ -4638,3 +4638,29 @@ html:has(#page-profile.active) {
 #page-profile::after {
   display: none !important;
 }
+
+/* 订单小报底部电子说明 */
+.order-detail-footer {
+  margin-top: 24px;
+  padding: 16px 12px 8px;
+  border-top: 2px dashed #dfc9df;
+  text-align: center;
+}
+
+.order-detail-footer p {
+  margin: 0;
+  color: #9b8998;
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.order-detail-contact {
+  display: inline-block;
+  margin-left: 4px;
+  color: #9874b8 !important;
+  font-weight: 900;
+  text-decoration: underline !important;
+  text-decoration-style: wavy !important;
+  text-underline-offset: 4px;
+}
