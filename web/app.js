@@ -1436,6 +1436,25 @@ warning.textContent =
     report.appendChild(warning);
   }
 
+     // 电子订单说明与客服联系
+  const footer = document.createElement("div");
+  footer.className = "order-detail-footer";
+
+  const notice = document.createElement("p");
+  notice.textContent =
+    "以上资料为系统自动生成的电子订单记录，如有任何疑问，请";
+
+  const contact = document.createElement("a");
+  contact.className = "order-detail-contact";
+  contact.textContent = "联系客服 ↗";
+  contact.href = "https://t.me/ttstudio14";
+  contact.target = "_blank";
+  contact.rel = "noopener noreferrer";
+
+  notice.appendChild(contact);
+  footer.appendChild(notice);
+  report.appendChild(footer);
+   
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
