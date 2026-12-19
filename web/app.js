@@ -3140,6 +3140,38 @@ function initializeCustomerDetails() {
   platform.addEventListener("change", updatePlatformFields);
   updatePlatformFields();
 }
+
+function handleCustomerDetailsSubmit(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customer-details-name").value.trim();
+  const platform = document.getElementById("customer-details-platform").value;
+
+  const telegram = document.getElementById("customer-details-telegram-username").value.trim();
+  const instagram = document.getElementById("customer-details-instagram-username").value.trim();
+
+  if (!name) {
+    alert("请填写老板昵称哦");
+    return;
+  }
+
+  if (!platform) {
+    alert("请选择联系平台哦");
+    return;
+  }
+
+  if (platform === "telegram" && !telegram) {
+    alert("请填写 Telegram Username 哦");
+    return;
+  }
+
+  if (platform === "instagram" && !instagram) {
+    alert("请填写 Instagram Username 哦");
+    return;
+  }
+
+  alert("资料填写完成！");
+}
    
      /* App startup */
 
@@ -3150,6 +3182,8 @@ function initializeCustomerDetails() {
     initializeTelegram();
     bindNavigation();
     initializeCustomerDetails();
+   document.getElementById("customer-details-form")
+  ?.addEventListener("submit", handleCustomerDetailsSubmit);
     bindCategoryButtons();
     bindBookingCategoryButtons();
     initializeBookingTime();
