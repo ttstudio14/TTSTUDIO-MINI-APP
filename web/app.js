@@ -1438,7 +1438,7 @@ async function showOrderDetail(order) {
 
   const contact = document.createElement("a");
   contact.className = "order-detail-contact";
-  contact.textContent = "联系客服 ↗";
+  contact.textContent = "联系客服";
   contact.href = "https://t.me/ttstudio14";
   contact.target = "_blank";
   contact.rel = "noopener noreferrer";
