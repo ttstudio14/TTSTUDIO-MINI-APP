@@ -4643,24 +4643,24 @@ html:has(#page-profile.active) {
 .order-detail-footer {
   margin-top: 24px;
   padding: 16px 12px 8px;
-  border-top: 2px dashed #dfc9df;
+  border-top: 1px dashed #e8d9e9;
   text-align: center;
 }
 
 .order-detail-footer p {
   margin: 0;
-  color: #9b8998;
-  font-family: "Nunito", sans-serif;
-  font-size: 14px;
+  color: #a18d9b;
+  font-family: "ZCOOL KuaiLe", "Nunito", sans-serif;
+  font-size: 12px;
   line-height: 1.9;
 }
 
 .order-detail-contact {
   display: inline-block;
-  margin-left: 4px;
+  margin-left: 3px;
   color: #9874b8 !important;
-  font-weight: 900;
-  text-decoration: underline !important;
-  text-decoration-style: wavy !important;
-  text-underline-offset: 4px;
+  font-family: "ZCOOL KuaiLe", "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none !important;
 }
