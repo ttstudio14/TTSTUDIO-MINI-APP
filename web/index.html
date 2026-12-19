@@ -366,6 +366,72 @@
   </form>
 </section>
 
+      
+<!-- 老板资料页面 -->
+<section id="page-customer-details" class="page">
+
+  <header class="page-header">
+    <h1>填写老板资料</h1>
+    <p>让陪陪知道该怎样联系你 ♡</p>
+  </header>
+
+  <form id="customer-details-form">
+
+    <section class="booking-card">
+      <h3>老板昵称</h3>
+      <input
+        type="text"
+        id="customer-details-name"
+        placeholder="请输入你的昵称"
+        required
+      >
+
+      <h3>联系平台</h3>
+      <select id="customer-details-platform" required>
+        <option value="">请选择联系平台</option>
+        <option value="telegram">Telegram</option>
+        <option value="instagram">Instagram</option>
+      </select>
+
+      <div id="customer-details-telegram" hidden>
+        <label for="customer-details-telegram-username">
+          Telegram Username
+        </label>
+        <input
+          type="text"
+          id="customer-details-telegram-username"
+          placeholder="@username"
+        >
+      </div>
+
+      <div id="customer-details-instagram" hidden>
+        <label for="customer-details-instagram-username">
+          Instagram Username
+        </label>
+        <input
+          type="text"
+          id="customer-details-instagram-username"
+          placeholder="@username"
+        >
+      </div>
+    </section>
+
+    <section class="booking-card">
+      <h3>订单备注</h3>
+      <textarea
+        id="customer-details-notes"
+        placeholder="还有什么想告诉工作室的吗？"
+      ></textarea>
+    </section>
+
+    <button type="submit" id="customer-details-submit">
+      继续提交接单申请
+    </button>
+
+  </form>
+
+</section>
+
 
       <!-- 订单记录页面 -->
       <section id="page-orders" class="page">
