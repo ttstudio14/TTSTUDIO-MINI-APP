@@ -1430,7 +1430,9 @@ async function showOrderDetail(order) {
   if (itemsResult.error || addonsResult.error) {
     const warning = document.createElement("p");
     warning.className = "order-detail-warning";
-    warning.textContent = "部分消费项目暂时无法读取，请联系工作室。";
+warning.textContent =
+  "读取失败：" +
+  (itemsResult.error?.message || addonsResult.error?.message || "未知错误");
     report.appendChild(warning);
   }
 
