@@ -4520,3 +4520,85 @@ pointer-events: none;
   font-size: 12px;
   text-align: center;
 }
+
+
+/* TT STUDIO - 订单详情统一数据报表 */
+
+.order-detail-report {
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffefa, #f7f0f8);
+  box-shadow: 0 5px 16px rgba(130,105,135,.10);
+}
+
+.order-detail-report h2 {
+  margin: 0 0 18px;
+  color: #987b91;
+  font-size: 22px;
+}
+
+.order-detail-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(180,155,175,.20);
+}
+
+.order-detail-line span {
+  color: #a18d9b;
+  font-size: 13px;
+}
+
+.order-detail-line strong {
+  color: #756875;
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.order-detail-list-title {
+  margin: 20px 0 8px;
+  color: #987b91;
+  font-size: 15px;
+}
+
+.order-detail-item {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(180,155,175,.20);
+}
+
+.order-detail-item strong {
+  display: block;
+  color: #756875;
+  font-size: 14px;
+}
+
+.order-detail-item p {
+  margin: 5px 0 0;
+  color: #a18d9b;
+  font-size: 12px;
+}
+
+.order-detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e5d7e8;
+}
+
+.order-detail-total span {
+  color: #8f718c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.order-detail-total strong {
+  color: #987184;
+  font-size: 23px;
+  font-weight: 800;
+}
