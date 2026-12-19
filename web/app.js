@@ -68,6 +68,7 @@
   "home",
   "companions",
   "booking",
+  "customer-details",
   "orders",
   "order-detail",
   "profile",
