@@ -3155,7 +3155,25 @@ function initializeCustomerDetails() {
     initializeBookingTime();
     updateBookingPrice();
     document.getElementById("booking-form")
-    ?.addEventListener("submit", submitCustomerBooking);
+  ?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (getBookingDurationServices().length === 0) {
+      alert("请先选择预约服务哈～");
+      return;
+    }
+
+    if (getBookingDurationServices().some(service => {
+      const quantity = getBookingDuration(service.key);
+      return !quantity[30] && !quantity[60] &&
+        (service.key !== "other:头像单" || !quantity.day);
+    })) {
+      alert("请先选择每项服务的时长");
+      return;
+    }
+
+    navigateTo("customer-details");
+  });
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
