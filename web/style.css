@@ -4602,3 +4602,16 @@ pointer-events: none;
   font-size: 23px;
   font-weight: 800;
 }
+
+/* 预约页面背景：进入页面时立即铺满整个屏幕 */
+body:has(#page-booking.active) {
+  background: #F8F0DF !important;
+}
+
+html:has(#page-booking.active) {
+  background: #F8F0DF !important;
+}
+
+#page-booking::after {
+  display: none !important;
+}
