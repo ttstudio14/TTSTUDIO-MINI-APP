@@ -3007,24 +3007,42 @@ const durationMinutes = virtualTotalMinutes + normalDuration;
     session.user.email?.split("@")[0] ||
     "板板";
 
+    const customerName =
+    document.getElementById("customer-details-name")?.value.trim() || "";
+
+  const contactMethod =
+    document.getElementById("customer-details-platform")?.value || "";
+
+  const contactValue =
+    contactMethod === "telegram"
+      ? document.getElementById("customer-details-telegram-username")?.value.trim()
+      : document.getElementById("customer-details-instagram-username")?.value.trim();
+
+  const detailNotes =
+    document.getElementById("customer-details-notes")?.value.trim() || "";
+
   const bookingPayload = {
     customer_id: session.user.id,
     customer_name: customerName,
+    contact_method: contactMethod,
+    contact_value: contactValue,
     channel: "studio_dispatch",
     companion_gender_preference: "any",
     start_time: startTime.toISOString(),
     end_time: endTime.toISOString(),
-    customer_notes:
-      document.getElementById("booking-customer-notes")?.value || "",
+    customer_notes: [
+      document.getElementById("booking-customer-notes")?.value.trim(),
+      detailNotes
+    ].filter(Boolean).join("\n"),
     game_name: bookingSelections.game.name || null,
     game_mode: bookingSelections.game.type || null,
     virtual_partner_type: bookingSelections.virtual.mode || null,
     virtual_partner_duration: bookingSelections.virtual.mode
-  ? Object.entries(bookingSelections.virtual.quantities)
-      .filter(([duration, quantity]) => quantity > 0)
-      .map(([duration, quantity]) => `${duration} × ${quantity}`)
-      .join("、")
-  : null,
+      ? Object.entries(bookingSelections.virtual.quantities)
+          .filter(([duration, quantity]) => quantity > 0)
+          .map(([duration, quantity]) => `${duration} × ${quantity}`)
+          .join("、")
+      : null,
     buyout: bookingSelections.virtual.mode === "买断",
     subtotal,
     tier_surcharge: 0,
