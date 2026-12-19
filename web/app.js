@@ -1427,14 +1427,6 @@ async function showOrderDetail(order) {
   total.append(totalLabel, totalAmount);
   report.appendChild(total);
 
-  if (itemsResult.error || addonsResult.error) {
-    const warning = document.createElement("p");
-    warning.className = "order-detail-warning";
-warning.textContent =
-  "读取失败：" +
-  (itemsResult.error?.message || addonsResult.error?.message || "未知错误");
-    report.appendChild(warning);
-  }
 
      // 电子订单说明与客服联系
   const footer = document.createElement("div");
