@@ -4615,3 +4615,26 @@ html:has(#page-booking.active) {
 #page-booking::after {
   display: none !important;
 }
+
+/* 其他页面背景：切换时立即铺满全屏 */
+
+body:has(#page-companions.active),
+html:has(#page-companions.active) {
+  background: #E5F0F5 !important;
+}
+
+body:has(#page-orders.active),
+html:has(#page-orders.active) {
+  background: #EDEAF5 !important;
+}
+
+body:has(#page-profile.active),
+html:has(#page-profile.active) {
+  background: #F5E9E8 !important;
+}
+
+#page-companions::after,
+#page-orders::after,
+#page-profile::after {
+  display: none !important;
+}
