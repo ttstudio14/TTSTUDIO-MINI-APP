@@ -4664,3 +4664,101 @@ html:has(#page-profile.active) {
   font-weight: 700;
   text-decoration: none !important;
 }
+
+/* TT STUDIO — 老板资料页沿用预约页风格 */
+
+#page-customer-details {
+  --jelly-pink: #f6a9c7;
+  --jelly-pink-light: #ffe0eb;
+  --jelly-mint: #d5eee0;
+  --jelly-lavender: #e5dafa;
+  --jelly-yellow: #fff0c8;
+  --jelly-blue: #dceefa;
+  --cream-text: #89616a;
+  --cream-muted: #aa8990;
+
+  color: var(--cream-text);
+  background: transparent;
+  padding-bottom: 38px;
+}
+
+#page-customer-details > * {
+  position: relative;
+  z-index: 1;
+}
+
+#page-customer-details .page-header {
+  padding: 28px 16px 22px;
+  text-align: center;
+}
+
+#page-customer-details .page-header h1 {
+  color: #e98eaf;
+  font-family: "Nunito", "ZCOOL KuaiLe", sans-serif;
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight: 900;
+  text-shadow: 0 2px 0 #fff, 0 4px 0 #f7c4d8, 0 7px 13px #d99bb966;
+}
+
+#page-customer-details #customer-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 0 14px;
+}
+
+#page-customer-details .booking-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 18px;
+  border: 1.5px solid #ffffffd9;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 12% 5%, #ffffffa8, transparent 42%),
+    radial-gradient(ellipse at 90% 100%, #ffffff55, transparent 45%),
+    linear-gradient(135deg, #fff9f0c9, #ffffff82 48%, #fff0f5b8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow:
+    inset 0 3px 5px #ffffffed,
+    inset 0 -5px 10px #e8c7d344,
+    0 8px 0 #eacfd3aa,
+    0 13px 25px #d9b9c044;
+}
+
+#page-customer-details .booking-card h3 {
+  color: #986c75;
+  font-family: "Nunito", "ZCOOL KuaiLe", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+#page-customer-details input,
+#page-customer-details select,
+#page-customer-details textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #f0d7df;
+  border-radius: 17px;
+  padding: 14px 15px;
+  background: #fffaf5;
+  color: #89616a;
+  font: inherit;
+}
+
+#page-customer-details textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#page-customer-details #customer-details-submit {
+  width: 100%;
+  border: 0;
+  border-radius: 22px;
+  padding: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #f3b5cc, #d9c8ef);
+  box-shadow: 0 6px 0 #dfb9ce;
+  font: inherit;
+  font-weight: 900;
+}
