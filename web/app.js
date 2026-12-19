@@ -3114,7 +3114,33 @@ showBookingSuccessModal({
   }
 }
 
+function initializeCustomerDetails() {
+  const platform = document.getElementById("customer-details-platform");
+  const telegram = document.getElementById("customer-details-telegram");
+  const instagram = document.getElementById("customer-details-instagram");
+  const telegramInput = document.getElementById("customer-details-telegram-username");
+  const instagramInput = document.getElementById("customer-details-instagram-username");
 
+  if (!platform) return;
+
+  function updatePlatformFields() {
+    const isTelegram = platform.value === "telegram";
+    const isInstagram = platform.value === "instagram";
+
+    telegram.hidden = !isTelegram;
+    instagram.hidden = !isInstagram;
+
+    telegramInput.required = isTelegram;
+    instagramInput.required = isInstagram;
+
+    if (!isTelegram) telegramInput.value = "";
+    if (!isInstagram) instagramInput.value = "";
+  }
+
+  platform.addEventListener("change", updatePlatformFields);
+  updatePlatformFields();
+}
+   
      /* App startup */
 
   function startApp() {
@@ -3123,6 +3149,7 @@ showBookingSuccessModal({
     restoreAdminSession();
     initializeTelegram();
     bindNavigation();
+    initializeCustomerDetails();
     bindCategoryButtons();
     bindBookingCategoryButtons();
     initializeBookingTime();
