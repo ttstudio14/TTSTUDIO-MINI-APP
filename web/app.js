@@ -2992,20 +2992,6 @@ const durationMinutes = virtualTotalMinutes + normalDuration;
     startTime.getTime() + durationMinutes * 60000
   );
 
-  const { data: profile } = await supabaseClient
-    .from("profiles")
-    .select("display_name")
-    .eq("id", session.user.id)
-    .maybeSingle();
-
-  const metadata = session.user.user_metadata || {};
-
-  const customerName =
-    profile?.display_name ||
-    metadata.full_name ||
-    metadata.name ||
-    session.user.email?.split("@")[0] ||
-    "板板";
 
     const customerName =
     document.getElementById("customer-details-name")?.value.trim() || "";
