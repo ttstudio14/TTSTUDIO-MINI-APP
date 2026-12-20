@@ -1,3 +1,5 @@
+// TT STUDIO Worker deployment
+
 // =====================================================
 // TTSTUDIO MINI APP
 // CLOUDFLARE WORKER BACKEND
