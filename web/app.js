@@ -3063,59 +3063,16 @@ const { data: savedBooking, error: fetchError } =
 
 if (fetchError) throw fetchError;
 
-showBookingSuccessModal({
-  orderNumber: savedBooking.order_number,
-  items,
-  durationMinutes,
-  startTime,
-  virtualDuration: bookingSelections.virtual.duration
-});
+document.getElementById("matching-order-number").textContent =
+  `订单编号：${savedBooking.order_number || "申请处理中"}`;
 
-    document.getElementById("booking-form")?.reset();
+document.getElementById("matching-status-title").textContent =
+  "正在寻找合适的陪陪";
 
-    bookingSelections.chat = [];
-    bookingSelections.other = [];
-    bookingSelections.game = {
-      platform: "",
-      name: "",
-      type: ""
-    };
-    bookingSelections.virtual = {
-  mode: "",
-  duration: "",
-  quantities: {
-    "1小时": 0,
-    "1天": 0,
-    "1星期": 0,
-    "1个月": 0
-  }
-};
-    bookingSelections.extras = [];
+document.getElementById("matching-status-message").textContent =
+  "接单申请已提交，请稍候。";
 
-    Object.keys(bookingDurationQuantities).forEach(key => {
-      delete bookingDurationQuantities[key];
-    });
-
-    renderBookingServiceDurations();
-
-    document.getElementById("booking-total-duration").textContent = "0分钟";
-    document.getElementById("booking-end-time").textContent = "--:-- --";
-
-    closeBookingCategory();
-    updateBookingPrice();
-
-    navigateTo("orders");
-    loadCustomerOrders();
-
-  } catch (error) {
-    console.error("预约提交失败：", error);
-    alert(`预约提交失败：${error.message || "请稍后再试"} ♡`);
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = "确认预约";
-    }
-  }
+navigateTo("matching");
 }
 
 function initializeCustomerDetails() {
