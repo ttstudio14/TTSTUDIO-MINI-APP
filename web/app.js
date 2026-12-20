@@ -69,6 +69,7 @@
   "companions",
   "booking",
   "customer-details",
+  "matching",
   "orders",
   "order-detail",
   "profile",
