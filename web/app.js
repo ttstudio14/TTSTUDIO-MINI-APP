@@ -3045,7 +3045,7 @@ const durationMinutes = virtualTotalMinutes + normalDuration;
 
   try {
     const { data: bookingId, error } = await supabaseClient.rpc(
-      "create_customer_booking",
+      "create_customer_booking_request",
       {
         p_booking: bookingPayload,
         p_items: items
