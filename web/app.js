@@ -3064,13 +3064,13 @@ const { data: savedBooking, error: fetchError } =
 if (fetchError) throw fetchError;
 
 document.getElementById("matching-order-number").textContent =
-  `订单编号：${savedBooking.order_number || "申请处理中"}`;
+  `订单编号：${savedBooking.order_number || "申请处理中……"}`;
 
 document.getElementById("matching-status-title").textContent =
   "正在寻找合适的陪陪";
 
 document.getElementById("matching-status-message").textContent =
-  "接单申请已提交，请稍候。";
+  "订单申请已提交，请稍候……";
 
 navigateTo("matching");
 }
@@ -3102,7 +3102,7 @@ function initializeCustomerDetails() {
   updatePlatformFields();
 }
 
-function handleCustomerDetailsSubmit(event) {
+async function handleCustomerDetailsSubmit(event) {
   event.preventDefault();
 
   const name = document.getElementById("customer-details-name").value.trim();
@@ -3131,7 +3131,7 @@ function handleCustomerDetailsSubmit(event) {
     return;
   }
 
-  alert("资料填写完成！");
+  await submitCustomerBooking(event);
 }
    
      /* App startup */
