@@ -2743,7 +2743,7 @@ async function submitCustomerBooking(event) {
     return;
   }
 
-  const button = document.getElementById("submit-booking");
+  const button = document.getElementById("customer-details-submit");
   if (button?.disabled) return;
 
   const {
@@ -3074,6 +3074,15 @@ document.getElementById("matching-status-message").textContent =
   "订单申请已提交，请稍候……";
 
 navigateTo("matching");
+  } catch (error) {
+    console.error("预约提交失败：", error);
+    alert("预约提交失败了，请稍后再试 ♡");
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "继续";
+    }
+  }
 }
 
 function initializeCustomerDetails() {
