@@ -1820,14 +1820,54 @@ function bindCustomerAuthSwitch() {
 
 function bindCustomerProfileDetails() {
   const entry = document.querySelector(".profile-edit-label");
+  const saveButton = document.getElementById("save-customer-profile");
 
-  if (!entry) return;
-
-  entry.style.cursor = "pointer";
-
-  entry.addEventListener("click", async () => {
+  entry?.addEventListener("click", async () => {
     await loadCustomerProfile();
     navigateTo("profile-details");
+  });
+
+  saveButton?.addEventListener("click", async () => {
+    if (!supabaseClient) return;
+
+    const {
+      data: { user },
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      alert("请先登录再保存资料哦 ♡");
+      return;
+    }
+
+    const displayName = document
+      .getElementById("profile-detail-name")
+      .value.trim();
+
+    const birthday =
+      document.getElementById("profile-detail-birthday").value || null;
+
+    if (!displayName) {
+      alert("昵称不能为空哦 ♡");
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("profiles")
+      .update({
+        display_name: displayName,
+        birthday: birthday
+      })
+      .eq("id", user.id);
+
+    if (error) {
+      console.error("Profile save failed:", error);
+      alert("保存失败，请稍后再试。");
+      return;
+    }
+
+    await loadCustomerProfile();
+    alert("个人资料保存成功啦 ♡");
   });
 }
    
