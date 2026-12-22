@@ -1815,6 +1815,121 @@ function bindCustomerAuthSwitch() {
   });
 }
 
+   /* Customer Username / Password Authentication */
+
+function bindCustomerAuthForms() {
+  const loginForm = document.getElementById("customer-login-form");
+  const registerForm = document.getElementById("customer-register-form");
+
+  const loginMessage = document.getElementById("customer-login-message");
+  const registerMessage = document.getElementById("customer-register-message");
+
+  const loginEmail = username =>
+    `${username.toLowerCase()}@ttstudio-mini-app.pages.dev`;
+
+  loginForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!supabaseClient) return;
+
+    const username = document.getElementById(
+      "customer-login-username"
+    ).value.trim();
+
+    const password = document.getElementById(
+      "customer-login-password"
+    ).value;
+
+    loginMessage.textContent = "正在登录...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: loginEmail(username),
+      password
+    });
+
+    if (error) {
+      loginMessage.textContent = "账号或密码不正确，请再试一次 ♡";
+      return;
+    }
+
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (!profile || profile.role !== "customer" || !profile.is_active) {
+      await supabaseClient.auth.signOut();
+      loginMessage.textContent = "这个账号暂时不能使用顾客入口 ♡";
+      return;
+    }
+
+    await loadCustomerProfile();
+    navigateTo("home");
+  });
+
+  registerForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!supabaseClient) return;
+
+    const username = document.getElementById(
+      "customer-register-username"
+    ).value.trim();
+
+    const password = document.getElementById(
+      "customer-register-password"
+    ).value;
+
+    const confirmPassword = document.getElementById(
+      "customer-register-confirm"
+    ).value;
+
+    if (!/^[a-zA-Z0-9._-]{3,20}$/.test(username)) {
+      registerMessage.textContent =
+        "Username 只能使用 3–20 位英文字母、数字或 . _ -";
+      return;
+    }
+
+    if (password.length < 6) {
+      registerMessage.textContent = "密码至少需要 6 个字符 ♡";
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      registerMessage.textContent = "两次输入的密码不一样哦 ♡";
+      return;
+    }
+
+    registerMessage.textContent = "正在创建账号...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: loginEmail(username),
+      password,
+      options: {
+        data: {
+          username,
+          full_name: username
+        }
+      }
+    });
+
+    if (error) {
+      registerMessage.textContent =
+        "注册失败，Username 可能已经被使用了 ♡";
+      return;
+    }
+
+    if (!data.session) {
+      registerMessage.textContent =
+        "账号已建立，请返回登录页面登录 ♡";
+      return;
+    }
+
+    await loadCustomerProfile();
+    navigateTo("home");
+  });
+}
    
 /* Customer Profile - Load Google Account */
 
@@ -3182,6 +3297,7 @@ async function handleCustomerDetailsSubmit(event) {
     bindAdminLogin();
     bindGoogleLogin();
     bindCustomerAuthSwitch();
+    bindCustomerAuthForms();
     bindOrderStatusFilters();
 
     loadMonthlyStars();
