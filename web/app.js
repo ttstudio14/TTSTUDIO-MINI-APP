@@ -1965,10 +1965,10 @@ async function loadCustomerProfile() {
   /* Read existing customer profile */
 
   const { data: profile, error } = await supabaseClient
-    .from("profiles")
-    .select("display_name, avatar_url, points_balance")
-    .eq("id", user.id)
-    .maybeSingle();
+  .from("profiles")
+  .select("display_name, avatar_url, points_balance, birthday")
+  .eq("id", user.id)
+  .maybeSingle();
 
   if (error) {
     console.error("Customer profile loading failed:", error);
@@ -1989,6 +1989,19 @@ async function loadCustomerProfile() {
     nameContainer.textContent = customerName;
   }
 
+  /* Fill Profile Details */
+
+  const detailName = document.getElementById("profile-detail-name");
+  const detailBirthday = document.getElementById("profile-detail-birthday");
+
+  if (detailName) {
+    detailName.value = profile?.display_name || "";
+  }
+
+  if (detailBirthday) {
+    detailBirthday.value = profile?.birthday || "";
+  }
+   
   /* Avatar */
 
   const avatarUrl =
