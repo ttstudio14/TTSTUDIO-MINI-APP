@@ -73,6 +73,7 @@
   "orders",
   "order-detail",
   "profile",
+  "profile-details",
   "login",
   "admin"
 ];
@@ -1815,6 +1816,21 @@ function bindCustomerAuthSwitch() {
   });
 }
 
+/* Open Customer Profile Details */
+
+function bindCustomerProfileDetails() {
+  const entry = document.querySelector(".profile-edit-label");
+
+  if (!entry) return;
+
+  entry.style.cursor = "pointer";
+
+  entry.addEventListener("click", async () => {
+    await loadCustomerProfile();
+    navigateTo("profile-details");
+  });
+}
+   
    /* Customer Username / Password Authentication */
 
 function bindCustomerAuthForms() {
@@ -3298,6 +3314,7 @@ async function handleCustomerDetailsSubmit(event) {
     bindGoogleLogin();
     bindCustomerAuthSwitch();
     bindCustomerAuthForms();
+    bindCustomerProfileDetails();
     bindOrderStatusFilters();
 
     loadMonthlyStars();
