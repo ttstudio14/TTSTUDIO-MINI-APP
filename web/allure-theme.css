@@ -1,5 +1,158 @@
+
 /* =====================================
    ALLURE PRIVÉ
-   Dark Private Members Club Theme
+   Dark Private Members Club
    Rose Gold Luxury
 ===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+:root {
+  --ap-black: #0b0809;
+  --ap-black-soft: #151011;
+  --ap-burgundy: #2a0f12;
+  --ap-rose: #c89a7d;
+  --ap-champagne: #e5c7b0;
+  --ap-ivory: #f6e9e2;
+  --ap-muted: #b99b8c;
+
+  --ap-bg: #0b0809;
+  --ap-card: rgba(25, 15, 16, 0.94);
+  --ap-border: rgba(200, 154, 125, 0.62);
+
+  --ap-glow-soft:
+    0 0 8px rgba(200, 154, 125, 0.16);
+
+  --ap-glow-button:
+    0 0 10px rgba(200, 154, 125, 0.25);
+
+  --ap-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45);
+
+  --ap-serif:
+    "Cormorant Garamond",
+    "Noto Serif SC",
+    "Songti SC",
+    serif;
+}
+
+/* Global background */
+
+html,
+body {
+  background: var(--ap-bg) !important;
+  color: var(--ap-ivory);
+}
+
+body {
+  font-family: var(--ap-serif);
+  letter-spacing: 0.3px;
+}
+
+/* Main application */
+
+#app {
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(74, 30, 34, 0.22),
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      #0b0809 0%,
+      #120b0d 48%,
+      #0b0809 100%
+    );
+  color: var(--ap-ivory);
+}
+
+/* Page surfaces */
+
+.page {
+  background: transparent;
+  color: var(--ap-ivory);
+}
+
+.page-header h1,
+.home-header h1 {
+  color: var(--ap-champagne);
+  font-family: var(--ap-serif);
+  letter-spacing: 1.5px;
+}
+
+/* Section headings */
+
+.section-heading h2,
+.home-section h2 {
+  color: var(--ap-champagne);
+  font-family: var(--ap-serif);
+}
+
+/* Dark luxury cards */
+
+.announcement-paper,
+.category-card,
+.booking-card,
+.order-record-panel,
+.profile-section,
+.profile-top-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(38, 23, 24, 0.96),
+      rgba(15, 10, 11, 0.98)
+    );
+  border: 1px solid var(--ap-border);
+  box-shadow: var(--ap-shadow);
+  color: var(--ap-ivory);
+}
+
+/* Refined rose-gold borders */
+
+input,
+textarea,
+select {
+  background: rgba(12, 9, 10, 0.92);
+  border: 1px solid var(--ap-border);
+  color: var(--ap-ivory);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ap-muted);
+}
+
+/* Primary buttons */
+
+.primary-button,
+#submit-booking,
+#customer-details-submit {
+  background:
+    linear-gradient(
+      110deg,
+      #754b40,
+      #c89a7d,
+      #e5c7b0,
+      #a87560
+    );
+  border: 1px solid var(--ap-champagne);
+  color: #1b1010;
+  box-shadow: var(--ap-glow-button);
+}
+
+/* Navigation */
+
+#bottom-navigation {
+  background: rgba(12, 8, 9, 0.97);
+  border-top: 1px solid var(--ap-border);
+}
+
+#bottom-navigation .nav-item {
+  color: var(--ap-muted);
+}
+
+#bottom-navigation .nav-item.active {
+  color: var(--ap-champagne);
+  text-shadow: var(--ap-glow-soft);
+}
