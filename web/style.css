@@ -4891,7 +4891,7 @@ html:has(#page-profile.active) {
   .home-divider {
     width: 22%;
     max-width: 150px;
-    margin-top: -37px;
+    margin-top: -20px;
   }
 }
 
@@ -4900,6 +4900,6 @@ html:has(#page-profile.active) {
   .home-divider {
     width: 30%;
     max-width: 200px;
-    margin-top: 0px;
+    margin-top: 4px;
   }
 }
