@@ -434,7 +434,7 @@ textarea::placeholder {
 #page-home {
   position: relative !important;
   isolation: isolate;
-  background: #100508 !important;
+  background: transparent !important;
 }
 
 @media (max-width: 480px) {
