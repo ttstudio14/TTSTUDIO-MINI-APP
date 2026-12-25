@@ -452,3 +452,47 @@ textarea::placeholder {
   ) !important;
 }
 
+/* ALLURE PRIVÉ — HOME BOOKING BUTTON */
+
+#page-home .home-booking-cta {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 28px auto 38px !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+#page-home .home-booking-cta .primary-button {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 190px !important;
+  min-height: 48px !important;
+  padding: 12px 34px !important;
+  border: 1px solid #e5c7b0 !important;
+  border-radius: 5px !important;
+  background: linear-gradient(
+    110deg,
+    #754b40,
+    #c89a7d,
+    #e5c7b0,
+    #a87560
+  ) !important;
+  color: #1b1010 !important;
+  font-family: var(--ap-serif) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+  box-shadow:
+    0 0 12px rgba(200, 154, 125, 0.25),
+    inset 0 1px 0 rgba(255, 240, 225, 0.5) !important;
+}
+
+@media (max-width: 600px) {
+  #page-home .home-booking-cta {
+    margin-top: 22px !important;
+    margin-bottom: 30px !important;
+  }
+}
