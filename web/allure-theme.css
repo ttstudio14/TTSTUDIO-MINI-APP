@@ -515,12 +515,11 @@ textarea::placeholder {
   position: relative !important;
   isolation: isolate;
   box-sizing: border-box;
-  width: 100% !important;
-  max-width: 900px !important;
-  aspect-ratio: 1.5 / 1;
-  min-height: 0 !important;
-  padding: 12% !important;
-
+  width: 88% !important;
+max-width: 760px !important;
+aspect-ratio: 1.8 / 1;
+min-height: 0 !important;
+padding: 10% !important;
   background:
     url("./DD6AC535-E716-46E1-B7AF-8AFCC24DE6EC.png")
     center center / 100% 100% no-repeat !important;
@@ -569,12 +568,13 @@ textarea::placeholder {
 /* 手机尺寸 */
 @media (max-width: 480px) {
   #announcement-section .announcement-paper {
-    width: 100% !important;
-    max-width: 100% !important;
-    aspect-ratio: 1.5 / 1;
-    min-height: 0 !important;
-    padding: 12% 10% !important;
-  }
+  #announcement-section .announcement-paper {
+  width: 92% !important;
+  max-width: 100% !important;
+  aspect-ratio: 1.8 / 1;
+  min-height: 0 !important;
+  padding: 10% 8% !important;
+}
 
   #announcement-section #announcement-list {
     padding: 5px 8px !important;
