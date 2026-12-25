@@ -5,7 +5,7 @@
    Rose Gold Luxury
 ===================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
 
 :root {
   --ap-black: #0b0809;
@@ -76,9 +76,11 @@ body {
 
 .page-header h1,
 .home-header h1 {
-  color: var(--ap-champagne);
-  font-family: var(--ap-serif);
-  letter-spacing: 1.5px;
+  color: #D8AD96;
+  font-family: 'Allura', cursive;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
 }
 
 /* Section headings */
