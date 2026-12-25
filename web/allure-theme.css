@@ -584,5 +584,5 @@ padding: 10% !important;
 
 /* 整个公告区上移：iPad 和手机同步 */
 #announcement-section {
-  transform: translateY(-18px) !important;
+  transform: translateY(-22px) !important;
 }
