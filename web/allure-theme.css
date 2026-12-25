@@ -517,7 +517,7 @@ textarea::placeholder {
   box-sizing: border-box;
   width: 88% !important;
 max-width: 760px !important;
-aspect-ratio: 1.8 / 1;
+aspect-ratio: 2.1 / 1;
 min-height: 0 !important;
 padding: 10% !important;
   background:
@@ -571,7 +571,7 @@ padding: 10% !important;
   #announcement-section .announcement-paper {
   width: 92% !important;
   max-width: 100% !important;
-  aspect-ratio: 1.8 / 1;
+  aspect-ratio: 2.1 / 1;
   min-height: 0 !important;
   padding: 10% 8% !important;
 }
