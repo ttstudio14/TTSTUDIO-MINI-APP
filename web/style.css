@@ -135,10 +135,13 @@ a {
   width: 100vw;
   transform: translateX(-50%);
   pointer-events: none;
-  background:
-    url("./assets/B6F89EB3-CF72-4DBC-A69D-E18B2E101CC7.png")
-    center top / 100% auto repeat-y;
-  background-color: #fff3e8;
+  background-image:
+  url("./0AA4B8D3-BD20-4EF9-BCE1-CE4507E0BE33.png"),
+  url("./BEA54EE4-8380-4F6C-B867-4C8DCD5FC6F6.png");
+background-position: center top, center bottom;
+background-size: 100% auto, 100% auto;
+background-repeat: no-repeat, no-repeat;
+background-color: #18070D;
 }
 
 #page-home::before {
