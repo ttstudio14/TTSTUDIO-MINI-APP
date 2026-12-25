@@ -135,12 +135,9 @@ a {
   width: 100vw;
   transform: translateX(-50%);
   pointer-events: none;
-  background-image:
-  url("./0AA4B8D3-BD20-4EF9-BCE1-CE4507E0BE33.png"),
-  url("./BEA54EE4-8380-4F6C-B867-4C8DCD5FC6F6.png");
-background-position: center top, center bottom;
-background-size: 100% auto, 100% auto;
-background-repeat: no-repeat, no-repeat;
+  background:
+  url("./30FF60AE-8CC4-4BA8-9793-53100FE04616.png")
+  center top / 100% auto repeat-y;
 background-color: #18070D;
 }
 
