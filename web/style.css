@@ -1287,21 +1287,22 @@ img {
   }
 
   .home-top-layout .home-header {
-    min-height: 225px;
-    padding: 12px 0;
+    min-height: 300px;
+    padding: clamp(125px, 22vw, 155px) 8px 0;
   }
 
   .home-top-layout .home-header h1 {
-    font-size: clamp(30px, 8vw, 39px);
+    font-size: clamp(40px, 10vw, 48px);
     letter-spacing: 0;
   }
 
   .home-top-layout .home-header h2 {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .home-top-layout .home-description {
-    font-size: 11px;
+    font-size: 14px;
+    margin-top: 10px;
   }
 
   .home-top-layout #welcome-name {
