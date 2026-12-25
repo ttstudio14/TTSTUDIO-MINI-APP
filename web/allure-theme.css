@@ -515,6 +515,7 @@ textarea::placeholder {
   position: relative !important;
   isolation: isolate;
   box-sizing: border-box;
+  margin-top: -12px;
   width: 88% !important;
 max-width: 760px !important;
 aspect-ratio: 2.1 / 1;
@@ -567,7 +568,6 @@ padding: 10% !important;
 
 /* 手机尺寸 */
 @media (max-width: 480px) {
-  #announcement-section .announcement-paper {
   #announcement-section .announcement-paper {
   width: 92% !important;
   max-width: 100% !important;
