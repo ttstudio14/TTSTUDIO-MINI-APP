@@ -516,7 +516,7 @@ textarea::placeholder {
   isolation: isolate;
   box-sizing: border-box;
   margin-top: -12px;
-  width: 80% !important;
+  width: 84% !important;
 max-width: 650px !important;
 aspect-ratio: 2.1 / 1;
 min-height: 0 !important;
@@ -569,7 +569,7 @@ padding: 10% !important;
 /* 手机尺寸 */
 @media (max-width: 480px) {
   #announcement-section .announcement-paper {
-  width: 76% !important;
+  width: 80% !important;
   max-width: 100% !important;
   aspect-ratio: 2.1 / 1;
   min-height: 0 !important;
@@ -582,7 +582,25 @@ padding: 10% !important;
   }
 }
 
-/* 整个公告区上移：iPad 和手机同步 */
-#announcement-section {
-  transform: translateY(-22px) !important;
+/* iPad */
+@media (min-width: 481px) {
+  #announcement-section {
+    transform: translateY(-18px) !important;
+  }
+}
+
+/* 手机 */
+@media (max-width: 480px) {
+  #announcement-section {
+    transform: translateY(-8px) !important;
+  }
+}
+
+/* 移除公告框周围的模糊光晕 */
+#announcement-section,
+#announcement-section .announcement-paper {
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
