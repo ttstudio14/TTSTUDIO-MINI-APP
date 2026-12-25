@@ -1281,11 +1281,20 @@ img {
 /* 手机尺寸 */
 @media (max-width: 480px) {
 
-     /* ALLURE PRIVÉ — MOBILE BACKGROUND ONLY */
+  /* ALLURE PRIVÉ — MOBILE FULL BACKGROUND */
   #page-home::after {
-    background:
-      url("./7917A3ED-E38C-4EF4-AFD7-2263B6377277.png")
-      center top / 100% auto repeat-y;
+    background-image:
+      url("./0AA4B8D3-BD20-4EF9-BCE1-CE4507E0BE33.png"),
+      url("./BEA54EE4-8380-4F6C-B867-4C8DCD5FC6F6.png");
+    background-position:
+      center top,
+      center bottom;
+    background-size:
+      100% auto,
+      100% auto;
+    background-repeat:
+      no-repeat,
+      no-repeat;
     background-color: #18070D;
   }
   .home-top-layout {
