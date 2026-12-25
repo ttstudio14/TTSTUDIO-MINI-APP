@@ -298,19 +298,6 @@ background-color: #18070D;
   transform: rotate(-1deg);
 }
 
-#announcement-section::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 43px;
-  height: 17px;
-  border-radius: 5px;
-  background: rgba(255,255,255,0.58);
-  box-shadow: 0 2px 5px rgba(120, 90, 80, 0.08);
-  transform: translateX(-50%) rotate(2deg);
-}
-
 #announcement-section .section-heading h2 {
   color: #875f64;
 }
