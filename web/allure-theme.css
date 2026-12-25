@@ -426,3 +426,28 @@ textarea::placeholder {
     letter-spacing: 0.5px;
   }
 }
+
+/* ALLURE PRIVÉ — HOME BACKGROUND */
+
+#page-home {
+  position: relative !important;
+  isolation: isolate;
+  background: #100508 !important;
+}
+
+#page-home::after {
+  background-image: url("./74399174-0010-4C58-B1BE-71F4C70E00FE.png") !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+  background-repeat: repeat-y !important;
+  background-color: #100508 !important;
+}
+
+#page-home::before {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 2, 5, 0.08),
+    rgba(10, 2, 5, 0.12) 50%,
+    rgba(10, 2, 5, 0.18)
+  ) !important;
+}
