@@ -156,3 +156,130 @@ textarea::placeholder {
   color: var(--ap-champagne);
   text-shadow: var(--ap-glow-soft);
 }
+
+
+/* ALLURE PRIVÉ — Rose Gold Announcement Plaque */
+
+#announcement-section {
+  padding: 12px 16px 18px;
+}
+
+#announcement-section .announcement-paper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 22px 25px;
+  border: 1px solid rgba(229, 199, 176, 0.82);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 88% 18%, rgba(126, 55, 57, 0.25), transparent 34%),
+    linear-gradient(145deg, rgba(49, 27, 27, 0.96), rgba(17, 10, 11, 0.98) 72%);
+  color: var(--ap-ivory);
+  box-shadow:
+    0 0 0 3px rgba(200, 154, 125, 0.10),
+    0 0 18px rgba(200, 154, 125, 0.22),
+    inset 0 0 24px rgba(200, 154, 125, 0.08),
+    inset 0 1px 0 rgba(255, 236, 220, 0.35);
+  transform: none !important;
+  rotate: none !important;
+}
+
+#announcement-section .announcement-paper::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1px solid rgba(200, 154, 125, 0.48);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+#announcement-section .announcement-paper::after {
+  content: "A";
+  position: absolute;
+  right: 20px;
+  bottom: 13px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid rgba(229, 199, 176, 0.9);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #762e37, #260e14 78%);
+  color: #f2d5c2;
+  font-family: var(--ap-serif);
+  font-size: 25px;
+  font-style: italic;
+  box-shadow: 0 0 15px rgba(200, 154, 125, 0.28);
+  pointer-events: none;
+}
+
+#announcement-section .section-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  padding: 0 44px 10px 0;
+  border-bottom: 1px solid rgba(200, 154, 125, 0.36);
+  text-align: center;
+}
+
+#announcement-section .section-heading h2 {
+  margin: 0;
+  color: var(--ap-champagne);
+  font-family: var(--ap-serif);
+  font-size: clamp(16px, 4.2vw, 20px);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+#announcement-section .section-heading p {
+  margin: 7px 0 0;
+  color: var(--ap-muted);
+  font-size: 12px;
+}
+
+#announcement-section #announcement-list {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  padding: 2px 48px 0 2px;
+  color: var(--ap-ivory);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+#announcement-section #announcement-list p {
+  margin: 0;
+  color: var(--ap-ivory);
+}
+
+#announcement-section .empty-state {
+  color: var(--ap-muted) !important;
+  text-align: center;
+}
+
+@media (max-width: 390px) {
+  #announcement-section {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  #announcement-section .announcement-paper {
+    padding: 20px 17px 22px;
+  }
+
+  #announcement-section #announcement-list {
+    padding-right: 42px;
+    font-size: 13px;
+  }
+
+  #announcement-section .announcement-paper::after {
+    right: 13px;
+    bottom: 11px;
+    width: 35px;
+    height: 35px;
+    font-size: 21px;
+  }
+}
