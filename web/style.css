@@ -1050,7 +1050,7 @@ img {
 
 .home-top-layout .home-description {
   width: 100%;
-  margin: 0px 0 15px;
+  margin: -2px 0 12px;
   font-size: clamp(17px, 1.8vw, 20px);
   line-height: 1.6;
   text-align: center;
@@ -1321,7 +1321,7 @@ img {
   .home-top-layout .home-description {
     font-size: 14px;
     line-height: 1.5;
-    margin: -2px 0 12px;
+    margin: -2px 0 9px;
   }
 
   .home-top-layout #welcome-name {
