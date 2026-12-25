@@ -4892,9 +4892,9 @@ html:has(#page-profile.active) {
 /* ALLURE PRIVÉ — ROSE GOLD DIVIDER */
 .home-divider {
   display: block;
-  width: 20%;
-  max-width: 100px;
+  width: 22%;
+  max-width: 150px;
   height: auto;
   object-fit: contain;
-  margin: -10 auto 10px;
+  margin: -20 auto 10px;
 }
