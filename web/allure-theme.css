@@ -513,16 +513,18 @@ textarea::placeholder {
 
 #announcement-section .announcement-paper {
   position: relative !important;
+  isolation: isolate;
   box-sizing: border-box;
-  width: 100%;
-  min-height: 360px;
-  padding: 75px 85px 75px !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  aspect-ratio: 1.5 / 1;
+  min-height: 0 !important;
+  padding: 12% !important;
 
   background:
     url("./DD6AC535-E716-46E1-B7AF-8AFCC24DE6EC.png")
     center center / 100% 100% no-repeat !important;
 
-  background-color: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -567,8 +569,11 @@ textarea::placeholder {
 /* 手机尺寸 */
 @media (max-width: 480px) {
   #announcement-section .announcement-paper {
-    min-height: 260px;
-    padding: 48px 35px 55px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 1.5 / 1;
+    min-height: 0 !important;
+    padding: 12% 10% !important;
   }
 
   #announcement-section #announcement-list {
