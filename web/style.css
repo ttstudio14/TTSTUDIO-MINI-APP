@@ -1280,6 +1280,14 @@ img {
 
 /* 手机尺寸 */
 @media (max-width: 480px) {
+
+     /* ALLURE PRIVÉ — MOBILE BACKGROUND ONLY */
+  #page-home::after {
+    background:
+      url("./7917A3ED-E38C-4EF4-AFD7-2263B6377277.png")
+      center top / 100% auto repeat-y;
+    background-color: #18070D;
+  }
   .home-top-layout {
     grid-template-columns: minmax(0, 1fr) minmax(125px, 0.78fr);
     gap: 13px;
