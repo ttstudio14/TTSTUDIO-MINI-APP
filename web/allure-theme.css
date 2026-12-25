@@ -508,3 +508,71 @@ textarea::placeholder {
     margin-bottom: 30px !important;
   }
 }
+
+/* ALLURE PRIVÉ — ORNATE ANNOUNCEMENT FRAME */
+
+#announcement-section .announcement-paper {
+  position: relative !important;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 360px;
+  padding: 75px 85px 75px !important;
+
+  background:
+    url("./DD6AC535-E716-46E1-B7AF-8AFCC24DE6EC.png")
+    center center / 100% 100% no-repeat !important;
+
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* 移除旧的 A 字母印章 */
+#announcement-section .announcement-paper::after {
+  content: none !important;
+}
+
+/* 移除旧的内框 */
+#announcement-section .announcement-paper::before {
+  content: none !important;
+}
+
+/* 公告标题 */
+#announcement-section .section-heading {
+  margin: 0 0 15px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid rgba(160, 92, 65, 0.4);
+  text-align: center;
+}
+
+#announcement-section .section-heading h2 {
+  color: #75402F !important;
+}
+
+/* 动态公告内容 */
+#announcement-section #announcement-list {
+  min-height: 80px;
+  padding: 5px 15px !important;
+  color: #59352D !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#announcement-section #announcement-list p {
+  color: #59352D !important;
+}
+
+/* 手机尺寸 */
+@media (max-width: 480px) {
+  #announcement-section .announcement-paper {
+    min-height: 260px;
+    padding: 48px 35px 55px !important;
+  }
+
+  #announcement-section #announcement-list {
+    padding: 5px 8px !important;
+    font-size: 12px;
+  }
+}
