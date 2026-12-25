@@ -516,8 +516,8 @@ textarea::placeholder {
   isolation: isolate;
   box-sizing: border-box;
   margin-top: -12px;
-  width: 88% !important;
-max-width: 760px !important;
+  width: 80% !important;
+max-width: 650px !important;
 aspect-ratio: 2.1 / 1;
 min-height: 0 !important;
 padding: 10% !important;
@@ -569,7 +569,7 @@ padding: 10% !important;
 /* 手机尺寸 */
 @media (max-width: 480px) {
   #announcement-section .announcement-paper {
-  width: 92% !important;
+  width: 76% !important;
   max-width: 100% !important;
   aspect-ratio: 2.1 / 1;
   min-height: 0 !important;
@@ -580,4 +580,9 @@ padding: 10% !important;
     padding: 5px 8px !important;
     font-size: 12px;
   }
+}
+
+/* 整个公告区上移：iPad 和手机同步 */
+#announcement-section {
+  transform: translateY(-18px) !important;
 }
