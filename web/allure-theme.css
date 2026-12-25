@@ -439,7 +439,7 @@ textarea::placeholder {
   background-image: url("./45DDF043-3EBD-4CED-8645-4CDC34F45CC7.png") !important;
   background-position: center top !important;
   background-size: 100% auto !important;
-  background-repeat: repeat-y !important;
+  background-repeat: no-repeat !important;
   background-color: #100508 !important;
 }
 
