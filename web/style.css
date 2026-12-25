@@ -4885,3 +4885,21 @@ html:has(#page-profile.active) {
   object-fit: contain;
   margin: -20 auto 10px;
 }
+
+/* iPad */
+@media (min-width: 481px) {
+  .home-divider {
+    width: 22%;
+    max-width: 150px;
+    margin-top: -40px;
+  }
+}
+
+/* 手机 */
+@media (max-width: 480px) {
+  .home-divider {
+    width: 22%;
+    max-width: 150px;
+    margin-top: -25px;
+  }
+}
