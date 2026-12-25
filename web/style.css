@@ -4888,3 +4888,13 @@ html:has(#page-profile.active) {
     padding: 22px 18px;
   }
 }
+
+/* ALLURE PRIVÉ — ROSE GOLD DIVIDER */
+.home-divider {
+  display: block;
+  width: 82%;
+  max-width: 560px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 18px;
+}
