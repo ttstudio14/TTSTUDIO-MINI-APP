@@ -452,9 +452,3 @@ textarea::placeholder {
   ) !important;
 }
 
-/* ALLURE PRIVÉ — PHONE BACKGROUND SIZE */
-@media (max-width: 600px) {
-  #page-home::after {
-    background-size: 100% 150% !important;
-  }
-}
