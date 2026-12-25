@@ -451,3 +451,10 @@ textarea::placeholder {
     rgba(10, 2, 5, 0.18)
   ) !important;
 }
+
+/* ALLURE PRIVÉ — PHONE BACKGROUND SIZE */
+@media (max-width: 600px) {
+  #page-home::after {
+    background-size: auto 100% !important;
+  }
+}
