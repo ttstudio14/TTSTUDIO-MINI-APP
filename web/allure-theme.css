@@ -605,12 +605,16 @@ textarea::placeholder {
    【共用设置】公告文字
    ===================================================== */
 
-/* 公告文字容器：保留后台动态公告 */
+/* 公告文字容器：控制公告内容水平居中 */
 #announcement-section #announcement-list {
   position: relative;
   z-index: 1;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
   min-height: 80px;
   line-height: 1.8;
+  text-align: center !important;
   overflow-wrap: anywhere;
 }
 
