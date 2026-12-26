@@ -1708,6 +1708,8 @@ img {
 /* 大标题 */
 #monthly-stars-section .section-heading h2 {
   font-size: 27px; /* 大标题字体大小 */
+  color: #FFE0A0; /* 大标题改成明亮香槟金 */
+  text-shadow: 0 0 3px rgba(255,224,160,.75), 0 0 8px rgba(255,205,120,.65), 0 0 16px rgba(255,190,100,.45); /* 60% 金色发光 */
   transform: translateX(-10px); /* 左右位置：负数往左 */
 }
 
