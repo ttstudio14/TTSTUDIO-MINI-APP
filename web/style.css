@@ -1421,12 +1421,11 @@ img {
   filter: drop-shadow(0 2px 3px rgba(157,119,102,.15));
 }
 
-/* 小明星区域 */
-
+/* LES ÉLUES DU MOIS • 本月臻选区域：iPad 共用基础位置 */
 #monthly-stars-section {
   position: relative;
   overflow: visible;
-  margin: 35px 0 48px;
+  margin: 35px 0 48px; /* 上下位置：第一个 35px 控制顶部 */
   padding: 20px 8px 42px;
   border: none;
   border-radius: 0;
@@ -1699,13 +1698,12 @@ img {
   overflow-wrap: anywhere;
 }
 
-/* 手机适配 */
-
-@media (max-width: 480px) {
-  #monthly-stars-section {
-    padding-right: 5px;
-    padding-left: 5px;
-  }
+/* 手机：单独控制LES ÉLUES DU MOIS • 本月臻选整体位置 */
+#monthly-stars-section {
+  margin-top: 20px; /* 手机顶部位置，数值越小越往上 */
+  padding-right: 5px;
+  padding-left: 5px;
+}
 
   #monthly-stars-section .section-heading {
     margin-bottom: 23px;
@@ -2325,7 +2323,7 @@ img {
 
 @media (max-width: 480px) {
   #monthly-stars-list {
-    gap: 15px;
+    gap: 15px;#
     padding-left: 4px;
     padding-right: 4px;
   }
