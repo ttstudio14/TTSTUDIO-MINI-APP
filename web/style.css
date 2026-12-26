@@ -1184,20 +1184,6 @@ img {
   .announcement-paper .section-heading p {
     font-size: 9px;
   }
-
-  #monthly-stars-list {
-    gap: 13px;
-  }
-
-  #monthly-stars-list .star-card {
-    width: 28%;
-    min-width: 0;
-    padding: 6px 6px 10px;
-  }
-
-  #monthly-stars-list .star-card .star-name {
-    font-size: 11px;
-  }
 }
 
 /* 极窄屏幕：避免欢迎文字和便利贴互相挤压 */
