@@ -317,59 +317,6 @@ background-color: #18070D;
 }
 
 /* =========================================
-   07. Monthly stars — photo wall base
-========================================= */
-
-#monthly-stars-section {
-  margin-top: 38px;
-  margin-bottom: 48px;
-  padding: 23px 10px 27px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-#monthly-stars-section .section-heading {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 27px;
-  padding: 10px 25px;
-  border: 1px solid rgba(255,255,255,0.85);
-  border-radius: 12px;
-  background: rgba(255, 241, 220, 0.80);
-  box-shadow: var(--shadow-paper);
-  text-align: center;
-}
-
-#monthly-stars-section .section-heading h2 {
-  color: #8b654f;
-}
-
-#monthly-stars-section .section-heading p {
-  color: #a08370;
-}
-
-/* The container can accept future generated star cards */
-
-#monthly-stars-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  width: 100%;
-}
-
-#monthly-stars-list > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-
-/* =========================================
    08. Service station
    Creamy Impasto Oil Painting Cards
 ========================================= */
