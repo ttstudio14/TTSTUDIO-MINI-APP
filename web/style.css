@@ -1700,9 +1700,9 @@ img {
 
 /* 手机：单独控制LES ÉLUES DU MOIS • 本月臻选整体位置 */
 #monthly-stars-section {
-  margin-top: 20px; /* 手机顶部位置，数值越小越往上 */
+  margin-top: 10px; /* 手机顶部位置，数值越小越往上 */
   padding-right: 5px;
-  padding-left: 5px;
+  padding-left: 2px;
 }
 
   #monthly-stars-section .section-heading {
