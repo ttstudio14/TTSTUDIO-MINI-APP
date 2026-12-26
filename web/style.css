@@ -1728,6 +1728,7 @@ img {
   #monthly-stars-section .section-heading h2 {
     font-size: 28px; /* iPad 大标题字体大小 */
     transform: translateX(-10px); /* iPad 大标题左右位置 */
+    position: relative; /* 让大标题可以上下移动 */
     top: -40px;/* iPad 大标题上下位置 */
   }
 
@@ -1756,6 +1757,7 @@ img {
   #monthly-stars-section .section-heading h2 {
     font-size: 20px; /* 手机大标题字体大小 */
     transform: translateX(-18px); /* 手机大标题左右位置 */
+    position: relative; /* 让大标题可以上下移动 */
     top: -40px; /* 手机大标题上下位置 */
   }
 
