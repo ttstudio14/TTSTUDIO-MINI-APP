@@ -1698,28 +1698,74 @@ img {
   overflow-wrap: anywhere;
 }
 
-/* 本月臻选标题：iPad 字体大小及左右位置 */
+/* ==================================================
+   LES ÉLUES DU MOIS • 本月臻选 标题与副标题设置
+   ================================================== */
+
+
+/* ---------- 通用设置 ---------- */
+
+/* 大标题 */
 #monthly-stars-section .section-heading h2 {
-  font-size: 27px; /* 标题字体大小 */
-  transform: translateX(-10px); /* 负数往左，正数往右 */
+  font-size: 27px; /* 大标题字体大小 */
+  transform: translateX(-10px); /* 左右位置：负数往左 */
 }
 
-/* 本月臻选下面的文案：iPad 字体大小及左右位置 */
+/* 副标题：每一份独特魅力，都值得被看见 */
 #monthly-stars-section .section-heading p {
-  font-size: 15px; /* 文案字体大小 */
+  font-size: 15px; /* 副标题字体大小 */
   position: relative;
-  left: -10px; /* 负数往左，正数往右 */
+  left: -10px; /* 左右位置：负数往左 */
+  top: -5px; /* 上下位置：负数往上 */
 }
 
-/* 手机：单独控制LES ÉLUES DU MOIS • 本月臻选整体位置 */
-#monthly-stars-section {
-  margin-top: 10px; /* 手机顶部位置，数值越小越往上 */
-  padding-right: 5px;
-  padding-left: 5px;
+
+/* ---------- iPad 设置 ---------- */
+
+@media (min-width: 481px) and (max-width: 1024px) {
+
+  /* 大标题 */
+  #monthly-stars-section .section-heading h2 {
+    font-size: 28px; /* iPad 大标题字体大小 */
+    transform: translateX(-10px); /* iPad 大标题左右位置 */
+    top: -2px;/* iPad 大标题上下位置 */
+  }
+
+  /* 副标题 */
+  #monthly-stars-section .section-heading p {
+    font-size: 15px; /* iPad 副标题字体大小 */
+    left: -10px; /* iPad 副标题左右位置 */
+    top: -4px; /* iPad 副标题上下位置 */
+  }
+
 }
-/* 本月臻选标题：左右位置 */
-#monthly-stars-section .section-heading h2 {
-  transform: translateX(-10px); /* 负数往左，正数往右 */
+
+
+/* ---------- 手机设置 ---------- */
+
+@media (max-width: 480px) {
+
+  /* 本月臻选整个区域 */
+  #monthly-stars-section {
+    margin-top: 10px; /* 手机区域上下位置 */
+    padding-right: 5px; /* 手机右边留白 */
+    padding-left: 5px; /* 手机左边留白 */
+  }
+
+  /* 大标题 */
+  #monthly-stars-section .section-heading h2 {
+    font-size: 22px; /* 手机大标题字体大小 */
+    transform: translateX(-15px); /* 手机大标题左右位置 */
+    top: -5px; /* 手机大标题上下位置 */
+  }
+
+  /* 副标题 */
+  #monthly-stars-section .section-heading p {
+    font-size: 13px; /* 手机副标题字体大小 */
+    left: -10px; /* 手机副标题左右位置 */
+    top: -5px; /* 手机副标题上下位置 */
+  }
+
 }
 
   #monthly-stars-section .section-heading {
