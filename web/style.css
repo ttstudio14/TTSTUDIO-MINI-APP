@@ -1248,22 +1248,6 @@ img {
    Consolidated Final Style
 ========================================= */
 
-/* 标题花朵 */
-
-.monthly-stars-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-}
-
-.cream-title-flower {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  filter: drop-shadow(0 2px 3px rgba(157,119,102,.15));
-}
-
 /* LES ÉLUES DU MOIS • 本月臻选区域：iPad 共用基础位置 */
 #monthly-stars-section {
   position: relative;
