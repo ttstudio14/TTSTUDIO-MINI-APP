@@ -1728,14 +1728,14 @@ img {
   #monthly-stars-section .section-heading h2 {
     font-size: 28px; /* iPad 大标题字体大小 */
     transform: translateX(-10px); /* iPad 大标题左右位置 */
-    top: 2px;/* iPad 大标题上下位置 */
+    top: -30px;/* iPad 大标题上下位置 */
   }
 
   /* 副标题 */
   #monthly-stars-section .section-heading p {
     font-size: 15px; /* iPad 副标题字体大小 */
     left: -10px; /* iPad 副标题左右位置 */
-    top: 0px; /* iPad 副标题上下位置 */
+    top: -25px; /* iPad 副标题上下位置 */
   }
 
 }
@@ -1756,14 +1756,14 @@ img {
   #monthly-stars-section .section-heading h2 {
     font-size: 20px; /* 手机大标题字体大小 */
     transform: translateX(-18px); /* 手机大标题左右位置 */
-    top: 2px; /* 手机大标题上下位置 */
+    top: -30px; /* 手机大标题上下位置 */
   }
 
   /* 副标题 */
   #monthly-stars-section .section-heading p {
     font-size: 13px; /* 手机副标题字体大小 */
     left: -10px; /* 手机副标题左右位置 */
-    top: 0px; /* 手机副标题上下位置 */
+    top: -25px; /* 手机副标题上下位置 */
   }
 
 }
