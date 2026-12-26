@@ -605,34 +605,38 @@ padding: 10% !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* iPad 公告文字 */
+/* iPad 公告排版 */
 @media (min-width: 481px) {
+  #announcement-section .section-heading,
+  #announcement-section #announcement-list {
+    position: relative;
+    top: -20px;
+  }
+
   #announcement-section .section-heading h2 {
-    color: #D8AD96 !important;
-    font-size: 22px !important;
-    text-shadow: 0 0 8px rgba(216, 173, 150, 0.55);
+    font-size: 17px !important;
   }
 
   #announcement-section #announcement-list,
   #announcement-section #announcement-list p {
-    color: #E8C7B2 !important;
-    font-size: 15px !important;
-    text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
+    font-size: 12px !important;
   }
 }
 
-/* 手机公告文字 */
+/* 手机公告排版 */
 @media (max-width: 480px) {
+  #announcement-section .section-heading,
+  #announcement-section #announcement-list {
+    position: relative;
+    top: -14px;
+  }
+
   #announcement-section .section-heading h2 {
-    color: #D8AD96 !important;
-    font-size: 17px !important;
-    text-shadow: 0 0 6px rgba(216, 173, 150, 0.5);
+    font-size: 14px !important;
   }
 
   #announcement-section #announcement-list,
   #announcement-section #announcement-list p {
-    color: #E8C7B2 !important;
-    font-size: 13px !important;
-    text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
+    font-size: 10px !important;
   }
 }
