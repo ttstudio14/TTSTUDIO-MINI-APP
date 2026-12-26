@@ -1698,11 +1698,28 @@ img {
   overflow-wrap: anywhere;
 }
 
+/* 本月臻选标题：iPad 字体大小及左右位置 */
+#monthly-stars-section .section-heading h2 {
+  font-size: 27px; /* 标题字体大小 */
+  transform: translateX(-10px); /* 负数往左，正数往右 */
+}
+
+/* 本月臻选下面的文案：iPad 字体大小及左右位置 */
+#monthly-stars-section .section-heading p {
+  font-size: 15px; /* 文案字体大小 */
+  position: relative;
+  left: -10px; /* 负数往左，正数往右 */
+}
+
 /* 手机：单独控制LES ÉLUES DU MOIS • 本月臻选整体位置 */
 #monthly-stars-section {
   margin-top: 10px; /* 手机顶部位置，数值越小越往上 */
   padding-right: 5px;
-  padding-left: 2px;
+  padding-left: 5px;
+}
+/* 本月臻选标题：左右位置 */
+#monthly-stars-section .section-heading h2 {
+  transform: translateX(-10px); /* 负数往左，正数往右 */
 }
 
   #monthly-stars-section .section-heading {
