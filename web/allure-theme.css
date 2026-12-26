@@ -640,7 +640,7 @@ textarea::placeholder {
 
   /* ③ iPad：公告标题上下位置 */
   #announcement-section .section-heading h2 {
-    top: -32px;
+    top: -36px;
     color: #D8AD96 !important;
     font-size: 20px !important;
     text-shadow: 0 0 8px rgba(216, 173, 150, 0.55);
@@ -655,10 +655,12 @@ textarea::placeholder {
   /* ⑤ iPad：提示文字
      工作室最新公告将于此处更新，请板板们留意 ♡ */
   #announcement-section #announcement-list .empty-state {
+    text-align: center !important;
+    width: 100%;
     position: relative;
     top: -32px;
     color: #E8C7B2 !important;
-    font-size: 14！px !important;
+    font-size: 16！px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
 
@@ -707,17 +709,19 @@ textarea::placeholder {
 
   /* ④ 手机：公告横线上下位置 */
   #announcement-section .section-heading::after {
-    bottom: -2;
+    bottom: 0;
     transform: translateY(-20px);
   }
 
   /* ⑤ 手机：提示文字
      工作室最新公告将于此处更新，请板板们留意 ♡ */
   #announcement-section #announcement-list .empty-state {
+    text-align: center !important;
+    width: 100%;
     position: relative;
     top: -24px;
     color: #E8C7B2 !important;
-    font-size: 8px !important;
+    font-size: 9px !important;
     text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
   }
 
