@@ -509,142 +509,231 @@ textarea::placeholder {
   }
 }
 
-/* ALLURE PRIVÉ — ORNATE ANNOUNCEMENT FRAME */
 
-#announcement-section .announcement-paper {
-  position: relative !important;
-  isolation: isolate;
-  box-sizing: border-box;
-  margin-top: -12px;
-  width: 100% !important;
-max-width: 700px !important;
-aspect-ratio: 2.6 / 1;
-min-height: 0 !important;
-padding: 10% !important;
-  background:
-    url("./DD6AC535-E716-46E1-B7AF-8AFCC24DE6EC.png")
-    center center / 100% 100% no-repeat !important;
+/* =====================================================
+   ALLURE PRIVÉ — 公告区完整 CSS
+   只设置 iPad 和手机
+   保留原本公告图片及后台动态公告功能
+   ===================================================== */
 
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-}
 
-/* 移除旧的 A 字母印章 */
-#announcement-section .announcement-paper::after {
-  content: none !important;
-}
+/* =====================================================
+   【共用设置】公告相框
+   ===================================================== */
 
-/* 移除旧的内框 */
-#announcement-section .announcement-paper::before {
-  content: none !important;
-}
-
-/* 公告标题 */
-#announcement-section .section-heading {
-  margin: 0 0 15px !important;
-  padding: 0 0 10px !important;
-  border-bottom: 1px solid rgba(160, 92, 65, 0.4);
-  text-align: center;
-}
-
-#announcement-section .section-heading h2 {
-  color: #75402F !important;
-}
-
-/* 动态公告内容 */
-#announcement-section #announcement-list {
-  min-height: 80px;
-  padding: 5px 15px !important;
-  color: #59352D !important;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-#announcement-section #announcement-list p {
-  color: #59352D !important;
-}
-
-/* 手机尺寸 */
-@media (max-width: 480px) {
-  #announcement-section .announcement-paper {
-  width: 88% !important;
-  max-width: 100% !important;
-  aspect-ratio: 2.6 / 1;
-  min-height: 0 !important;
-  padding: 10% 8% !important;
-}
-
-  #announcement-section #announcement-list {
-    padding: 5px 8px !important;
-    font-size: 12px;
-  }
-}
-
-/* iPad */
-@media (min-width: 481px) {
-  #announcement-section {
-    transform: translateY(-18px) !important;
-  }
-}
-
-/* 手机 */
-@media (max-width: 480px) {
-  #announcement-section {
-    transform: translateY(-16px) !important;
-  }
-}
-
-/* 移除公告框周围的模糊光晕 */
-#announcement-section,
-#announcement-section .announcement-paper {
+#announcement-section {
   box-shadow: none !important;
   filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* iPad 公告排版 */
+/* 公告相框背景图片、大小、比例 */
+#announcement-section .announcement-paper {
+  position: relative !important;
+  isolation: isolate;
+  box-sizing: border-box;
+
+  /* 公告相框背景图片 */
+  background:
+    url("./DD6AC535-E716-46E1-B7AF-8AFCC24DE6EC.png")
+    center center / 100% 100% no-repeat !important;
+
+  /* 公告相框比例 */
+  aspect-ratio: 2.6 / 1;
+  min-height: 0 !important;
+
+  /* 移除旧边框及阴影 */
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  overflow: visible !important;
+}
+
+/* 移除旧 A 字母印章 */
+#announcement-section .announcement-paper::after {
+  content: none !important;
+}
+
+/* 移除旧内框 */
+#announcement-section .announcement-paper::before {
+  content: none !important;
+}
+
+
+/* =====================================================
+   【共用设置】公告标题
+   ===================================================== */
+
+/* 标题所在区域 */
+#announcement-section .section-heading {
+  position: relative !important;
+  margin: 0 0 15px !important;
+  padding: 0 0 10px !important;
+  border: none !important;
+  text-align: center;
+}
+
+/* 公告标题：Announcement · 公告 */
+#announcement-section .section-heading h2 {
+  position: relative;
+  margin: 0;
+  font-family: var(--ap-serif);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   【共用设置】标题下方独立横线
+   ===================================================== */
+
+#announcement-section .section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+
+  /* 横线颜色 */
+  background: rgba(216, 173, 150, 0.65);
+}
+
+
+/* =====================================================
+   【共用设置】公告文字
+   ===================================================== */
+
+/* 公告文字容器：保留后台动态公告 */
+#announcement-section #announcement-list {
+  position: relative;
+  z-index: 1;
+  min-height: 80px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* 公告内所有段落 */
+#announcement-section #announcement-list p {
+  margin: 0;
+}
+
+/* =====================================================
+   iPad 公告设置
+   ===================================================== */
+
 @media (min-width: 481px) {
-  #announcement-section .section-heading,
-  #announcement-section #announcement-list {
-    position: relative;
-    top: -30px;
+
+  /* ① iPad：整个公告区上下位置 */
+  #announcement-section {
+    transform: translateY(-18px) !important;
   }
 
+  /* ② iPad：公告相框宽度 */
+  #announcement-section .announcement-paper {
+    width: 100% !important;
+    max-width: 700px !important;
+    padding: 10% !important;
+    margin-top: -12px;
+  }
+
+  /* ③ iPad：公告标题上下位置 */
   #announcement-section .section-heading h2 {
+    top: -30px;
     color: #D8AD96 !important;
     font-size: 17px !important;
     text-shadow: 0 0 8px rgba(216, 173, 150, 0.55);
   }
 
-  #announcement-section #announcement-list,
-  #announcement-section #announcement-list p {
+  /* ④ iPad：公告横线上下位置 */
+  #announcement-section .section-heading::after {
+    bottom: 0;
+    transform: translateY(-30px);
+  }
+
+  /* ⑤ iPad：提示文字
+     工作室最新公告将于此处更新，请板板们留意 ♡ */
+  #announcement-section #announcement-list .empty-state {
+    position: relative;
+    top: -30px;
     color: #E8C7B2 !important;
     font-size: 12px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
-}
 
-/* 手机公告排版 */
-@media (max-width: 480px) {
-  #announcement-section .section-heading,
-  #announcement-section #announcement-list {
+  /* ⑥ iPad：后台发布的动态公告文字 */
+  #announcement-section #announcement-list > :not(.empty-state) {
     position: relative;
-    top: -20px;
+    top: -30px;
+    color: #E8C7B2 !important;
+    font-size: 12px !important;
+    text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
 
+  #announcement-section #announcement-list > :not(.empty-state) p {
+    color: #E8C7B2 !important;
+    font-size: 12px !important;
+  }
+}
+
+
+/* =====================================================
+   手机公告设置
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  /* ① 手机：整个公告区上下位置 */
+  #announcement-section {
+    transform: translateY(-16px) !important;
+  }
+
+  /* ② 手机：公告相框宽度 */
+  #announcement-section .announcement-paper {
+    width: 88% !important;
+    max-width: 100% !important;
+    padding: 10% 8% !important;
+    margin-top: -12px;
+  }
+
+  /* ③ 手机：公告标题上下位置 */
   #announcement-section .section-heading h2 {
+    top: -20px;
     color: #D8AD96 !important;
     font-size: 14px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.5);
   }
 
-  #announcement-section #announcement-list,
-  #announcement-section #announcement-list p {
+  /* ④ 手机：公告横线上下位置 */
+  #announcement-section .section-heading::after {
+    bottom: 0;
+    transform: translateY(-20px);
+  }
+
+  /* ⑤ 手机：提示文字
+     工作室最新公告将于此处更新，请板板们留意 ♡ */
+  #announcement-section #announcement-list .empty-state {
+    position: relative;
+    top: -20px;
     color: #E8C7B2 !important;
     font-size: 10px !important;
     text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
   }
+
+  /* ⑥ 手机：后台发布的动态公告文字 */
+  #announcement-section #announcement-list > :not(.empty-state) {
+    position: relative;
+    top: -20px;
+    padding: 5px 8px !important;
+    color: #E8C7B2 !important;
+    font-size: 10px !important;
+    text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
+  }
+
+  #announcement-section #announcement-list > :not(.empty-state) p {
+    color: #E8C7B2 !important;
+    font-size: 10px !important;
+  }
 }
+
