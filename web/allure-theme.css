@@ -610,16 +610,20 @@ padding: 10% !important;
   #announcement-section .section-heading,
   #announcement-section #announcement-list {
     position: relative;
-    top: -20px;
+    top: -30px;
   }
 
   #announcement-section .section-heading h2 {
+    color: #D8AD96 !important;
     font-size: 17px !important;
+    text-shadow: 0 0 8px rgba(216, 173, 150, 0.55);
   }
 
   #announcement-section #announcement-list,
   #announcement-section #announcement-list p {
+    color: #E8C7B2 !important;
     font-size: 12px !important;
+    text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
 }
 
@@ -628,15 +632,19 @@ padding: 10% !important;
   #announcement-section .section-heading,
   #announcement-section #announcement-list {
     position: relative;
-    top: -14px;
+    top: -22px;
   }
 
   #announcement-section .section-heading h2 {
+    color: #D8AD96 !important;
     font-size: 14px !important;
+    text-shadow: 0 0 6px rgba(216, 173, 150, 0.5);
   }
 
   #announcement-section #announcement-list,
   #announcement-section #announcement-list p {
+    color: #E8C7B2 !important;
     font-size: 10px !important;
+    text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
   }
 }
