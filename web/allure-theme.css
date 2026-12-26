@@ -640,15 +640,15 @@ textarea::placeholder {
 
   /* ③ iPad：公告标题上下位置 */
   #announcement-section .section-heading h2 {
-    top: -30px;
+    top: -32px;
     color: #D8AD96 !important;
-    font-size: 17px !important;
+    font-size: 20px !important;
     text-shadow: 0 0 8px rgba(216, 173, 150, 0.55);
   }
 
   /* ④ iPad：公告横线上下位置 */
   #announcement-section .section-heading::after {
-    bottom: 0;
+    bottom: -4;
     transform: translateY(-30px);
   }
 
@@ -656,18 +656,18 @@ textarea::placeholder {
      工作室最新公告将于此处更新，请板板们留意 ♡ */
   #announcement-section #announcement-list .empty-state {
     position: relative;
-    top: -30px;
+    top: -32px;
     color: #E8C7B2 !important;
-    font-size: 12px !important;
+    font-size: 14！px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
 
   /* ⑥ iPad：后台发布的动态公告文字 */
   #announcement-section #announcement-list > :not(.empty-state) {
     position: relative;
-    top: -30px;
+    top: -32px;
     color: #E8C7B2 !important;
-    font-size: 12px !important;
+    font-size: 14px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.4);
   }
 
@@ -699,7 +699,7 @@ textarea::placeholder {
 
   /* ③ 手机：公告标题上下位置 */
   #announcement-section .section-heading h2 {
-    top: -20px;
+    top: -18px;
     color: #D8AD96 !important;
     font-size: 14px !important;
     text-shadow: 0 0 6px rgba(216, 173, 150, 0.5);
@@ -707,7 +707,7 @@ textarea::placeholder {
 
   /* ④ 手机：公告横线上下位置 */
   #announcement-section .section-heading::after {
-    bottom: 0;
+    bottom: -2;
     transform: translateY(-20px);
   }
 
@@ -715,19 +715,19 @@ textarea::placeholder {
      工作室最新公告将于此处更新，请板板们留意 ♡ */
   #announcement-section #announcement-list .empty-state {
     position: relative;
-    top: -20px;
+    top: -24px;
     color: #E8C7B2 !important;
-    font-size: 10px !important;
+    font-size: 8px !important;
     text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
   }
 
   /* ⑥ 手机：后台发布的动态公告文字 */
   #announcement-section #announcement-list > :not(.empty-state) {
     position: relative;
-    top: -20px;
+    top: -24px;
     padding: 5px 8px !important;
     color: #E8C7B2 !important;
-    font-size: 10px !important;
+    font-size: 8px !important;
     text-shadow: 0 0 5px rgba(216, 173, 150, 0.35);
   }
 
