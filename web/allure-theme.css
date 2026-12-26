@@ -691,13 +691,17 @@ textarea::placeholder {
     transform: translateY(-16px) !important;
   }
 
-  /* ② 手机：公告相框宽度 */
-  #announcement-section .announcement-paper {
-    width: 88% !important;
-    max-width: 100% !important;
-    padding: 10% 8% !important;
-    margin-top: -12px;
-  }
+/* ② 手机：公告相框宽度和高度 */
+#announcement-section .announcement-paper {
+  width: 88% !important;
+  max-width: 100% !important;
+
+  /* 上下拉长：数值越小，相框越高 */
+  aspect-ratio: 2.2 / 1 !important;
+
+  padding: 10% 8% !important;
+  margin-top: -12px;
+}
 
   /* ③ 手机：公告标题上下位置 */
   #announcement-section .section-heading h2 {
