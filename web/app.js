@@ -1790,7 +1790,7 @@ function createStarCard(star, rank) {
       // 加入 ALLURE PRIVÉ 玫瑰金排行榜装饰框
       const rankingOverlay = document.createElement("img");
       rankingOverlay.className = "monthly-stars-overlay";
-      rankingOverlay.src = "./IMG_5486.png";
+      rankingOverlay.src = "./IMG_5493.png";
       rankingOverlay.alt = "ALLURE PRIVÉ Monthly Stars Ranking";
       rankingOverlay.setAttribute("aria-hidden", "true");
       rankingOverlay.draggable = false;
