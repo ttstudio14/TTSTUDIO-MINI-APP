@@ -1292,17 +1292,59 @@ img {
   top: -5px;
 }
 
-/* 排行榜整体画布：与装饰 PNG 保持 3:2 */
+
+/* ==================================================
+   ALLURE PRIVÉ — MONTHLY STARS
+   排行榜完整设置
+================================================== */
+
+/* ---------- 通用设置 ---------- */
+
 #monthly-stars-list {
+  /* 排行榜基本尺寸 */
+  --rank-width: 100%;
+  --rank-max-width: 900px;
+
+  /* 整体左右、上下位置 */
+  --rank-move-x: 0px;
+  --rank-move-y: 0px;
+
+  /* 整体大小：100% 为原始大小 */
+  --rank-scale: 100%;
+
+  /* No.2 左边照片窗口 */
+  --rank-2-left: 4%;
+  --rank-2-top: 29%;
+  --rank-2-width: 24%;
+  --rank-2-height: 39%;
+
+  /* No.1 中间照片窗口 */
+  --rank-1-left: 31%;
+  --rank-1-top: 18%;
+  --rank-1-width: 38%;
+  --rank-1-height: 50%;
+
+  /* No.3 右边照片窗口 */
+  --rank-3-left: 72%;
+  --rank-3-top: 29%;
+  --rank-3-width: 24%;
+  --rank-3-height: 39%;
+
   position: relative;
   isolation: isolate;
   display: block;
-  width: 100%;
-  max-width: 900px;
+  width: var(--rank-width);
+  max-width: var(--rank-max-width);
   aspect-ratio: 3 / 2;
   margin: 0 auto;
   padding: 0;
   overflow: visible;
+
+  /* 整组排行榜统一移动和缩放 */
+  transform:
+    translate(var(--rank-move-x), var(--rank-move-y))
+    scale(var(--rank-scale));
+  transform-origin: center center;
 }
 
 /* 隐藏旧灯线、灯泡 */
@@ -1312,7 +1354,7 @@ img {
   content: none !important;
 }
 
-/* 隐藏旧皇冠、旧排名和昵称 */
+/* 隐藏旧皇冠、排名和昵称 */
 #monthly-stars-list .star-rank,
 #monthly-stars-list .star-name,
 #monthly-stars-list .star-card::before,
@@ -1336,30 +1378,30 @@ img {
   transform: none;
 }
 
-/* 左边 No.2 照片窗口 */
+/* No.2 左边照片窗口 */
 #monthly-stars-list .star-card[data-rank="2"] {
-  left: 4%;
-  top: 29%;
-  width: 24%;
-  height: 39%;
+  left: var(--rank-2-left);
+  top: var(--rank-2-top);
+  width: var(--rank-2-width);
+  height: var(--rank-2-height);
   z-index: 1;
 }
 
-/* 中间 No.1 照片窗口 */
+/* No.1 中间照片窗口 */
 #monthly-stars-list .star-card[data-rank="1"] {
-  left: 31%;
-  top: 18%;
-  width: 38%;
-  height: 50%;
+  left: var(--rank-1-left);
+  top: var(--rank-1-top);
+  width: var(--rank-1-width);
+  height: var(--rank-1-height);
   z-index: 2;
 }
 
-/* 右边 No.3 照片窗口 */
+/* No.3 右边照片窗口 */
 #monthly-stars-list .star-card[data-rank="3"] {
-  left: 72%;
-  top: 29%;
-  width: 24%;
-  height: 39%;
+  left: var(--rank-3-left);
+  top: var(--rank-3-top);
+  width: var(--rank-3-width);
+  height: var(--rank-3-height);
   z-index: 1;
 }
 
@@ -1399,7 +1441,7 @@ img {
   display: none;
 }
 
-/* 玫瑰金透明装饰 PNG */
+/* 新玫瑰金装饰图片 */
 #monthly-stars-list .monthly-stars-overlay {
   position: absolute;
   z-index: 10;
@@ -1412,14 +1454,45 @@ img {
   user-select: none;
 }
 
-/* ---------- iPad 设置 ---------- */
+
+/* ==================================================
+   iPad 独立调整
+================================================== */
 
 @media (min-width: 481px) and (max-width: 1024px) {
 
-  /* 排行榜宽度 */
   #monthly-stars-list {
-    width: 96%;
-    max-width: 900px;
+
+    /* iPad 排行榜宽度 */
+    --rank-width: 96%;
+    --rank-max-width: 900px;
+
+    /* iPad 整体左右移动 */
+    --rank-move-x: 0px;
+
+    /* iPad 整体上下移动 */
+    --rank-move-y: 0px;
+
+    /* iPad 整体大小 */
+    --rank-scale: 100%;
+
+    /* iPad No.2 照片窗口 */
+    --rank-2-left: 4%;
+    --rank-2-top: 29%;
+    --rank-2-width: 24%;
+    --rank-2-height: 39%;
+
+    /* iPad No.1 照片窗口 */
+    --rank-1-left: 31%;
+    --rank-1-top: 18%;
+    --rank-1-width: 38%;
+    --rank-1-height: 50%;
+
+    /* iPad No.3 照片窗口 */
+    --rank-3-left: 72%;
+    --rank-3-top: 29%;
+    --rank-3-width: 24%;
+    --rank-3-height: 39%;
   }
 
   /* iPad 标题 */
@@ -1438,15 +1511,52 @@ img {
   }
 }
 
-/* ---------- 手机设置 ---------- */
+
+/* ==================================================
+   手机独立调整
+================================================== */
 
 @media (max-width: 480px) {
 
-  /* 本月臻选区域 */
+  /* 手机本月臻选区域 */
   #monthly-stars-section {
     margin-top: 10px;
     padding-right: 5px;
     padding-left: 5px;
+  }
+
+  #monthly-stars-list {
+
+    /* 手机排行榜宽度 */
+    --rank-width: 100%;
+    --rank-max-width: none;
+
+    /* 手机整体左右移动 */
+    --rank-move-x: 0px;
+
+    /* 手机整体上下移动 */
+    --rank-move-y: 0px;
+
+    /* 手机整体大小 */
+    --rank-scale: 100%;
+
+    /* 手机 No.2 照片窗口 */
+    --rank-2-left: 4%;
+    --rank-2-top: 29%;
+    --rank-2-width: 24%;
+    --rank-2-height: 39%;
+
+    /* 手机 No.1 照片窗口 */
+    --rank-1-left: 31%;
+    --rank-1-top: 18%;
+    --rank-1-width: 38%;
+    --rank-1-height: 50%;
+
+    /* 手机 No.3 照片窗口 */
+    --rank-3-left: 72%;
+    --rank-3-top: 29%;
+    --rank-3-width: 24%;
+    --rank-3-height: 39%;
   }
 
   /* 手机标题 */
@@ -1462,12 +1572,6 @@ img {
     font-size: 13px;
     left: -10px;
     top: -25px;
-  }
-
-  /* 手机排行榜画布 */
-  #monthly-stars-list {
-    width: 100%;
-    max-width: none;
   }
 }
 
