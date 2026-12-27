@@ -1471,10 +1471,10 @@ img {
     --rank-move-x: 0px;
 
     /* iPad 整体上下移动 */
-    --rank-move-y: -10px;
+    --rank-move-y: -30px;
 
     /* iPad 整体大小 */
-    --rank-scale: 80%;
+    --rank-scale: 90%;
 
     /* iPad No.2 照片窗口 */
     --rank-2-left: 4%;
