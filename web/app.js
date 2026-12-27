@@ -1784,7 +1784,19 @@ function createStarCard(star, rank) {
         );
       });
 
+            // 清除旧内容，放入三位陪陪照片
       container.replaceChildren(fragment);
+
+      // 加入 ALLURE PRIVÉ 玫瑰金排行榜装饰框
+      const rankingOverlay = document.createElement("img");
+      rankingOverlay.className = "monthly-stars-overlay";
+      rankingOverlay.src = "./IMG_5486.png";
+      rankingOverlay.alt = "ALLURE PRIVÉ Monthly Stars Ranking";
+      rankingOverlay.setAttribute("aria-hidden", "true");
+      rankingOverlay.draggable = false;
+
+      // 装饰框放在照片上方
+      container.appendChild(rankingOverlay);
 
       console.info("TT STUDIO Monthly Stars loaded.");
 
