@@ -1338,6 +1338,8 @@ img {
   aspect-ratio: 3 / 2;
   margin: 0 auto;
   padding: 0;
+     /* 用纯酒红底遮住排行榜后方的朦胧光带 */
+  background: #18070D;
   overflow: visible;
 
   /* 整组排行榜统一移动和缩放 */
