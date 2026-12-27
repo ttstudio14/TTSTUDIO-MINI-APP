@@ -1535,10 +1535,10 @@ img {
     --rank-move-x: 0px;
 
     /* 手机整体上下移动 */
-    --rank-move-y: -30px;
+    --rank-move-y: -35px;
 
     /* 手机整体大小 */
-    --rank-scale: 90%;
+    --rank-scale: 80%;
 
     /* 手机 No.2 照片窗口 */
     --rank-2-left: 4%;
