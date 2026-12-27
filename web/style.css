@@ -144,7 +144,7 @@ background-color: #18070D;
 #page-home::before {
   content: "";
   position: absolute;
-  /* 移除首页覆盖在背景上的朦胧渐层 */
+/* 移除首页覆盖在背景上的朦胧渐层 */
 #page-home::before {
   display: none !important;
 }
