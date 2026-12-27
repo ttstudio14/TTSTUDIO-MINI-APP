@@ -1471,7 +1471,7 @@ img {
     --rank-move-x: 0px;
 
     /* iPad 整体上下移动 */
-    --rank-move-y: -30px;
+    --rank-move-y: -35px;
 
     /* iPad 整体大小 */
     --rank-scale: 90%;
