@@ -144,15 +144,10 @@ background-color: #18070D;
 #page-home::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 0 -18px;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 247, 239, 0.08),
-    rgba(255, 247, 239, 0.15) 35%,
-    rgba(255, 247, 239, 0.30) 100%
-  );
+  /* 移除首页覆盖在背景上的朦胧渐层 */
+#page-home::before {
+  display: none !important;
+}
 }
 
 /* =========================================
@@ -1338,8 +1333,6 @@ img {
   aspect-ratio: 3 / 2;
   margin: 0 auto;
   padding: 0;
-     /* 用纯酒红底遮住排行榜后方的朦胧光带 */
-  background: #18070D;
   overflow: visible;
 
   /* 整组排行榜统一移动和缩放 */
